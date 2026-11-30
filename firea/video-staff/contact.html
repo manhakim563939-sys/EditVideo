@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Video Staff: Simpan Contact Pelanggan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@500;600;700;800;900&family=Kalam:wght@700&display=block" rel="stylesheet">
+<style>
+  /* Video penerangan staff 1080x1920. Setiap babak & elemen dipapar ikut masa (render(t) di bawah). */
+  :root { --berry:#5a1531; --berry2:#7d1f45; --rose:#c2185b; --petal:#ffc9da; --blush:#fdf2f5; --ink:#3a1424; --muted:#7a5867; --ok:#1f8a4c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--blush); font-family:Figtree, sans-serif; color:var(--ink); }
+  .disp { font-family:"Bricolage Grotesque", sans-serif; font-weight:800; }
+  .hand { font-family:Kalam, cursive; font-weight:700; }
+  .scene { position:absolute; inset:0; padding:150px 80px 120px; display:flex; flex-direction:column; justify-content:center; opacity:0; }
+  .scene.dark { background:radial-gradient(circle at 75% 20%, #a3305f 0%, var(--berry2) 40%, var(--berry) 100%); color:#fff; }
+  [data-in] { opacity:0; }
+  .top { position:absolute; left:80px; right:80px; top:70px; display:flex; justify-content:space-between; align-items:center; z-index:5; }
+  .top img { height:56px; }
+  .top .step { font-weight:800; font-size:30px; color:var(--rose); background:#fff; border-radius:999px; padding:8px 24px; box-shadow:0 8px 20px -12px rgba(90,21,49,.4); }
+  .bar { position:absolute; left:0; bottom:0; height:12px; background:var(--rose); z-index:5; }
+
+  h1 { font-size:96px; line-height:1.02; }
+  h2 { font-size:84px; line-height:1.05; margin-bottom:40px; }
+  .lead { font-size:46px; font-weight:600; line-height:1.35; margin-top:30px; }
+  .em { color:var(--rose); }
+  .dark .em { color:var(--petal); }
+
+  .card { background:#fff; border-radius:34px; padding:38px 44px; box-shadow:0 24px 50px -30px rgba(90,21,49,.55); margin-top:26px; font-size:44px; font-weight:700; display:flex; align-items:center; gap:26px; }
+  .card .ic { font-size:62px; width:86px; text-align:center; flex:none; }
+  .card small { display:block; font-size:32px; font-weight:600; color:var(--muted); margin-top:4px; }
+
+  .contact { background:#fff; border-radius:34px; padding:36px 40px; display:flex; align-items:center; gap:28px; box-shadow:0 24px 50px -30px rgba(90,21,49,.55); margin-top:26px; }
+  .av { width:110px; height:110px; border-radius:50%; background:linear-gradient(160deg,var(--rose),var(--berry2)); color:#fff; display:flex; align-items:center; justify-content:center; font-size:46px; font-weight:800; flex:none; }
+  .cname { font-size:50px; font-weight:800; white-space:nowrap; }
+  .cname .x { color:var(--rose); }
+  .csub { font-size:30px; color:var(--muted); font-weight:600; margin-top:4px; }
+
+  .anat { display:flex; justify-content:center; gap:18px; margin-top:70px; flex-wrap:nowrap; }
+  .chip { border-radius:22px; padding:22px 26px; font-size:58px; font-weight:800; background:#fff; border:5px solid var(--petal); white-space:nowrap; }
+  .chip.a { border-color:var(--rose); color:var(--rose); }
+  .chip.b { border-color:#e8b400; }
+  .chip.c { border-color:var(--berry2); }
+  .chip.d { border-color:#8f6e7c; color:var(--muted); }
+  .legend { margin-top:70px; display:grid; gap:26px; }
+  .legend div { font-size:40px; font-weight:700; display:flex; gap:22px; align-items:center; }
+  .legend i { width:34px; height:34px; border-radius:10px; flex:none; }
+
+  .swap { position:relative; display:inline-block; width:72px; height:1em; vertical-align:baseline; }
+  .swap span { position:absolute; left:0; top:0; }
+  .lbl { display:inline-flex; align-items:center; gap:18px; border-radius:999px; padding:18px 34px; font-size:44px; font-weight:800; margin:12px 0; }
+  .steps { display:grid; gap:28px; margin-top:10px; }
+  .st { display:flex; gap:28px; align-items:center; background:#fff; border-radius:30px; padding:30px 36px; font-size:42px; font-weight:700; line-height:1.25; box-shadow:0 24px 50px -30px rgba(90,21,49,.55); }
+  .st b.n { flex:none; width:84px; height:84px; border-radius:50%; background:var(--rose); color:#fff; display:flex; align-items:center; justify-content:center; font-size:46px; }
+  .no { font-size:220px; line-height:1; text-align:center; }
+  .quote { background:#fff; color:var(--ink); border-radius:34px; padding:40px; font-size:44px; font-weight:700; line-height:1.35; margin-top:50px; }
+</style>
+</head>
+<body>
+<div class="top"><img id="logo" src="../img/logo-firea.png" alt="Firea"><span class="step" id="step">Panduan Staff</span></div>
+<div class="bar" id="bar"></div>
+
+<!-- 1. Tajuk -->
+<section class="scene dark" data-start="0" data-dur="4.5">
+  <p class="hand" data-in="0.2" style="font-size:64px;color:var(--petal)">Panduan staff Firea</p>
+  <h1 class="disp" data-in="0.5">Cara simpan<br>contact <span class="em">pelanggan</span></h1>
+  <p class="lead" data-in="1.2">Supaya kita senang tahu siapa dah beli, berapa kali, dan siapa dah bagi feedback.</p>
+</section>
+
+<!-- 2. Kenapa -->
+<section class="scene" data-start="4.5" data-dur="7" data-step="Kenapa?">
+  <h2 class="disp" data-in="0.2">Bila buka chat, terus <span class="em">tahu</span>:</h2>
+  <div class="card" data-in="0.8"><span class="ic">🛒</span><div>Berapa kali dia beli<small>pelanggan baru atau pelanggan setia</small></div></div>
+  <div class="card" data-in="1.6"><span class="ic">⭐</span><div>Dah bagi feedback ke belum<small>tak tanya dua kali</small></div></div>
+  <div class="card" data-in="2.4"><span class="ic">📍</span><div>Dia dari mana<small>senang beza nama yang sama</small></div></div>
+</section>
+
+<!-- 3. Format -->
+<section class="scene" data-start="11.5" data-dur="9" data-step="Format nama">
+  <h2 class="disp" data-in="0.2">Format nama <span class="em">contact</span></h2>
+  <div class="anat">
+    <span class="chip a" data-in="0.8">2x</span>
+    <span class="chip b" data-in="1.6">⭐</span>
+    <span class="chip c" data-in="2.4">Siti Aminah</span>
+    <span class="chip d" data-in="3.2">- Kajang</span>
+  </div>
+  <div class="legend">
+    <div data-in="1.0"><i style="background:var(--rose)"></i><span><b>2x</b> = dah beli 2 kali</span></div>
+    <div data-in="1.8"><i style="background:#e8b400"></i><span><b>⭐</b> = dah bagi feedback</span></div>
+    <div data-in="2.6"><i style="background:var(--berry2)"></i><span><b>Nama</b> penuh pelanggan</span></div>
+    <div data-in="3.4"><i style="background:#8f6e7c"></i><span><b>Bandar</b> pelanggan</span></div>
+  </div>
+</section>
+
+<!-- 4. Contoh -->
+<section class="scene" data-start="20.5" data-dur="7" data-step="Contoh">
+  <h2 class="disp" data-in="0.2">Contoh</h2>
+  <div class="contact" data-in="0.7"><span class="av">NH</span><div><div class="cname"><span class="x">1x</span> Nurul Huda - JB</div><div class="csub">Pelanggan baru</div></div></div>
+  <div class="contact" data-in="1.5"><span class="av">AI</span><div><div class="cname"><span class="x">1x</span> ⭐ Aina - Ipoh</div><div class="csub">Beli sekali, dah bagi feedback</div></div></div>
+  <div class="contact" data-in="2.3"><span class="av">SA</span><div><div class="cname"><span class="x">3x</span> ⭐ Siti Aminah - Kajang</div><div class="csub">Pelanggan setia 💕</div></div></div>
+</section>
+
+<!-- 5. Kemas kini -->
+<section class="scene" data-start="27.5" data-dur="8.5" data-step="Kemas kini">
+  <h2 class="disp" data-in="0.2">Bila pelanggan <span class="em">beli lagi</span>, tukar nombor</h2>
+  <div class="contact" data-in="0.7"><span class="av">NH</span><div class="cname"><span class="swap"><span class="x" data-out="2.6">1x</span><span class="x" data-in="2.8">2x</span></span> Nurul Huda - JB</div></div>
+  <h2 class="disp" data-in="4.2" style="margin-top:80px">Bila dapat <span class="em">feedback</span>, tambah ⭐</h2>
+  <div class="contact" data-in="4.7"><span class="av">NH</span><div class="cname"><span class="x">2x</span> <span data-in="6.3">⭐</span> Nurul Huda - JB</div></div>
+</section>
+
+<!-- 6. Label -->
+<section class="scene" data-start="36" data-dur="9" data-step="Label WhatsApp">
+  <h2 class="disp" data-in="0.2">Guna <span class="em">label</span> WhatsApp Business</h2>
+  <div><span class="lbl" data-in="0.8" style="background:#e3f5ea;color:#1f8a4c">🟢 Pembeli baru</span></div>
+  <div><span class="lbl" data-in="1.4" style="background:#fde3ec;color:var(--rose)">🔁 Repeat</span></div>
+  <div><span class="lbl" data-in="2.0" style="background:#fff3cc;color:#8a5a00">⭐ Dah feedback</span></div>
+  <div><span class="lbl" data-in="2.6" style="background:#e6e9ff;color:#3b46a8">📸 Boleh testimoni</span></div>
+  <div><span class="lbl" data-in="3.2" style="background:#eee5ea;color:var(--muted)">⏳ Prospek (tanya, belum beli)</span></div>
+  <p class="lead" data-in="4.2">Tekan <b>Labels</b> di senarai chat untuk tapis, contoh semua yang <b>⭐ Dah feedback</b>.</p>
+</section>
+
+<!-- 7. Cara letak label -->
+<section class="scene" data-start="45" data-dur="7" data-step="Cara letak label">
+  <h2 class="disp" data-in="0.2">Cara letak label</h2>
+  <div class="steps">
+    <div class="st" data-in="0.7"><b class="n">1</b><span>Tekan lama chat pelanggan</span></div>
+    <div class="st" data-in="1.5"><b class="n">2</b><span>Tekan ikon <b>Label</b> 🏷️ di atas</span></div>
+    <div class="st" data-in="2.3"><b class="n">3</b><span>Pilih label yang betul, tekan <b>Save</b></span></div>
+  </div>
+</section>
+
+<!-- 8. TikTok -->
+<section class="scene" data-start="52" data-dur="5" data-step="Pembeli TikTok">
+  <p class="no" data-in="0.2">🎵</p>
+  <h2 class="disp" data-in="0.6" style="text-align:center">Pembeli TikTok <span class="em">tak perlu</span> disimpan</h2>
+  <p class="lead" data-in="1.2" style="text-align:center">TikTok tak beri nombor pembeli. Feedback mereka datang dari ulasan di TikTok Shop.</p>
+</section>
+
+<!-- 9. Ringkasan -->
+<section class="scene" data-start="57" data-dur="8" data-step="Ringkasan">
+  <h2 class="disp" data-in="0.2">Bila pelanggan <span class="em">repeat order</span>:</h2>
+  <div class="steps">
+    <div class="st" data-in="0.8"><b class="n">1</b><span>CRM: tekan <b>Beli semula</b></span></div>
+    <div class="st" data-in="1.8"><b class="n">2</b><span>Contact: tukar <b>1x</b> jadi <b>2x</b></span></div>
+    <div class="st" data-in="2.8"><b class="n">3</b><span>WhatsApp: letak label <b>🔁 Repeat</b></span></div>
+  </div>
+</section>
+
+<!-- 10. Penutup -->
+<section class="scene dark" data-start="65" data-dur="6">
+  <h1 class="disp" data-in="0.2" style="font-size:80px">Satu lagi! 🌸</h1>
+  <p class="lead" data-in="0.8">Minta pelanggan <span class="em">save nombor Firea</span> supaya broadcast promo sampai:</p>
+  <div class="quote" data-in="1.6">"Save nombor ni ya kak, nanti Janna kongsi promo dan voucher 🌸"</div>
+  <p class="hand" data-in="3" style="font-size:58px;margin-top:60px;color:var(--petal)">Terima kasih team Firea!</p>
+</section>
+
+<script>
+const TOTAL = 71;
+const scenes = [...document.querySelectorAll(".scene")];
+const ease = p => 1 - Math.pow(1 - Math.min(1, Math.max(0, p)), 3);
+window.TOTAL = TOTAL;
+window.render = t => {
+  let step = "Panduan Staff", dark = false;
+  for (const s of scenes) {
+    const st = +s.dataset.start, du = +s.dataset.dur, lt = t - st;
+    const vis = lt >= 0 && lt < du;
+    s.style.opacity = vis ? Math.min(ease(lt / 0.4), ease((du - lt) / 0.4)) : 0;
+    s.style.display = vis ? "flex" : "none";
+    if (!vis) continue;
+    if (s.dataset.step) step = s.dataset.step;
+    dark = s.classList.contains("dark");
+    s.querySelectorAll("[data-in],[data-out]").forEach(e => {
+      const pin = e.dataset.in !== undefined ? ease((lt - +e.dataset.in) / 0.5) : 1;
+      const pout = e.dataset.out !== undefined ? ease((lt - +e.dataset.out) / 0.3) : 0;
+      e.style.opacity = pin * (1 - pout);
+      e.style.transform = `translateY(${(1 - pin) * 40 - pout * 30}px)`;
+    });
+  }
+  document.getElementById("step").textContent = step;
+  const lg = document.getElementById("logo"), want = dark ? "../img/logo-firea-white.png" : "../img/logo-firea.png";
+  if (!lg.src.endsWith(want.slice(2))) lg.src = want;
+  document.getElementById("bar").style.width = (t / TOTAL * 100) + "%";
+};
+render(0);
+</script>
+</body>
+</html>
