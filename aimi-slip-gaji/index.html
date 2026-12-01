@@ -1,0 +1,275 @@
+<title>Slip Gaji Aimi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a small shop owner filling a payslip on her phone
+   IDEA the printed payslip itself, on the brand's green-and-gold letterhead
+   PICTURE the live slip, updating as fields are filled
+   COLOUR linen ground, emerald #0F3D30 lead, gold #B88A2E accent
+   TYPE Marcellus (brand) + Figtree
+   LAYOUT laptop: form left, slip right (sticky); phone: form, then slip, sticky net-pay bar */
+:root{color-scheme:light dark;--bg:light-dark(#F4EFE6,#101714);--paper:light-dark(#FFFDF8,#18211D);--ink:light-dark(#14241F,#ECE6DA);--muted:light-dark(#5E6B66,#A7B0AB);--rule:light-dark(#E2DACB,#2C3833);--em:light-dark(#0F3D30,#7FC4A8);--emf:#0F3D30;--gold:light-dark(#9A7322,#D9B45E);--field:light-dark(#FFFFFF,#0F1613);--wa:#1FA855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:var(--emf);color:#F6EBD2;display:flex;align-items:center;gap:12px;padding-block:14px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.top img{width:44px;height:44px;border-radius:50%}
+.top h1{font:400 24px/1.1 Marcellus,serif;margin:0;letter-spacing:.01em}
+.top p{margin:0;font-size:13px;color:#D9C9A0}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;max-width:1080px;margin:0 auto;padding-block:22px 110px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.panel+.panel{margin-top:14px}
+h2{font:700 15px/1.3 Figtree,sans-serif;margin:0 0 12px;color:var(--em)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--field);color:var(--ink);width:100%}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.rm{position:relative}.rm input{padding-left:40px;text-align:right;font-variant-numeric:tabular-nums}
+.rm::before{content:"RM";position:absolute;left:12px;bottom:12px;font-size:14px;color:var(--muted);font-weight:600}
+.staff{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--rule);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--emf);color:#fff;border-color:var(--emf)}
+.chip.x{padding:8px 12px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.wa{background:var(--wa);color:#fff;flex:1 1 220px}
+.btn.ghost{background:transparent;color:var(--em);border:1.5px solid var(--em)}
+.btn.soft{background:var(--field);color:var(--ink);border:1px solid var(--rule)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.msg{font-size:14px;font-weight:700;color:var(--em);min-height:1.2em;margin:8px 0 0}
+.side{position:sticky;top:16px;align-self:start}
+.slip{background:#FFFDF8;color:#14241F;border-radius:6px;box-shadow:0 18px 40px -22px rgba(10,30,24,.55);overflow:hidden;font-size:14px}
+.head{background:#0F3D30;color:#F6EBD2;padding:16px 18px;display:flex;gap:12px;align-items:center;border-bottom:4px solid #B88A2E}
+.head img{width:58px;height:58px;border-radius:50%;flex:none}
+.head b{display:block;font:400 21px/1.1 Marcellus,serif;letter-spacing:.02em}
+.head span{display:block;font-size:11.5px;line-height:1.35;color:#D9C9A0;margin-top:3px}
+.title{display:flex;justify-content:space-between;align-items:baseline;padding:12px 18px 4px}
+.title b{font:400 19px Marcellus,serif;color:#0F3D30;letter-spacing:.06em}
+.title span{font-weight:700;color:#7A5B18}
+.info{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;padding:6px 18px 12px;border-bottom:1px solid #E2DACB}
+.info dt{color:#5E6B66}.info dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.cols>div{padding:10px 14px 12px 18px}
+.cols>div+div{border-left:1px solid #E2DACB;padding-left:14px}
+.cols h3{font-size:12.5px;margin:0 0 6px;color:#0F3D30;font-weight:800}
+.ln{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.ln em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ln.t{border-top:1px solid #CFC5B2;margin-top:5px;padding-top:5px;font-weight:800}
+.net{background:#0F3D30;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+.net span{font-weight:700}
+.net b{font:400 26px Marcellus,serif;color:#F2D58A;white-space:nowrap}
+.emp{padding:10px 18px;border-bottom:1px solid #E2DACB;font-size:13px;color:#3A4843}
+.emp .ln{padding:1px 0}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:14px 18px 18px;font-size:12.5px}
+.sign i{display:block;border-bottom:1px solid #8A8F8B;height:30px;margin-bottom:5px}
+.sign b{display:block}
+.empty{color:#A39A88;font-weight:500}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--emf);color:#fff;display:none;align-items:center;justify-content:space-between;gap:12px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));z-index:5}
+.bar b{font:400 22px Marcellus,serif;color:#F2D58A}
+.bar a{color:#fff;font-weight:800;text-decoration:none;border:1.5px solid #F2D58A;border-radius:10px;padding:9px 14px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);padding-bottom:120px}.side{position:static}.bar{display:flex}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.cols>div+div{border-left:0;border-top:1px solid #E2DACB;padding-left:18px}}
+</style>
+
+<header class="top">
+  <img src="logo.png" alt="Logo Aimi Curtain">
+  <div><h1>Slip Gaji</h1><p>Aimi Home Decor · isi, semak, hantar ke staff</p></div>
+</header>
+
+<main class="wrap">
+  <form id="f" autocomplete="off">
+    <section class="panel">
+      <h2>Staff</h2>
+      <div class="staff" id="staff"></div>
+      <div class="grid">
+        <label class="full">Nama pekerja<input id="nama" placeholder="cth: Siti Aminah binti Ali"></label>
+        <label>Jawatan<input id="jawatan" placeholder="cth: Tukang jahit"></label>
+        <label>No. kad pengenalan<input id="ic" inputmode="numeric" placeholder="cth: 900101-02-1234"></label>
+        <label class="full">No. WhatsApp staff<input id="tel" inputmode="tel" placeholder="cth: 012-345 6789"></label>
+      </div>
+      <div class="row"><button class="btn soft" type="button" id="save">Simpan staff ini</button></div>
+      <p class="note">Staff yang disimpan muncul sebagai butang di atas, untuk bulan depan. Disimpan dalam telefon ini sahaja.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Bulan gaji</h2>
+      <div class="grid">
+        <label>Bulan<input id="bulan" placeholder="cth: Disember 2026"></label>
+        <label>Tarikh dibayar<input id="tarikh" type="date"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Pendapatan</h2>
+      <div class="grid">
+        <label class="rm">Gaji pokok<input id="pokok" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label class="rm">Elaun<input id="elaun" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label class="rm">Kerja lebih masa (OT)<input id="ot" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label class="rm">Komisen / insentif<input id="komisen" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Potongan lain</h2>
+      <div class="grid">
+        <label class="rm">PCB (cukai bulanan)<input id="pcb" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        <label class="rm">Pendahuluan / lain-lain<input id="lain" type="number" inputmode="decimal" min="0" step="0.01"></label>
+      </div>
+      <p class="note">KWSP, PERKESO dan SIP dikira sendiri ikut jadual (pekerja warganegara bawah 60 tahun). PCB isi sendiri: semak kalkulator e-PCB LHDN; gaji rendah biasanya RM0.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Hantar ke staff</h2>
+      <div class="row" style="margin-top:0">
+        <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Hantar slip ke WhatsApp</a>
+        <button class="btn ghost" type="button" id="copy">Salin teks</button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <p class="note">WhatsApp akan terbuka dengan ringkasan slip yang dah siap ditulis. Untuk hantar slip bergambar dengan logo, screenshot slip di bawah dan hantar sekali.</p>
+      <div class="row"><button class="btn soft" type="button" id="reset">Slip baru (kosongkan)</button></div>
+    </section>
+  </form>
+
+  <aside class="side" id="slipbox">
+    <div class="slip" id="slip">
+      <div class="head">
+        <img src="logo.png" alt="">
+        <div><b>AIMI HOME DECOR</b><span>No 14-1, First Floor, Jalan Kelang Lama Square 1, Kelang Lama Square, 09000 Kulim, Kedah</span></div>
+      </div>
+      <div class="title"><b>SLIP GAJI</b><span id="s-bulan"></span></div>
+      <dl class="info">
+        <dt>Nama</dt><dd id="s-nama"></dd>
+        <dt>Jawatan</dt><dd id="s-jawatan"></dd>
+        <dt>No. IC</dt><dd id="s-ic"></dd>
+        <dt>Dibayar</dt><dd id="s-tarikh"></dd>
+      </dl>
+      <div class="cols">
+        <div><h3>Pendapatan</h3><div id="s-in"></div></div>
+        <div><h3>Potongan</h3><div id="s-out"></div></div>
+      </div>
+      <div class="net"><span>Gaji bersih</span><b id="s-net">RM 0.00</b></div>
+      <div class="emp"><b>Caruman majikan</b> (tidak dipotong daripada gaji)<div id="s-emp"></div></div>
+      <div class="sign">
+        <div><i></i><b>Noraimi binti Azmi</b>Pemilik, Aimi Home Decor</div>
+        <div><i></i><b>Diterima oleh</b><span id="s-terima"></span></div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div class="bar"><div><small>Gaji bersih</small><br><b id="b-net">RM 0.00</b></div><a href="#slipbox">Lihat slip</a></div>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const F = ["nama","jawatan","ic","tel","bulan","tarikh","pokok","elaun","ot","komisen","pcb","lain"];
+const BULAN = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
+const num = (id) => Math.max(0, parseFloat($(id).value) || 0);
+const rm = (n) => "RM " + n.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const up = (x, step) => Math.ceil(Math.round(x / step * 1e6) / 1e6) * step;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// KWSP (Jadual Ketiga): RM20 bands to RM5,000, RM100 bands above; rounded up to the next ringgit.
+function kwsp(w, rateLow, rateHigh) {
+  if (w <= 0) return 0;
+  return w <= 5000 ? Math.ceil(up(w, 20) * rateLow - 1e-9) : Math.ceil(up(w, 100) * rateHigh - 1e-9);
+}
+// PERKESO & SIP: RM100 bands, contribution on the band midpoint, wage ceiling RM6,000.
+function band(w) { return w <= 0 ? 0 : (w > 5900 ? 5950 : up(w, 100) - 50); }
+const ctb = (w, r) => w <= 0 ? 0 : up(band(w) * r, 0.05);
+
+function calc() {
+  const pokok = num("pokok"), elaun = num("elaun"), ot = num("ot"), kom = num("komisen");
+  const gross = pokok + elaun + ot + kom, kw = pokok + elaun + kom;
+  const d = { kwsp: kwsp(kw, 0.11, 0.11), socso: ctb(gross, 0.005), sip: ctb(gross, 0.002), pcb: num("pcb"), lain: num("lain") };
+  const ded = d.kwsp + d.socso + d.sip + d.pcb + d.lain;
+  const e = { kwsp: kwsp(kw, 0.13, 0.12), socso: ctb(gross, 0.0175), sip: ctb(gross, 0.002) };
+  return { pokok, elaun, ot, kom, gross, d, ded, net: gross - ded, e };
+}
+
+function dateText() {
+  const v = $("tarikh").value; if (!v) return "";
+  const [y, m, dd] = v.split("-").map(Number); return dd + " " + BULAN[m - 1] + " " + y;
+}
+
+function render() {
+  const c = calc();
+  const t = (id, val, ph) => { const el = $(id); el.textContent = val || ph; el.className = val ? "" : "empty"; };
+  t("s-nama", $("nama").value.trim(), "—"); t("s-jawatan", $("jawatan").value.trim(), "—");
+  t("s-ic", $("ic").value.trim(), "—"); t("s-tarikh", dateText(), "—");
+  $("s-bulan").textContent = $("bulan").value.trim();
+  $("s-terima").textContent = $("nama").value.trim();
+  const ln = (k, v, tot) => `<div class="ln${tot ? " t" : ""}"><span>${esc(k)}</span><em>${rm(v)}</em></div>`;
+  $("s-in").innerHTML = ln("Gaji pokok", c.pokok) + (c.elaun ? ln("Elaun", c.elaun) : "") + (c.ot ? ln("OT", c.ot) : "") + (c.kom ? ln("Komisen", c.kom) : "") + ln("Jumlah", c.gross, 1);
+  $("s-out").innerHTML = ln("KWSP (11%)", c.d.kwsp) + ln("PERKESO", c.d.socso) + ln("SIP", c.d.sip) + (c.d.pcb ? ln("PCB", c.d.pcb) : "") + (c.d.lain ? ln("Lain-lain", c.d.lain) : "") + ln("Jumlah", c.ded, 1);
+  $("s-emp").innerHTML = ln("KWSP", c.e.kwsp) + ln("PERKESO", c.e.socso) + ln("SIP", c.e.sip);
+  $("s-net").textContent = rm(c.net); $("b-net").textContent = rm(c.net);
+  $("wa").href = waLink(c);
+  const s = {}; F.forEach((k) => s[k] = $(k).value); store.set("aimi-slip-draft", s);
+}
+
+function text(c) {
+  const L = ["*SLIP GAJI · AIMI HOME DECOR*"];
+  if ($("bulan").value.trim()) L.push("Bulan: " + $("bulan").value.trim());
+  L.push("Nama: " + ($("nama").value.trim() || "-"), "Jawatan: " + ($("jawatan").value.trim() || "-"), "No. IC: " + ($("ic").value.trim() || "-"), "");
+  L.push("*Pendapatan*", "Gaji pokok: " + rm(c.pokok));
+  if (c.elaun) L.push("Elaun: " + rm(c.elaun)); if (c.ot) L.push("OT: " + rm(c.ot)); if (c.kom) L.push("Komisen: " + rm(c.kom));
+  L.push("Jumlah pendapatan: " + rm(c.gross), "", "*Potongan*", "KWSP (11%): " + rm(c.d.kwsp), "PERKESO: " + rm(c.d.socso), "SIP: " + rm(c.d.sip));
+  if (c.d.pcb) L.push("PCB: " + rm(c.d.pcb)); if (c.d.lain) L.push("Lain-lain: " + rm(c.d.lain));
+  L.push("Jumlah potongan: " + rm(c.ded), "", "*GAJI BERSIH: " + rm(c.net) + "*");
+  if (dateText()) L.push("Dibayar pada " + dateText());
+  L.push("", "Terima kasih atas kerja keras anda. – Aimi Home Decor");
+  return L.join("\n");
+}
+function waLink(c) {
+  let tel = $("tel").value.replace(/\D/g, "");
+  if (tel.startsWith("0")) tel = "6" + tel;
+  return "https://wa.me/" + (tel.length >= 10 ? tel : "") + "?text=" + encodeURIComponent(text(c));
+}
+
+function staffList() {
+  const list = store.get("aimi-slip-staff", []);
+  const cur = $("nama").value.trim();
+  $("staff").innerHTML = list.length ? list.map((s, i) => `<button type="button" class="chip${s.nama === cur ? " on" : ""}" data-i="${i}">${esc(s.nama)}</button>`).join("") + (list.some((s) => s.nama === cur) ? `<button type="button" class="chip x" id="del">Buang</button>` : "") : `<span class="note" style="margin:0">Belum ada staff disimpan.</span>`;
+}
+$("staff").addEventListener("click", (ev) => {
+  const list = store.get("aimi-slip-staff", []);
+  if (ev.target.id === "del") { store.set("aimi-slip-staff", list.filter((s) => s.nama !== $("nama").value.trim())); staffList(); return; }
+  const b = ev.target.closest("[data-i]"); if (!b) return;
+  const s = list[+b.dataset.i]; ["nama","jawatan","ic","tel","pokok","elaun"].forEach((k) => $(k).value = s[k] || "");
+  ["ot","komisen","pcb","lain"].forEach((k) => $(k).value = "");
+  render(); staffList(); flash("Maklumat " + s.nama + " dimasukkan. Semak OT dan potongan bulan ini.");
+});
+$("save").addEventListener("click", () => {
+  const nama = $("nama").value.trim(); if (!nama) { flash("Isi nama pekerja dulu."); $("nama").focus(); return; }
+  const s = {}; ["nama","jawatan","ic","tel","pokok","elaun"].forEach((k) => s[k] = $(k).value);
+  const list = store.get("aimi-slip-staff", []).filter((x) => x.nama !== nama); list.push(s);
+  store.set("aimi-slip-staff", list); staffList(); flash(nama + " disimpan.");
+});
+
+let ft; function flash(m) { $("msg").textContent = m; clearTimeout(ft); ft = setTimeout(() => $("msg").textContent = "", 4000); }
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(text(calc())); flash("Teks slip disalin. Tampal dalam WhatsApp."); }
+  catch (e) { flash("Tak dapat salin di sini. Guna butang WhatsApp."); }
+});
+$("reset").addEventListener("click", () => {
+  ["nama","jawatan","ic","tel","pokok","elaun","ot","komisen","pcb","lain"].forEach((k) => $(k).value = "");
+  render(); staffList(); flash("Slip dikosongkan. Bulan dan tarikh dikekalkan.");
+});
+$("f").addEventListener("submit", (e) => e.preventDefault());
+$("f").addEventListener("input", () => { render(); });
+$("nama").addEventListener("change", staffList);
+
+// start: last draft on this phone, or a marked example
+const now = new Date();
+const draft = store.get("aimi-slip-draft", null);
+if (draft) F.forEach((k) => $(k).value = draft[k] || "");
+else [["nama","Contoh: Siti Aminah binti Ali"],["jawatan","Tukang jahit"],["ic","900101-02-1234"],["pokok","1500"],["elaun","100"],["ot","50"]].forEach(([k, v]) => $(k).value = v);
+if (!$("bulan").value) $("bulan").value = BULAN[now.getMonth()] + " " + now.getFullYear();
+if (!$("tarikh").value) $("tarikh").value = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+render(); staffList();
+}
+</script>
