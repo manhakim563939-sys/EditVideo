@@ -35,6 +35,8 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:13px 16px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn.wa{background:var(--wa);color:#fff;flex:1 1 220px}
+.btn.pdf{background:var(--emf);color:#F6EBD2;width:100%;font-size:16px;border-bottom:3px solid #B88A2E}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.ghost{background:transparent;color:var(--em);border:1.5px solid var(--em)}
 .btn.soft{background:var(--field);color:var(--ink);border:1px solid var(--rule)}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
@@ -121,13 +123,14 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
     </section>
 
     <section class="panel">
-      <h2>Hantar ke staff</h2>
-      <div class="row" style="margin-top:0">
-        <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Hantar slip ke WhatsApp</a>
+      <h2>PDF &amp; hantar ke staff</h2>
+      <button class="btn pdf" type="button" id="pdf">Muat turun slip PDF</button>
+      <div class="row">
+        <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Hantar ringkasan ke WhatsApp</a>
         <button class="btn ghost" type="button" id="copy">Salin teks</button>
       </div>
       <p class="msg" id="msg" aria-live="polite"></p>
-      <p class="note">WhatsApp akan terbuka dengan ringkasan slip yang dah siap ditulis. Untuk hantar slip bergambar dengan logo, screenshot slip di bawah dan hantar sekali.</p>
+      <p class="note">PDF A4 dengan logo, siap untuk dicetak atau dilampirkan di WhatsApp staff. Dalam app Claude di telefon, PDF terus boleh dikongsi ke WhatsApp.</p>
       <div class="row"><button class="btn soft" type="button" id="reset">Slip baru (kosongkan)</button></div>
     </section>
   </form>
@@ -161,6 +164,7 @@ input:focus{outline:2px solid var(--gold);outline-offset:1px}
 
 <div class="bar"><div><small>Gaji bersih</small><br><b id="b-net">RM 0.00</b></div><a href="#slipbox">Lihat slip</a></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -259,6 +263,96 @@ $("reset").addEventListener("click", () => {
   ["nama","jawatan","ic","tel","pokok","elaun","ot","komisen","pcb","lain"].forEach((k) => $(k).value = "");
   render(); staffList(); flash("Slip dikosongkan. Bulan dan tarikh dikekalkan.");
 });
+// ---------- PDF ----------
+let logoData = null;
+(function loadLogo() {
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const s = 300, cv = document.createElement("canvas"); cv.width = cv.height = s;
+      const g = cv.getContext("2d"); g.beginPath(); g.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2); g.clip();
+      g.drawImage(img, 0, 0, s, s); logoData = cv.toDataURL("image/png");
+    } catch (e) { logoData = null; }
+  };
+  img.src = "logo.png";
+})();
+
+function makePdf(c) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const EM = [15, 61, 48], GOLD = [184, 138, 46], INK = [20, 36, 31], MUT = [94, 107, 102], RULE = [226, 218, 203];
+  const money = (n) => rm(n);
+  // letterhead
+  doc.setFillColor(...EM); doc.rect(0, 0, 210, 38, "F");
+  doc.setFillColor(...GOLD); doc.rect(0, 38, 210, 1.6, "F");
+  if (logoData) doc.addImage(logoData, "PNG", 14, 7, 24, 24);
+  doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(19);
+  doc.text("AIMI HOME DECOR", 44, 17);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(217, 201, 160);
+  doc.text(doc.splitTextToSize("No 14-1, First Floor, Jalan Kelang Lama Square 1, Kelang Lama Square, 09000 Kulim, Kedah", 140), 44, 24);
+  // title
+  doc.setTextColor(...EM); doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text("SLIP GAJI", 14, 52);
+  doc.setTextColor(122, 91, 24); doc.setFontSize(12); doc.text($("bulan").value.trim() || "", 196, 52, { align: "right" });
+  // staff info
+  let y = 63;
+  [["Nama", $("nama").value.trim()], ["Jawatan", $("jawatan").value.trim()], ["No. kad pengenalan", $("ic").value.trim()], ["Tarikh dibayar", dateText()]].forEach(([k, v]) => {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(...MUT); doc.text(k, 14, y);
+    doc.setFont("helvetica", "bold"); doc.setTextColor(...INK); doc.text(doc.splitTextToSize(v || "-", 140)[0], 56, y); y += 7;
+  });
+  doc.setDrawColor(...RULE); doc.setLineWidth(0.3); doc.line(14, y - 2, 196, y - 2);
+  // earnings / deductions
+  const col = (x, w, title, rows, total) => {
+    let yy = y + 8;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(...EM); doc.text(title, x, yy); yy += 8;
+    doc.setFontSize(10.5);
+    rows.forEach(([k, v]) => { doc.setFont("helvetica", "normal"); doc.setTextColor(...INK); doc.text(k, x, yy); doc.text(money(v), x + w, yy, { align: "right" }); yy += 7; });
+    doc.setDrawColor(207, 197, 178); doc.line(x, yy - 4, x + w, yy - 4);
+    doc.setFont("helvetica", "bold"); doc.text("Jumlah", x, yy + 1.5); doc.text(money(total), x + w, yy + 1.5, { align: "right" });
+    return yy + 1.5;
+  };
+  const inRows = [["Gaji pokok", c.pokok]]; if (c.elaun) inRows.push(["Elaun", c.elaun]); if (c.ot) inRows.push(["Kerja lebih masa (OT)", c.ot]); if (c.kom) inRows.push(["Komisen / insentif", c.kom]);
+  const outRows = [["KWSP (11%)", c.d.kwsp], ["PERKESO", c.d.socso], ["SIP / EIS", c.d.sip]]; if (c.d.pcb) outRows.push(["PCB", c.d.pcb]); if (c.d.lain) outRows.push(["Pendahuluan / lain-lain", c.d.lain]);
+  const y1 = col(14, 84, "Pendapatan", inRows, c.gross), y2 = col(112, 84, "Potongan", outRows, c.ded);
+  doc.setDrawColor(...RULE); doc.line(105, y + 3, 105, Math.max(y1, y2));
+  y = Math.max(y1, y2) + 9;
+  // net pay
+  doc.setFillColor(...EM); doc.rect(14, y, 182, 17, "F");
+  doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("GAJI BERSIH", 20, y + 11);
+  doc.setTextColor(242, 213, 138); doc.setFontSize(18); doc.text(money(c.net), 190, y + 11.5, { align: "right" });
+  y += 29;
+  // employer
+  doc.setTextColor(...EM); doc.setFontSize(10.5); doc.text("Caruman majikan", 14, y);
+  doc.setFont("helvetica", "normal"); doc.setTextColor(...MUT); doc.setFontSize(9.5); doc.text("(dibayar oleh majikan, tidak dipotong daripada gaji)", 48, y);
+  y += 7; doc.setFontSize(10.5); doc.setTextColor(...INK);
+  [["KWSP", c.e.kwsp], ["PERKESO", c.e.socso], ["SIP / EIS", c.e.sip]].forEach(([k, v]) => { doc.text(k, 14, y); doc.text(money(v), 98, y, { align: "right" }); y += 6.5; });
+  // signatures
+  y = Math.max(y + 22, 240);
+  doc.setDrawColor(138, 143, 139); doc.line(14, y, 90, y); doc.line(120, y, 196, y);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...INK);
+  doc.text("Noraimi binti Azmi", 14, y + 6); doc.text("Diterima oleh", 120, y + 6);
+  doc.setFont("helvetica", "normal"); doc.setTextColor(...MUT);
+  doc.text("Pemilik, Aimi Home Decor", 14, y + 11.5); doc.text(doc.splitTextToSize($("nama").value.trim() || "", 76)[0] || "", 120, y + 11.5);
+  doc.setFontSize(8); doc.text("Slip ini dijana secara digital oleh Aimi Home Decor.", 105, 287, { align: "center" });
+  return doc.output("blob");
+}
+
+let dl = null;
+Promise.resolve(window.claude?.use?.("downloads") ?? null).then((d) => { dl = d; if (!d) { $("pdf").hidden = true; } }).catch(() => { $("pdf").hidden = true; });
+$("pdf").addEventListener("click", async () => {
+  if (!window.jspdf) { flash("Pembina PDF belum dimuatkan. Cuba lagi sekejap."); return; }
+  if (!dl) { flash("Muat turun tak tersedia di paparan ini. Buka link dalam app Claude atau browser."); return; }
+  const btn = $("pdf"); btn.disabled = true;
+  try {
+    const safe = (s) => s.replace(/^Contoh:\s*/i, "").replace(/[^\p{L}\p{N} ]+/gu, "").trim().replace(/\s+/g, "_");
+    const name = "SlipGaji_" + (safe($("nama").value) || "Staff") + "_" + (safe($("bulan").value) || "Bulan") + ".pdf";
+    await dl.save({ filename: name, data: makePdf(calc()) });
+    flash("PDF disimpan. Lampirkan di WhatsApp staff.");
+  } catch (e) {
+    const code = e && e.code;
+    flash(code === "declined" ? "Muat turun dibatalkan." : code === "rate_limited" ? "Tunggu sekejap, kemudian tekan sekali lagi." : code === "host_unavailable" ? "App ini tak boleh simpan fail. Buka link dalam browser." : "PDF tak dapat disimpan di sini. Cuba buka link dalam browser.");
+  } finally { btn.disabled = false; }
+});
+
 $("f").addEventListener("submit", (e) => e.preventDefault());
 $("f").addEventListener("input", () => { render(); });
 $("nama").addEventListener("change", staffList);
