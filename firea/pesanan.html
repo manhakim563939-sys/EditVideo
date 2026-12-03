@@ -130,6 +130,7 @@ if (!o && hashTok) {
   } catch (_) {}
 }
 if (o && o.token && !location.hash) history.replaceState(null, "", location.pathname + location.search + "#" + o.token);
+if (o) window.fireaMatch && fireaMatch(o);
 const isDuit = o && o.bayar === "DUITNOW";
 const qs = new URLSearchParams(location.search);
 const isOnline = (o && o.bayar === "ONLINE") || qs.has("billplz[id]");

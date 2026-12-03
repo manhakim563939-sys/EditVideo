@@ -879,6 +879,8 @@ $("#orderForm").addEventListener("submit", async e => {
   if (missing.length) { err.textContent = "Sila isi " + missing.map(m => m[1]).join(", ") + "."; err.hidden = false; document.getElementById(missing[0][0]).focus(); return; }
   if (!/^\d{5}$/.test($("#f-post").value.trim())) { err.textContent = "Poskod mesti 5 digit, cth. 43000."; err.hidden = false; $("#f-post").focus(); return; }
   err.hidden = true;
+  const v0 = id => document.getElementById(id).value.trim();
+  window.fireaMatch && fireaMatch({ nama: v0("f-name"), tel: v0("f-phone"), bandar: v0("f-city"), negeri: v0("f-state"), poskod: v0("f-post") });
   const { p, ship, total } = calc();
   const ev = { value: total, currency: "MYR", content_name: p.kind, num_items: p.qty };
   const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Menghantar pesanan…";

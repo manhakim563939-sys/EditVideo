@@ -537,6 +537,7 @@ $("#orderForm").addEventListener("submit", async e => {
   if (!/^\d{5}$/.test(v("f-post"))) { err.textContent = "Poskod mesti 5 digit, cth. 43000."; err.hidden = false; $("#f-post").focus(); return; }
   err.hidden = true;
   const { p, ship, total } = calc();
+  window.fireaMatch && fireaMatch({ nama: v("f-name"), tel: v("f-phone"), bandar: v("f-city"), negeri: v("f-state"), poskod: v("f-post") });
   const pay = document.querySelector('input[name="pay"]:checked').value;
   const ev = { value: total, currency: "MYR", content_name: p.name, num_items: p.qty };
   const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Menghantar…";

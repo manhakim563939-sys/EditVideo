@@ -25,6 +25,23 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1727644342009474');
 fbq('track', 'PageView');
+/* Manual advanced matching: maklumat pembeli dihantar ke Meta (disulitkan oleh pixel) bila order dihantar */
+window.fireaMatch = function (o) {
+  try {
+    if (!o || !window.fbq) return;
+    var low = function (s) { return String(s || "").toLowerCase().replace(/[^a-z]/g, ""); };
+    var ph = String(o.tel || "").replace(/\D/g, ""); if (ph.charAt(0) === "0") ph = "6" + ph; else if (ph && ph.indexOf("6") !== 0) ph = "60" + ph;
+    var nm = String(o.nama || "").trim().split(/\s+/).filter(function (w) { return !/^(bin|binti|bt|bte|b\.?|a\/l|a\/p)$/i.test(w); });
+    var d = { country: "my" };
+    if (ph.length >= 10) d.ph = ph;
+    if (nm[0]) d.fn = low(nm[0]);
+    if (nm.length > 1) d.ln = low(nm[nm.length - 1]);
+    if (o.bandar) d.ct = low(o.bandar);
+    if (o.negeri) d.st = low(String(o.negeri).replace(/^WP\s*/i, ""));
+    if (/^\d{5}$/.test(String(o.poskod || ""))) d.zp = String(o.poskod);
+    fbq('init', '1727644342009474', d);
+  } catch (e) {}
+};
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1727644342009474&ev=PageView&noscript=1"
@@ -163,6 +180,7 @@ if (!o && hashTok) {
   } catch (_) {}
 }
 if (o && o.token && !location.hash) history.replaceState(null, "", location.pathname + location.search + "#" + o.token);
+if (o) window.fireaMatch && fireaMatch(o);
 const isDuit = o && o.bayar === "DUITNOW";
 const qs = new URLSearchParams(location.search);
 const isOnline = (o && o.bayar === "ONLINE") || qs.has("billplz[id]");

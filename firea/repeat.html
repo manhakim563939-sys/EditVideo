@@ -168,6 +168,7 @@ $("orderForm").addEventListener("submit", async e => {
   if (!/^\d{5}$/.test(v("f-post"))) { err.textContent = "Poskod mesti 5 digit, cth. 43000."; err.hidden = false; $("f-post").focus(); return; }
   if (v("f-kod") && !kodSah()) { err.textContent = "Kod voucher tak sah. Betulkan atau kosongkan ruangan kod."; err.hidden = false; $("f-kod").focus(); return; }
   err.hidden = true;
+  window.fireaMatch && fireaMatch({ nama: v("f-name"), tel: v("f-phone"), bandar: v("f-city"), negeri: v("f-state"), poskod: v("f-post") });
   const q = qty(), bayar = document.querySelector('input[name="pay"]:checked').value, online = bayar === "ONLINE";
   const body = { qty: q, negeri: v("f-state"), nama: v("f-name"), tel: v("f-phone"), alamat: v("f-addr"), poskod: v("f-post"), bandar: v("f-city"), bayar, sumber: "repeat", kod: kodSah() ? VOUCHER : "", website: v("f-website") };
   const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Menghantar…";

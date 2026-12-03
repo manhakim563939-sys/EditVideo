@@ -23,6 +23,23 @@ s.parentNode.insertBefore(t,s)}}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '{PIXEL_ID}');
 fbq('track', 'PageView');
+/* Manual advanced matching: maklumat pembeli dihantar ke Meta (disulitkan oleh pixel) bila order dihantar */
+window.fireaMatch = function (o) {{
+  try {{
+    if (!o || !window.fbq) return;
+    var low = function (s) {{ return String(s || "").toLowerCase().replace(/[^a-z]/g, ""); }};
+    var ph = String(o.tel || "").replace(/\\D/g, ""); if (ph.charAt(0) === "0") ph = "6" + ph; else if (ph && ph.indexOf("6") !== 0) ph = "60" + ph;
+    var nm = String(o.nama || "").trim().split(/\\s+/).filter(function (w) {{ return !/^(bin|binti|bt|bte|b\\.?|a\\/l|a\\/p)$/i.test(w); }});
+    var d = {{ country: "my" }};
+    if (ph.length >= 10) d.ph = ph;
+    if (nm[0]) d.fn = low(nm[0]);
+    if (nm.length > 1) d.ln = low(nm[nm.length - 1]);
+    if (o.bandar) d.ct = low(o.bandar);
+    if (o.negeri) d.st = low(String(o.negeri).replace(/^WP\\s*/i, ""));
+    if (/^\\d{{5}}$/.test(String(o.poskod || ""))) d.zp = String(o.poskod);
+    fbq('init', '{PIXEL_ID}', d);
+  }} catch (e) {{}}
+}};
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id={PIXEL_ID}&ev=PageView&noscript=1"
