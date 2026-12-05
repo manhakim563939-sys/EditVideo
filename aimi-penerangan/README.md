@@ -14,7 +14,7 @@ sumber itu dan tidak disimpan dalam Git (220MB): jana semula dengan
 | `AimiCurtain_Pendek3_SingaporePleat_2K.mp4` | Singapore pleat | 52.45–75.8 |
 | `AimiCurtain_Pendek4_KainBajet_2K.mp4` | Kenapa harga langsir berbeza (kali 2/3/4) | 75.8–80.3 + 83.5–94.05 + 103.1–115.15 |
 | `AimiCurtain_Pendek5_JenisKain_2K.mp4` | Basic RM30 / Medium RM39 / Premium RM48 semeter | 115.1–153.45 |
-| `AimiCurtain_Pendek6_FaktorHarga_2K.mp4` | Apa yang tentukan harga + CTA WhatsApp | 112.0–115.15 + 153.45–167.74 |
+| `AimiCurtain_Pendek6_FaktorHarga_2K.mp4` | Apa yang tentukan harga + CTA nombor telefon | 112.0–115.15 + 153.45–167.74 |
 
 Sari kata asal dibuang dengan crop dan diganti sari kata baru yang dibetulkan (`audio/edits.py`).
 Muzik latar: `audio/music.py`. Potongan & sari kata: `audio/edits.py` → `src/edits.json`.
