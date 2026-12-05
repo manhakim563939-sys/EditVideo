@@ -17,5 +17,5 @@ sumber itu dan tidak disimpan dalam Git (220MB): jana semula dengan
 | `AimiCurtain_Pendek6_FaktorHarga_2K.mp4` | Apa yang tentukan harga + CTA nombor telefon | 112.0–115.15 + 153.45–167.74 |
 
 Sari kata asal dibuang dengan crop dan diganti sari kata baru yang dibetulkan (`audio/edits.py`).
-Muzik latar: `audio/music.py`. Potongan & sari kata: `audio/edits.py` → `src/edits.json`.
+Tiada muzik latar (suara Aimi sahaja). Potongan & sari kata: `audio/edits.py` → `src/edits.json`.
 Render: `npx remotion render src/index.ts <Penuh|Pendek1..6> out/x.mp4 --scale=1.3333333333333333 --crf=17`.

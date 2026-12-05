@@ -211,7 +211,6 @@ export const Main: React.FC<{ name: string }> = ({ name }) => {
   useFonts();
   const e = (data.edits as Record<string, Edit>)[name];
   const END = Math.round(e.dur * FPS);
-  const total = END + Math.round(data.endCard * FPS);
   return (
     <AbsoluteFill style={{ backgroundColor: C.deep }}>
       {e.segs.map((g, i) => (
@@ -225,12 +224,6 @@ export const Main: React.FC<{ name: string }> = ({ name }) => {
         <Intro lines={e.title} />
       </Sequence>
       <Sequence from={END}><EndCard /></Sequence>
-      <Audio src={staticFile("music.wav")} volume={(f) => {
-        const intro = interpolate(f, [0, 0.4 * FPS, 2.8 * FPS], [0.32, 0.32, 0.1], clamp);
-        const end = interpolate(f, [END - 6, END + 6], [0, 0.3], clamp);
-        const fadeOut = interpolate(f, [total - 15, total - 1], [1, 0], clamp);
-        return Math.max(intro, 0.1, end) * fadeOut;
-      }} />
     </AbsoluteFill>
   );
 };
