@@ -1,0 +1,990 @@
+{
+ "fps": 30,
+ "endCard": 3.0,
+ "intro": 0.0,
+ "edits": {
+  "Penuh": {
+   "title": [
+    "JENIS LANGSIR",
+    "& KAIN",
+    "DI AIMI CURTAIN"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 166.84,
+     "in": 0.9
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 3.4,
+     "t": "Langsir yang ada kat *Aimi Curtain* tu ada banyak jenis"
+    },
+    {
+     "s": 4.4,
+     "e": 6.7,
+     "t": "Tapi yang biasa customer pilih ialah jenis *eyelet* macam ni"
+    },
+    {
+     "s": 6.9,
+     "e": 10.7,
+     "t": "Pakai kayu, dan juga dia pakai *ring*"
+    },
+    {
+     "s": 10.9,
+     "e": 12.6,
+     "t": "Dia pakai ring macam ni"
+    },
+    {
+     "s": 12.8,
+     "e": 15.6,
+     "t": "Dari segi kebaikan dia, dari segi *alun*"
+    },
+    {
+     "s": 15.8,
+     "e": 17.6,
+     "t": "Alun dia nampak *cantik* macam ni"
+    },
+    {
+     "s": 17.9,
+     "e": 20.6,
+     "t": "Yang ke-2, yang *latest*"
+    },
+    {
+     "s": 20.7,
+     "e": 24.3,
+     "t": "Antara yang *hot*, yang orang selalu pilih"
+    },
+    {
+     "s": 24.5,
+     "e": 25.8,
+     "t": "*S fold* ataupun *ripple fold*"
+    },
+    {
+     "s": 25.9,
+     "e": 28.1,
+     "t": "Cara guna dia macam ni, kita *butang*"
+    },
+    {
+     "s": 28.1,
+     "e": 30.9,
+     "t": "Sangkut macam ni dan guna *track* macam ni"
+    },
+    {
+     "s": 31.1,
+     "e": 32.6,
+     "t": "Kelebihan dia yang ni"
+    },
+    {
+     "s": 32.6,
+     "e": 35.6,
+     "t": "Dalam ni dia ada *tali*, so dia punya"
+    },
+    {
+     "s": 35.7,
+     "e": 38.7,
+     "t": "gerakan tu agak *terhad*. Bila kita tarik"
+    },
+    {
+     "s": 38.8,
+     "e": 42.4,
+     "t": "depan, yang belakang tu akan *terikut sama*"
+    },
+    {
+     "s": 42.5,
+     "e": 45.9,
+     "t": "Langsir akan *teralun cantik* berbanding eyelet"
+    },
+    {
+     "s": 46.1,
+     "e": 47.5,
+     "t": "Dan kalau kita tarik, nampak"
+    },
+    {
+     "s": 47.6,
+     "e": 51.5,
+     "t": "belakang tu jadi *renggang-renggang* kat sini"
+    },
+    {
+     "s": 51.6,
+     "e": 53.7,
+     "t": "Yang ke-3, *Singapore pleat* macam ni"
+    },
+    {
+     "s": 53.7,
+     "e": 56.1,
+     "t": "Lipatan dah *siap-siap* macam tu. Kelebihan dia,"
+    },
+    {
+     "s": 56.4,
+     "e": 59.9,
+     "t": "*tak nampak track*. Yang ni kita pakai railing biasa"
+    },
+    {
+     "s": 60.0,
+     "e": 63.2,
+     "t": "Railing biasa yang *common* kita guna"
+    },
+    {
+     "s": 63.4,
+     "e": 65.6,
+     "t": "Yang *trend* sekarang, orang suka pakai yang ni"
+    },
+    {
+     "s": 65.8,
+     "e": 68.5,
+     "t": "Yang ni dia sama konsep dengan"
+    },
+    {
+     "s": 68.6,
+     "e": 71.7,
+     "t": "*eyelet*. Segi ketahanan, kita guna *butang*"
+    },
+    {
+     "s": 72.0,
+     "e": 74.8,
+     "t": "Nak cuci, nak basuh tu agak *senang*"
+    },
+    {
+     "s": 75.0,
+     "e": 77.3,
+     "t": "Penggunaan kain tu *mempengaruhi bajet*"
+    },
+    {
+     "s": 77.4,
+     "e": 79.3,
+     "t": "Sebab yang ni kita akan"
+    },
+    {
+     "s": 82.7,
+     "e": 83.5,
+     "t": "*kali 2*. Kalau kita nak kedut,"
+    },
+    {
+     "s": 83.7,
+     "e": 85.5,
+     "t": "biasa *kali 3* dah okey"
+    },
+    {
+     "s": 85.8,
+     "e": 87.0,
+     "t": "Kalau nak *cantik* lagi,"
+    },
+    {
+     "s": 87.0,
+     "e": 89.1,
+     "t": "*kali 4*. Penggunaan kain banyak sikit"
+    },
+    {
+     "s": 89.6,
+     "e": 93.1,
+     "t": "Tu yang *menentukan bajet*. Yang ke-2, jenis kain"
+    },
+    {
+     "s": 93.2,
+     "e": 97.7,
+     "t": "Aimi Curtain ada *3 jenis*: *basic*, *medium*, *premium*"
+    },
+    {
+     "s": 97.8,
+     "e": 99.9,
+     "t": "S fold ni biasa kita akan"
+    },
+    {
+     "s": 99.9,
+     "e": 102.1,
+     "t": "*kali 3*. Penggunaan kain jadi banyak sikit"
+    },
+    {
+     "s": 102.3,
+     "e": 105.2,
+     "t": "Beza dengan yang ni, kain dia *kali 2* sahaja"
+    },
+    {
+     "s": 105.3,
+     "e": 108.5,
+     "t": "Contoh eyelet, kalau nak cantik kena *kali 4*"
+    },
+    {
+     "s": 108.9,
+     "e": 111.1,
+     "t": "So lagi banyak kain, *lagi cantik*"
+    },
+    {
+     "s": 111.2,
+     "e": 114.2,
+     "t": "Lagi banyak gelung. Customer selalu tanya pasal *harga*"
+    },
+    {
+     "s": 114.3,
+     "e": 116.3,
+     "t": "Untuk yang ni, *basic blackout*"
+    },
+    {
+     "s": 116.3,
+     "e": 117.4,
+     "t": "Yang ni *murah* sikit"
+    },
+    {
+     "s": 117.5,
+     "e": 119.7,
+     "t": "Untuk *medium*, dia ada yang macam"
+    },
+    {
+     "s": 119.8,
+     "e": 121.4,
+     "t": "*tekstur* macam ni"
+    },
+    {
+     "s": 121.4,
+     "e": 123.3,
+     "t": "Untuk *premium*"
+    },
+    {
+     "s": 123.3,
+     "e": 125.8,
+     "t": "Dari segi material, kalau kita tengok"
+    },
+    {
+     "s": 125.8,
+     "e": 129.0,
+     "t": "*basic*, kain ni mudah"
+    },
+    {
+     "s": 129.1,
+     "e": 130.3,
+     "t": "mudah *tertarik benang*"
+    },
+    {
+     "s": 130.4,
+     "e": 133.4,
+     "t": "Kalau nak pakai untuk *bilik*, yang ni"
+    },
+    {
+     "s": 133.8,
+     "e": 137.3,
+     "t": "dicadangkan. Yang ni semeter *RM30*"
+    },
+    {
+     "s": 137.4,
+     "e": 139.5,
+     "t": "Yang ni semeter *RM39*, yang ni *RM48*"
+    },
+    {
+     "s": 139.6,
+     "e": 141.4,
+     "t": "Boleh pakai untuk *ruang tamu*"
+    },
+    {
+     "s": 141.6,
+     "e": 144.2,
+     "t": "Yang *premium*, dia lagi *flowy*"
+    },
+    {
+     "s": 144.2,
+     "e": 147.9,
+     "t": "Lagi cantik. Langsir akan *teralun cantik*, flowy"
+    },
+    {
+     "s": 148.2,
+     "e": 150.1,
+     "t": "Memang nampak *premium*"
+    },
+    {
+     "s": 150.2,
+     "e": 152.5,
+     "t": "*5, 6 tahun* tu masih lagi okey"
+    },
+    {
+     "s": 152.6,
+     "e": 155.6,
+     "t": "Satu lagi yang mempengaruhi *harga*"
+    },
+    {
+     "s": 156.1,
+     "e": 159.5,
+     "t": "*Ketinggian* dan *kelebaran* tingkap"
+    },
+    {
+     "s": 159.6,
+     "e": 162.9,
+     "t": "Bagi warga *Kulim* yang nak tempah langsir"
+    },
+    {
+     "s": 163.4,
+     "e": 166.8,
+     "t": "atau nak *consult*, hubungi nombor di bawah"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 4.4,
+     "e": 17.7,
+     "n": "1",
+     "t": "EYELET"
+    },
+    {
+     "k": "chapter",
+     "s": 17.9,
+     "e": 51.5,
+     "n": "2",
+     "t": "S FOLD / RIPPLE FOLD"
+    },
+    {
+     "k": "chapter",
+     "s": 51.6,
+     "e": 74.8,
+     "n": "3",
+     "t": "SINGAPORE PLEAT"
+    },
+    {
+     "k": "chapter",
+     "s": 75.0,
+     "e": 114.2,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "chapter",
+     "s": 114.3,
+     "e": 152.5,
+     "n": "",
+     "t": "3 JENIS KAIN"
+    },
+    {
+     "k": "chapter",
+     "s": 152.6,
+     "e": 159.5,
+     "n": "",
+     "t": "FAKTOR HARGA"
+    },
+    {
+     "k": "mult",
+     "s": 82.7,
+     "e": 93.1,
+     "at": [
+      82.7,
+      83.7,
+      87.0
+     ]
+    },
+    {
+     "k": "mult",
+     "s": 97.8,
+     "e": 111.1,
+     "at": [
+      102.3,
+      99.9,
+      105.3
+     ]
+    },
+    {
+     "k": "price",
+     "s": 114.3,
+     "e": 152.5,
+     "at": [
+      114.3,
+      117.5,
+      121.4
+     ],
+     "p": [
+      133.8,
+      137.4,
+      138.4
+     ]
+    },
+    {
+     "k": "size",
+     "s": 156.1,
+     "e": 159.5
+    }
+   ],
+   "dur": 166.84,
+   "cta": true
+  },
+  "Pendek1": {
+   "title": [
+    "LANGSIR EYELET",
+    "PALING RAMAI PILIH"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 13.4,
+     "in": 5.2
+    },
+    {
+     "s": 13.4,
+     "e": 19.35,
+     "in": 106.1
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 2.4,
+     "t": "Tapi yang biasa customer pilih ialah jenis *eyelet* macam ni"
+    },
+    {
+     "s": 2.6,
+     "e": 6.4,
+     "t": "Pakai kayu, dan juga dia pakai *ring*"
+    },
+    {
+     "s": 6.6,
+     "e": 8.3,
+     "t": "Dia pakai ring macam ni"
+    },
+    {
+     "s": 8.5,
+     "e": 11.3,
+     "t": "Dari segi kebaikan dia, dari segi *alun*"
+    },
+    {
+     "s": 11.5,
+     "e": 13.3,
+     "t": "Alun dia nampak *cantik* macam ni"
+    },
+    {
+     "s": 13.5,
+     "e": 16.7,
+     "t": "Contoh eyelet, kalau nak cantik kena *kali 4*"
+    },
+    {
+     "s": 17.1,
+     "e": 19.3,
+     "t": "So lagi banyak kain, *lagi cantik*"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.1,
+     "e": 13.4,
+     "n": "1",
+     "t": "EYELET"
+    },
+    {
+     "k": "chapter",
+     "s": 13.4,
+     "e": 19.35,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "mult",
+     "s": 13.4,
+     "e": 19.3,
+     "at": [
+      10.5,
+      8.1,
+      13.5
+     ]
+    }
+   ],
+   "dur": 19.35,
+   "cta": false
+  },
+  "Pendek2": {
+   "title": [
+    "S FOLD / RIPPLE FOLD",
+    "YANG PALING HOT"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 33.75,
+     "in": 18.7
+    },
+    {
+     "s": 33.75,
+     "e": 38.2,
+     "in": 98.6
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 2.8,
+     "t": "Yang ke-2, yang *latest*"
+    },
+    {
+     "s": 2.9,
+     "e": 6.5,
+     "t": "Antara yang *hot*, yang orang selalu pilih"
+    },
+    {
+     "s": 6.7,
+     "e": 8.0,
+     "t": "*S fold* ataupun *ripple fold*"
+    },
+    {
+     "s": 8.1,
+     "e": 10.3,
+     "t": "Cara guna dia macam ni, kita *butang*"
+    },
+    {
+     "s": 10.3,
+     "e": 13.1,
+     "t": "Sangkut macam ni dan guna *track* macam ni"
+    },
+    {
+     "s": 13.3,
+     "e": 14.8,
+     "t": "Kelebihan dia yang ni"
+    },
+    {
+     "s": 14.8,
+     "e": 17.8,
+     "t": "Dalam ni dia ada *tali*, so dia punya"
+    },
+    {
+     "s": 17.9,
+     "e": 20.9,
+     "t": "gerakan tu agak *terhad*. Bila kita tarik"
+    },
+    {
+     "s": 21.0,
+     "e": 24.6,
+     "t": "depan, yang belakang tu akan *terikut sama*"
+    },
+    {
+     "s": 24.7,
+     "e": 28.1,
+     "t": "Langsir akan *teralun cantik* berbanding eyelet"
+    },
+    {
+     "s": 28.3,
+     "e": 29.7,
+     "t": "Dan kalau kita tarik, nampak"
+    },
+    {
+     "s": 29.8,
+     "e": 33.7,
+     "t": "belakang tu jadi *renggang-renggang* kat sini"
+    },
+    {
+     "s": 33.85,
+     "e": 35.95,
+     "t": "S fold ni biasa kita akan"
+    },
+    {
+     "s": 35.95,
+     "e": 38.15,
+     "t": "*kali 3*. Penggunaan kain jadi banyak sikit"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.1,
+     "e": 33.7,
+     "n": "2",
+     "t": "S FOLD / RIPPLE FOLD"
+    },
+    {
+     "k": "chapter",
+     "s": 33.75,
+     "e": 38.2,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "mult",
+     "s": 33.85,
+     "e": 38.2,
+     "at": [
+      38.35,
+      35.95,
+      41.35
+     ]
+    }
+   ],
+   "dur": 38.2,
+   "cta": false
+  },
+  "Pendek3": {
+   "title": [
+    "SINGAPORE PLEAT",
+    "TAK NAMPAK TRACK"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 23.35,
+     "in": 52.45
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.05,
+     "e": 2.15,
+     "t": "Yang ke-3, *Singapore pleat* macam ni"
+    },
+    {
+     "s": 2.15,
+     "e": 4.55,
+     "t": "Lipatan dah *siap-siap* macam tu. Kelebihan dia,"
+    },
+    {
+     "s": 4.85,
+     "e": 8.35,
+     "t": "*tak nampak track*. Yang ni kita pakai railing biasa"
+    },
+    {
+     "s": 8.45,
+     "e": 11.65,
+     "t": "Railing biasa yang *common* kita guna"
+    },
+    {
+     "s": 11.85,
+     "e": 14.05,
+     "t": "Yang *trend* sekarang, orang suka pakai yang ni"
+    },
+    {
+     "s": 14.25,
+     "e": 16.95,
+     "t": "Yang ni dia sama konsep dengan"
+    },
+    {
+     "s": 17.05,
+     "e": 20.15,
+     "t": "*eyelet*. Segi ketahanan, kita guna *butang*"
+    },
+    {
+     "s": 20.45,
+     "e": 23.25,
+     "t": "Nak cuci, nak basuh tu agak *senang*"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.05,
+     "e": 23.25,
+     "n": "3",
+     "t": "SINGAPORE PLEAT"
+    }
+   ],
+   "dur": 23.35,
+   "cta": false
+  },
+  "Pendek4": {
+   "title": [
+    "KENAPA HARGA",
+    "LANGSIR BERBEZA?"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 4.5,
+     "in": 75.8
+    },
+    {
+     "s": 4.5,
+     "e": 15.05,
+     "in": 83.5
+    },
+    {
+     "s": 15.05,
+     "e": 27.1,
+     "in": 103.1
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 2.4,
+     "t": "Penggunaan kain tu *mempengaruhi bajet*"
+    },
+    {
+     "s": 2.5,
+     "e": 4.4,
+     "t": "Sebab yang ni kita akan"
+    },
+    {
+     "s": 4.6,
+     "e": 5.4,
+     "t": "*kali 2*. Kalau kita nak kedut,"
+    },
+    {
+     "s": 5.6,
+     "e": 7.4,
+     "t": "biasa *kali 3* dah okey"
+    },
+    {
+     "s": 7.7,
+     "e": 8.9,
+     "t": "Kalau nak *cantik* lagi,"
+    },
+    {
+     "s": 8.9,
+     "e": 11.0,
+     "t": "*kali 4*. Penggunaan kain banyak sikit"
+    },
+    {
+     "s": 11.5,
+     "e": 15.0,
+     "t": "Tu yang *menentukan bajet*. Yang ke-2, jenis kain"
+    },
+    {
+     "s": 15.15,
+     "e": 18.05,
+     "t": "Beza dengan yang ni, kain dia *kali 2* sahaja"
+    },
+    {
+     "s": 18.15,
+     "e": 21.35,
+     "t": "Contoh eyelet, kalau nak cantik kena *kali 4*"
+    },
+    {
+     "s": 21.75,
+     "e": 23.95,
+     "t": "So lagi banyak kain, *lagi cantik*"
+    },
+    {
+     "s": 24.05,
+     "e": 27.05,
+     "t": "Lagi banyak gelung. Customer selalu tanya pasal *harga*"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.1,
+     "e": 4.5,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "chapter",
+     "s": 4.5,
+     "e": 15.05,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "mult",
+     "s": 4.6,
+     "e": 15.0,
+     "at": [
+      4.6,
+      5.6,
+      8.9
+     ]
+    },
+    {
+     "k": "chapter",
+     "s": 15.05,
+     "e": 27.05,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "mult",
+     "s": 15.05,
+     "e": 23.95,
+     "at": [
+      15.15,
+      12.75,
+      18.15
+     ]
+    }
+   ],
+   "dur": 27.1,
+   "cta": false
+  },
+  "Pendek5": {
+   "title": [
+    "BASIC, MEDIUM",
+    "ATAU PREMIUM?"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 38.35,
+     "in": 115.1
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 2.1,
+     "t": "Untuk yang ni, *basic blackout*"
+    },
+    {
+     "s": 2.1,
+     "e": 3.2,
+     "t": "Yang ni *murah* sikit"
+    },
+    {
+     "s": 3.3,
+     "e": 5.5,
+     "t": "Untuk *medium*, dia ada yang macam"
+    },
+    {
+     "s": 5.6,
+     "e": 7.2,
+     "t": "*tekstur* macam ni"
+    },
+    {
+     "s": 7.2,
+     "e": 9.1,
+     "t": "Untuk *premium*"
+    },
+    {
+     "s": 9.1,
+     "e": 11.6,
+     "t": "Dari segi material, kalau kita tengok"
+    },
+    {
+     "s": 11.6,
+     "e": 14.8,
+     "t": "*basic*, kain ni mudah"
+    },
+    {
+     "s": 14.9,
+     "e": 16.1,
+     "t": "mudah *tertarik benang*"
+    },
+    {
+     "s": 16.2,
+     "e": 19.2,
+     "t": "Kalau nak pakai untuk *bilik*, yang ni"
+    },
+    {
+     "s": 19.6,
+     "e": 23.1,
+     "t": "dicadangkan. Yang ni semeter *RM30*"
+    },
+    {
+     "s": 23.2,
+     "e": 25.3,
+     "t": "Yang ni semeter *RM39*, yang ni *RM48*"
+    },
+    {
+     "s": 25.4,
+     "e": 27.2,
+     "t": "Boleh pakai untuk *ruang tamu*"
+    },
+    {
+     "s": 27.4,
+     "e": 30.0,
+     "t": "Yang *premium*, dia lagi *flowy*"
+    },
+    {
+     "s": 30.0,
+     "e": 33.7,
+     "t": "Lagi cantik. Langsir akan *teralun cantik*, flowy"
+    },
+    {
+     "s": 34.0,
+     "e": 35.9,
+     "t": "Memang nampak *premium*"
+    },
+    {
+     "s": 36.0,
+     "e": 38.3,
+     "t": "*5, 6 tahun* tu masih lagi okey"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.1,
+     "e": 38.3,
+     "n": "",
+     "t": "3 JENIS KAIN"
+    },
+    {
+     "k": "price",
+     "s": 0.1,
+     "e": 38.3,
+     "at": [
+      0.1,
+      3.3,
+      7.2
+     ],
+     "p": [
+      19.6,
+      23.2,
+      24.2
+     ]
+    }
+   ],
+   "dur": 38.35,
+   "cta": false
+  },
+  "Pendek6": {
+   "title": [
+    "APA YANG TENTUKAN",
+    "HARGA LANGSIR?"
+   ],
+   "segs": [
+    {
+     "s": 0.0,
+     "e": 3.15,
+     "in": 112.0
+    },
+    {
+     "s": 3.15,
+     "e": 17.44,
+     "in": 153.45
+    }
+   ],
+   "caps": [
+    {
+     "s": 0.1,
+     "e": 3.1,
+     "t": "Lagi banyak gelung. Customer selalu tanya pasal *harga*"
+    },
+    {
+     "s": 3.2,
+     "e": 6.2,
+     "t": "Satu lagi yang mempengaruhi *harga*"
+    },
+    {
+     "s": 6.7,
+     "e": 10.1,
+     "t": "*Ketinggian* dan *kelebaran* tingkap"
+    },
+    {
+     "s": 10.2,
+     "e": 13.5,
+     "t": "Bagi warga *Kulim* yang nak tempah langsir"
+    },
+    {
+     "s": 14.0,
+     "e": 17.4,
+     "t": "atau nak *consult*, hubungi nombor di bawah"
+    }
+   ],
+   "ovs": [
+    {
+     "k": "chapter",
+     "s": 0.0,
+     "e": 3.1,
+     "n": "",
+     "t": "KAIN & BAJET"
+    },
+    {
+     "k": "chapter",
+     "s": 3.2,
+     "e": 10.1,
+     "n": "",
+     "t": "FAKTOR HARGA"
+    },
+    {
+     "k": "size",
+     "s": 6.7,
+     "e": 10.1
+    }
+   ],
+   "dur": 17.44,
+   "cta": true
+  }
+ }
+}
