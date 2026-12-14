@@ -5,16 +5,17 @@ export const STATES = ["Johor", "Kedah", "Kelantan", "Melaka", "Negeri Sembilan"
 export const isEast = negeri => /Sabah|Sarawak|Labuan/.test(negeri);
 
 // Voucher pembelian kedua (dicetak pada flyer dalam parcel, untuk order di website). Diskaun ikut pakej.
-export const VOUCHER = "FIREAMUSK";
-export const DISKAUN = { 1: 6, 2: 6, 3: 10 };
-export const kodSah = kod => String(kod || "").trim().toUpperCase().replace(/\s+/g, "") === VOUCHER;
+// FIREAMUSK: flyer A6 / poster WhatsApp. FIREAKEDUA: kad "Terima Kasih" lama (RM5 semua pakej).
+export const VOUCHERS = { FIREAMUSK: { 1: 6, 2: 6, 3: 10 }, FIREAKEDUA: { 1: 5, 2: 5, 3: 5 } };
+export const normKod = kod => String(kod || "").trim().toUpperCase().replace(/\s+/g, "");
+export const kodSah = kod => normKod(kod) in VOUCHERS;
 
 export function quote(qty, negeri, kod) {
   const price = PACKAGES[qty];
   if (!price || !STATES.includes(negeri)) return null;
   const pos = isEast(negeri) ? EAST_SHIPPING : 0;
-  const diskaun = kodSah(kod) ? DISKAUN[qty] || 0 : 0;
-  return { qty, price, pos, diskaun, voucher: diskaun ? VOUCHER : "", jumlah: price - diskaun + pos };
+  const k = normKod(kod), diskaun = kodSah(k) ? VOUCHERS[k][qty] || 0 : 0;
+  return { qty, price, pos, diskaun, voucher: diskaun ? k : "", jumlah: price - diskaun + pos };
 }
 const SUMBER = { shop: "fireadeodorant.com/shop", repeat: "fireadeodorant.com/repeat" };
 export const sumberLabel = s => SUMBER[s] || "fireadeodorant.com";
