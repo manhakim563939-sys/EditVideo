@@ -141,3 +141,13 @@ Tekan link ni, kod FIREAMUSK terus masuk:
 👉 https://fireadeodorant.com/repeat/?kod=FIREAMUSK
 
 Free pos Semenanjung. Boleh bayar FPX atau COD 🌸
+
+### /diskaun
+_Lepas pelanggan bagi feedback (kad Terima Kasih / kod FIREAKEDUA)_
+
+Terima kasih banyak kak atas feedback 🥰 Sebagai tanda terima kasih, akak layak dapat diskaun untuk pembelian kedua, ketiga dan seterusnya bila beli di website kami.
+
+Tekan link ni, kod FIREAKEDUA terus masuk:
+👉 https://fireadeodorant.com/repeat/?kod=FIREAKEDUA
+
+Akak boleh pilih nak bayar terus (FPX / kad) atau COD macam biasa. Cuma pastikan order dibuat melalui website ya kak 🌸
