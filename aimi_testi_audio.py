@@ -67,9 +67,6 @@ PAGES = [(8.60, 14.10), (14.10, 17.05), (30.55, 36.20), (37.25, 43.00), (43.00, 
 for s, e in PAGES:
     add(whoosh(), out_t(s) - 0.15, 0.25)
     add(whoosh(), out_t(e) - 0.15, 0.18)
-for s in [0.1, 0.5, out_t(16.0), out_t(33.9), out_t(39.9), out_t(44.6), out_t(51.6), out_t(17.1), out_t(24.0),
-          out_t(46.9), out_t(55.0), out_t(59.5)]:
-    add(pop(), s, 0.3)
 for k in range(4):
     add(tick(), out_t(14.4) + k * 0.22, 0.25)
 for k in range(5):

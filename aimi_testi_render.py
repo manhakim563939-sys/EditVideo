@@ -10,6 +10,7 @@ import math
 import subprocess
 import sys
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -403,15 +404,32 @@ def reader():
         fi += 1
 
 
+A_STARTS = sorted({0.0} | {p[1] for p in PAGES})
+PUNCH = [0.0] + [tt for tt, _, _ in TAGS]
+
+
+def zoom_img(arr, z, cy_frac=0.4):
+    """Sub-pixel smooth zoom about (W/2, cy_frac*H) with cv2 (no jitter on slow zooms)."""
+    if abs(z - 1.0) < 1e-4:
+        return arr
+    cx, cy = W / 2, H * cy_frac
+    M = np.float32([[z, 0, cx * (1 - z)], [0, z, cy * (1 - z)]])
+    return cv2.warpAffine(arr, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+def a_zoom(t):
+    a0 = max(s for s in A_STARTS if s <= t + 1e-6)
+    lt = t - a0
+    z = 1.07 - 0.07 * math.cos(2 * math.pi * lt / 7.0)   # slow zoom in then out, 7 s cycle
+    for p in PUNCH + [a0]:                                 # quick punch-in on tags / segment start
+        d = t - p
+        if 0 <= d < 0.45:
+            z += 0.06 * (1 - ease_out(d / 0.45))
+    return z
+
+
 def a_roll(img, t):
-    # alternate gentle punch-in per A segment
-    seg = sum(1 for p in PAGES if p[1] <= t)
-    z = 1.0 if seg % 2 == 0 else 1.08
-    im = Image.fromarray(img)
-    if z != 1.0:
-        w2, h2 = int(W / z), int(H / z)
-        x0, y0 = (W - w2) // 2, int((H - h2) * 0.4)
-        im = im.crop((x0, y0, x0 + w2, y0 + h2)).resize((W, H), Image.LANCZOS)
+    im = Image.fromarray(zoom_img(img, a_zoom(t)))
     c = im.convert("RGBA")
     # header plate hides the old burned-in captions (y 70-170)
     hdr = Image.new("RGBA", (W, 210), (0, 0, 0, 0))
@@ -436,10 +454,9 @@ def frame(t, img):
             c = BGP.copy()
             fn(c, t, *args)
             lt = t - s
-            if lt < 0.25:  # entry punch
-                k = 1.06 - 0.06 * ease_out(lt / 0.25)
-                w2, h2 = int(W / k), int(H / k)
-                c = c.crop(((W - w2) // 2, (H - h2) // 2, (W - w2) // 2 + w2, (H - h2) // 2 + h2)).resize((W, H))
+            # entry punch then a slow push-in for the rest of the page
+            k = 1.0 + 0.035 * clamp(lt / (e - s)) + (0.06 * (1 - ease_out(lt / 0.3)) if lt < 0.3 else 0)
+            c = Image.fromarray(zoom_img(np.asarray(c), k, 0.5), "RGBA")
             draw_caption(c, t, 1760)
             return c
     c = a_roll(img, t)
