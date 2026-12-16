@@ -20,8 +20,9 @@ W, H, FPS = 1080, 1920, 30
 CUT0, CUT1 = 26.90, 30.55
 SRC_DUR = 62.64
 BODY = SRC_DUR - (CUT1 - CUT0)
+OUTRO = 5.0          # extra 5 s: tail of the Aimi Curtain ad (b1) before the end card
 END = 2.2
-DUR = BODY + END
+DUR = BODY + OUTRO + END
 N = int(DUR * FPS)
 
 
@@ -329,14 +330,14 @@ def page_end(c, t, t0):
 PAGES = [
     (out_t(8.60), out_t(14.10), page_path, (out_t(8.60), out_t(11.84))),
     (out_t(14.10), out_t(17.05), page_bars, (out_t(14.10), out_t(16.0))),
-    (out_t(30.55), out_t(36.20), page_customers, (out_t(30.55), out_t(33.9))),
+    (out_t(33.30), out_t(36.20), page_customers, (out_t(33.10), out_t(34.6))),
     (out_t(37.25), out_t(43.00), page_rating, (out_t(37.25), out_t(39.9))),
     (out_t(43.00), out_t(46.80), page_roas, (out_t(43.00), out_t(44.6))),
     (out_t(50.45), out_t(54.00), page_compare, (out_t(50.45), out_t(51.6))),
 ]
 
 # A-roll tags (out time, text, gold?)
-TAGS = [(out_t(17.1), "IDEA-IDEA MARKETING", True), (out_t(24.0), "ADA TEMPAT BERTANYA", True),
+TAGS = [(out_t(24.0), "ADA TEMPAT BERTANYA", True),
         (out_t(46.9), "RUN ADS SENDIRI?", False), (out_t(55.0), "HIRE ORANG = FIKIR SAMA-SAMA", False),
         (out_t(59.5), "KAK TAKYAH FIKIR", True)]
 
@@ -405,7 +406,75 @@ def reader():
         fi += 1
 
 
-A_STARTS = sorted({0.0} | {p[1] for p in PAGES})
+BDIR = os.path.join(os.path.dirname(os.path.abspath(SRC)), "broll")
+# B-roll clips from Drive: (out start, out end, file, clip start, mode, label)
+CLIPS = [
+    (out_t(3.90), out_t(8.60), "b3.mp4", 9.0, "land", "DI SEBALIK TABIR · SHOOTING CONTENT"),
+    (out_t(17.10), out_t(23.60), "b2.mp4", 5.0, "land", "IDEA KONTEN · DI SEBALIK TABIR"),
+    (out_t(30.55), out_t(33.30), "b1.mp4", 13.0, "phone", "IKLAN YANG MAN BUAT"),
+    (BODY, BODY + OUTRO, "b1.mp4", 41.6, "full", None),
+]
+A_STARTS = sorted({0.0} | {p[1] for p in PAGES} | {c[1] for c in CLIPS})
+
+
+class Clip:
+    SIZE = {"land": (960, 1200), "phone": (620, 1102), "full": (W, H)}
+
+    def __init__(self, spec):
+        self.s, self.e, f, self.cs, self.mode, self.label = spec
+        self.path = os.path.join(BDIR, f)
+        self.gen, self.idx, self.cur = None, -1, None
+
+    def get(self, t):
+        w, h = self.SIZE[self.mode]
+        if self.gen is None:
+            vf = f"fps={FPS},crop=ih*0.8*0.95:ih*0.95,scale={w}:{h}" if self.mode == "land" else f"fps={FPS},scale={w}:{h}"
+            p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(self.cs), "-i", self.path, "-vf", vf,
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+            self.gen = (np.frombuffer(b, np.uint8).reshape(h, w, 3) for b in iter(lambda: p.stdout.read(w * h * 3), b"")
+                        if len(b) == w * h * 3)
+        want = int(round((t - self.s) * FPS))
+        while self.cur is None or self.idx < want:
+            try:
+                self.cur = next(self.gen)
+                self.idx += 1
+            except StopIteration:
+                break
+        return self.cur
+
+
+CLIP_OBJ = [Clip(c) for c in CLIPS]
+
+
+def rounded(im, r=36, border=6):
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), r, fill=255)
+    out = Image.new("RGBA", (im.width + 2 * border, im.height + 2 * border), (0, 0, 0, 0))
+    ImageDraw.Draw(out).rounded_rectangle((0, 0, out.width - 1, out.height - 1), r + border, fill=GOLD + (255,))
+    im = im.convert("RGBA")
+    im.putalpha(m)
+    out.alpha_composite(im, (border, border))
+    return out
+
+
+def clip_frame(cl, t):
+    arr = cl.get(t)
+    lt = t - cl.s
+    if cl.mode == "full":
+        return Image.fromarray(arr).convert("RGBA")
+    if cl.mode == "land":
+        bg = cv2.resize(cv2.GaussianBlur(cv2.resize(arr, (108, 192)), (0, 0), 6), (W, H))
+        c = Image.fromarray((bg * 0.55).astype(np.uint8)).convert("RGBA")
+    else:
+        c = BGP.copy()
+    k = 0.9 + 0.1 * ease_back(lt / 0.35)
+    k *= 1.0 + 0.03 * clamp(lt / (cl.e - cl.s))
+    paste(c, rounded(Image.fromarray(arr)), W / 2, 1000 if cl.mode == "land" else 960, scale=k)
+    if cl.label:
+        pop(c, label(cl.label, INTER(40, "Bold"), INK, GOLD, r=16), t, cl.s + 0.15,
+            W / 2, 300, rot=-2)
+    return c
+
 PUNCH = [0.0] + [tt for tt, _, _ in TAGS]
 
 
@@ -446,10 +515,16 @@ def a_roll(img, t):
 
 
 def frame(t, img):
-    if t >= BODY:
+    if t >= BODY + OUTRO:
         c = BGP.copy()
-        page_end(c, t, BODY)
+        page_end(c, t, BODY + OUTRO)
         return c
+    for cl in CLIP_OBJ:
+        if cl.s <= t < cl.e:
+            c = clip_frame(cl, t)
+            if cl.mode != "full":
+                draw_caption(c, t, 1760)
+            return c
     for s, e, fn, args in PAGES:
         if s <= t < e:
             c = BGP.copy()

@@ -10,7 +10,8 @@ import numpy as np
 sys.argv += [] if len(sys.argv) > 2 else []
 SRC, OUT = sys.argv[1], sys.argv[2]
 SR = 44100
-CUT0, CUT1, SRC_DUR, END = 26.90, 30.55, 62.64, 2.2
+CUT0, CUT1, SRC_DUR, END, OUTRO = 26.90, 30.55, 62.64, 2.2, 5.0
+B1 = SRC.rsplit("/", 1)[0] + "/broll/b1.mp4"
 
 
 def out_t(s):
@@ -18,12 +19,14 @@ def out_t(s):
 
 
 flt = (f"[0:a]atrim=0:{CUT0},asetpts=PTS-STARTPTS[a];[0:a]atrim={CUT1},asetpts=PTS-STARTPTS[b];"
-       f"[a][b]concat=n=2:v=0:a=1,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,"
+       f"[1:a]atrim=41.6:{41.6 + OUTRO},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo[c];"
+       f"[a]aformat=sample_rates=48000:channel_layouts=stereo[a2];[b]aformat=sample_rates=48000:channel_layouts=stereo[b2];"
+       f"[a2][b2][c]concat=n=3:v=0:a=1,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5,"
        f"loudnorm=I=-15:TP=-1.5:LRA=9,aresample={SR},apad=pad_dur={END + 0.5}")
-raw = subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-filter_complex", flt, "-ac", "1", "-f", "s16le", "-"],
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", SRC, "-i", B1, "-filter_complex", flt, "-ac", "1", "-f", "s16le", "-"],
                      capture_output=True, check=True).stdout
 voice = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-dur = SRC_DUR - (CUT1 - CUT0) + END
+dur = SRC_DUR - (CUT1 - CUT0) + OUTRO + END
 n = int(dur * SR)
 voice = np.pad(voice, (0, max(0, n - len(voice))))[:n]
 sfx = np.zeros(n, np.float32)
@@ -63,7 +66,7 @@ def tick(d=0.03):
     return np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 120)
 
 
-PAGES = [(8.60, 14.10), (14.10, 17.05), (30.55, 36.20), (37.25, 43.00), (43.00, 46.80), (50.45, 54.00)]
+PAGES = [(8.60, 14.10), (14.10, 17.05), (33.30, 36.20), (37.25, 43.00), (43.00, 46.80), (50.45, 54.00)]
 for s, e in PAGES:
     add(whoosh(), out_t(s) - 0.15, 0.25)
     add(whoosh(), out_t(e) - 0.15, 0.18)
@@ -72,8 +75,11 @@ for k in range(4):
 for k in range(5):
     add(tick(), out_t(40.3) + k * 0.12, 0.25)
 body = SRC_DUR - (CUT1 - CUT0)
+for s in [3.9, 17.1, 30.55]:
+    add(whoosh(), out_t(s) - 0.15, 0.22)
 add(whoosh(), body - 0.15, 0.25)
-add(ding(), body + 0.6, 0.35)
+add(whoosh(), body + OUTRO - 0.15, 0.25)
+add(ding(), body + OUTRO + 0.6, 0.35)
 mix = np.clip(voice + sfx, -1, 1)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
                 "-af", "alimiter=limit=0.95", OUT], input=mix.astype(np.float32).tobytes(), check=True)
