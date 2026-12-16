@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "dialogEnd": 42.1,
+ "dialogEnd": 47.1,
  "endCard": 2.4,
  "musicLift": 0.0,
  "testiStart": 5.6,
@@ -199,6 +199,39 @@
    ],
    "ox": 0.58,
    "oy": 0.1
+  },
+  {
+   "s": 42.1,
+   "e": 43.8,
+   "kind": "video",
+   "src": "broll/r1.mp4",
+   "in": 0,
+   "zoom": [
+    1.1,
+    1.0
+   ]
+  },
+  {
+   "s": 43.8,
+   "e": 45.5,
+   "kind": "video",
+   "src": "broll/r2.mp4",
+   "in": 0,
+   "zoom": [
+    1.0,
+    1.08
+   ]
+  },
+  {
+   "s": 45.5,
+   "e": 47.1,
+   "kind": "video",
+   "src": "broll/r3.mp4",
+   "in": 0,
+   "zoom": [
+    1.08,
+    1.0
+   ]
   }
  ],
  "beats": [
@@ -442,6 +475,51 @@
     {
      "t": "*TERUS KE DEPAN!*",
      "at": 40.6,
+     "big": true
+    }
+   ]
+  },
+  {
+   "s": 42.15,
+   "e": 43.75,
+   "lines": [
+    {
+     "t": "RUANG TAMU",
+     "at": 42.2
+    },
+    {
+     "t": "*LANGSIR + SHEER*",
+     "at": 42.7,
+     "big": true
+    }
+   ]
+  },
+  {
+   "s": 43.8,
+   "e": 45.45,
+   "lines": [
+    {
+     "t": "*TIMBER BLIND*",
+     "at": 43.85,
+     "big": true
+    },
+    {
+     "t": "+ SHEER",
+     "at": 44.4
+    }
+   ]
+  },
+  {
+   "s": 45.5,
+   "e": 47.0,
+   "lines": [
+    {
+     "t": "BILIK & DAPUR",
+     "at": 45.55
+    },
+    {
+     "t": "*SIAP SEMUA!*",
+     "at": 46.1,
      "big": true
     }
    ]
@@ -697,6 +775,36 @@
   },
   {
    "t": 42.1,
+   "k": "whoosh_s",
+   "g": 0.2
+  },
+  {
+   "t": 42.7,
+   "k": "pop",
+   "g": 0.3
+  },
+  {
+   "t": 43.8,
+   "k": "whoosh_s",
+   "g": 0.2
+  },
+  {
+   "t": 43.85,
+   "k": "pop",
+   "g": 0.3
+  },
+  {
+   "t": 45.5,
+   "k": "whoosh_s",
+   "g": 0.2
+  },
+  {
+   "t": 46.1,
+   "k": "shimmer",
+   "g": 0.3
+  },
+  {
+   "t": 47.1,
    "k": "impact_s",
    "g": 0.35
   }
