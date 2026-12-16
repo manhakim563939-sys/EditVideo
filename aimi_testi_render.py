@@ -6,6 +6,7 @@ A-roll (Kak Aimi talking) alternates with emerald/gold data pages built from the
 Usage: python3 aimi_testi_render.py <testi.mp4> <out_video.mp4|prefix.jpg> [t ...]
 """
 import json
+import os
 import math
 import subprocess
 import sys
@@ -500,7 +501,7 @@ if __name__ == "__main__":
                 break
         sys.exit()
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF", "20"),
                           "-pix_fmt", "yuv420p", OUT], stdin=subprocess.PIPE)
     for t, img in frames():
         p.stdin.write(np.asarray(frame(t, img).convert("RGB")).tobytes())
