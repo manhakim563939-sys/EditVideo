@@ -370,6 +370,44 @@ def bottle_pos(t):
     return float(np.interp(t, xs, [k[1] for k in BOTTLE_KF])), float(np.interp(t, xs, [k[2] for k in BOTTLE_KF]))
 
 
+BIRD_HEAD = (640, 980)     # bird's head on screen during the bird B-roll
+BIRD_HIT = 15.38           # "aircond" is said here
+
+
+def frost(fr, k):
+    f = fr.astype(np.float32)
+    f[..., 0] *= 1 - 0.18 * k
+    f[..., 1] *= 1 - 0.03 * k
+    f[..., 2] = f[..., 2] * (1 + 0.10 * k) + 25 * k
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+
+def cold_air(c, t, k):
+    """icy streams pouring from the aircond vent onto the bird, with snowflakes"""
+    if k <= 0:
+        return
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i in range(9):
+        x0 = 90 + i * 110
+        ph = (TAU * 1.6 + i * 0.37) % 1
+        pts = []
+        for j in range(24):
+            y = 470 + j * 40
+            if y > 470 + ph * 1100:
+                break
+            pts.append((x0 + 40 * math.sin(j / 3.0 + TAU * 5 + i) + (BIRD_HEAD[0] - x0) * j / 60, y))
+        if len(pts) > 1:
+            d.line(pts, fill=(200, 235, 255, int(150 * k * (1 - ph * 0.6))), width=10, joint="curve")
+    c.alpha_composite(im)
+    flake = emoji("\u2744\uFE0F", 60)
+    rng = np.random.default_rng(9)
+    for i in range(12):
+        x, sp, off = rng.uniform(40, 1040), rng.uniform(0.5, 0.9), rng.uniform(0, 1)
+        y = 450 + ((TAU * sp + off) % 1) * 1300
+        paste_center(c, flake, x + 30 * math.sin(TAU * 3 + i), y, 0.6 + 0.5 * rng.random(), k, angle=(TAU * 90 + i * 30) % 360)
+
+
 # ------------------------------------------------------------------ main frame
 def punch(t):
     """short zoom punch at every scene cut"""
@@ -411,6 +449,13 @@ def compose(fr, t, tau=None, look=None):
     for b0, b1, name, z0, z1, fy in BROLL_TL:
         if b0 <= t < b1:
             fr = broll_frame(name, (t - b0) / (b1 - b0), z0, z1, fy)
+    if BIRD_HIT <= t < 15.82:          # snap zoom onto the bird as "aircond" lands
+        q = ease_out((t - BIRD_HIT) / 0.15)
+        fr = zoom_frame(fr, 1.0 + 0.35 * q, *BIRD_HEAD)
+        if t < BIRD_HIT + 0.3:
+            k = (BIRD_HIT + 0.3 - t) / 0.3
+            fr = np.roll(np.roll(fr, int(16 * k * math.sin(TAU * 90)), 1), int(12 * k * math.cos(TAU * 77)), 0)
+        fr = frost(fr, q)
     if look:
         fr = look(fr)
     # ---- white flash on cuts to/from the field
@@ -435,7 +480,11 @@ def compose(fr, t, tau=None, look=None):
 
     sweat_drops(c, t, 12.4, 14.15, 3)
     big_caption(c, t, 13.3, 14.15, "SANGAT PANAS", 330, em="\U0001F975")
-    big_caption(c, t, 14.25, 15.82, "BURUNG PUN CARI AIRCOND", 360, fg=NAVY, bg=YEL, size=66, em="\U0001F426", fo=0.02)
+    if 14.15 <= t < 15.82:
+        cold_air(c, t, clamp((t - 14.3) / 0.5) * (0.6 if t < BIRD_HIT else 1.0))
+    big_caption(c, t, 14.25, BIRD_HIT, "BURUNG PUN CARI AIRCOND", 360, fg=NAVY, bg=YEL, size=66, em="\U0001F426", fo=0.02)
+    big_caption(c, t, BIRD_HIT, 15.82, "AIRCOND!!", 360, fg=WHITE, bg=(30, 120, 220), size=130, tilt=-4,
+                em="\U0001F976", fo=0.02)
 
     big_caption(c, t, 17.0, 19.05, "KAWASAN PALING TERJEJAS?", 330, fg=WHITE, bg=RED, size=66, tilt=-2, em="\u26A0\uFE0F", fo=0.02)
     if 20.4 <= t < 22.55:
@@ -485,6 +534,7 @@ class Hold:
 
 HOLDS = [
     Hold(9.84, 0.90, 9.80, "signal"),       # connecting to the field reporter
+    Hold(15.82, 1.10, 15.79, "bird"),       # bird basks in the cold air
     Hold(22.20, 1.20, 22.18, "drumroll"),   # "...kawasan paling terjejas ialah..." (no drum)
     Hold(24.57, 1.30, 24.50, "laugh"),      # after "ketiak saya"
     Hold(24.57, 1.60, 24.66, "crickets"),   # anchor's deadpan: "Haa...?" then krik krik
@@ -565,7 +615,7 @@ def hold_frame(h, T, p):
     if h.kind == "signal":
         look = lambda fr: tv_static(fr, clamp(p / 0.25) if p < 0.85 else clamp((1 - p) / 0.15))
     elif h.kind == "bird":
-        look = z0((W / 2, H * 0.62), 1.15)
+        look = z0(BIRD_HEAD, 1.10)
     elif h.kind == "suspense":
         look = z0((W / 2, 560), 1.28, 0.55)
     elif h.kind in ("drumroll", "drumroll2"):
@@ -587,7 +637,7 @@ def hold_frame(h, T, p):
             d.rounded_rectangle((240, 930, 840, 970), 20, outline=WHITE, width=5)
             d.rounded_rectangle((248, 938, 248 + int(584 * clamp((p - 0.15) / 0.7)), 962), 14, fill=YEL)
     elif h.kind == "bird":
-        big_caption(c, p, 0.15, 1.0, "LOGIK JUGA...", 1250, fg=WHITE, bg=NAVY, size=80, tilt=-3, em="\U0001F602")
+        big_caption(c, p, 0.12, 1.0, "AHHH... SEJUKNYA", 1350, fg=NAVY, bg=WHITE, size=80, tilt=3, em="\U0001F60C")
     elif h.kind == "suspense":
         big_caption(c, p, 0.25, 1.0, "JANNA...?", 1250, fg=YEL, bg=RED, size=100, tilt=2, em="\U0001F3A4")
     elif h.kind == "drumroll":
@@ -638,6 +688,9 @@ def sfx_list():
         ("pop", O(13.25), 0.8, 0.0, 0.3),
         ("sizzle", O(13.30), 0.6, 0.0, 0.9),
         ("bird", O(14.15), 0.8, 0.0, 1.6),
+        ("acblow", O(14.15), 4.0, 10.0, 1.7 + 1.10),
+        ("orchhit", O(BIRD_HIT), 0.9, 0.9, 2.2),
+        ("bird", hold_out("bird") + 0.3, 0.6, 2.18, 0.5),
         # -- bird gag lands
         ("whoosh", O(15.82) - 0.45, 0.5, 0.0, 1.5),
         ("pop", O(16.95), 0.8, 0.0, 0.3),

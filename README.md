@@ -25,3 +25,7 @@ sebelum "ketiak saya" tanpa drum, gelak natural selepas punchline, "krik... krik
 
 `output/wartawan_cuaca_lawak_v5.mp4` (46s) — v4 + bunyi & teks "HAA...?" (suara perempuan terkejut) pada reaksi
 selamba Alia selepas "ketiak saya", diikuti "krik... krik...".
+
+`output/wartawan_cuaca_lawak_v6.mp4` (47s) — v5 + babak burung lebih dramatik: angin sejuk & ❄️ dari aircond,
+zoom mengejut + gegar + warna sejuk pada "aircond" dengan hentakan orkestra, teks "AIRCOND!! 🥶",
+jeda 1.1s "AHHH... SEJUKNYA 😌" dengan bunyi angin aircond.
