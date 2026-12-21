@@ -484,15 +484,10 @@ class Hold:
 
 
 HOLDS = [
-    Hold(9.84, 1.40, 9.80, "signal"),       # connecting to the field reporter
-    Hold(15.82, 1.10, 15.79, "bird"),       # let the bird gag breathe
-    Hold(19.07, 1.00, 19.00, "suspense"),   # anchor's question hangs
-    Hold(22.20, 1.90, 22.18, "drumroll"),   # "...kawasan paling terjejas ialah..."
-    Hold(24.57, 1.40, 24.50, "laugh"),      # after "ketiak saya"
-    Hold(24.57, 1.20, 24.66, "crickets"),   # anchor's deadpan
-    Hold(28.44, 1.00, 28.40, "think"),      # "langkah keselamatan?" ... hmm
-    Hold(31.63, 1.90, 31.60, "drumroll2"),  # before the product reveal
-    Hold(32.76, 1.10, 32.55, "glow"),       # let the reveal shine
+    Hold(9.84, 0.90, 9.80, "signal"),       # connecting to the field reporter
+    Hold(22.20, 1.20, 22.18, "drumroll"),   # "...kawasan paling terjejas ialah..." (no drum)
+    Hold(24.57, 1.30, 24.50, "laugh"),      # after "ketiak saya"
+    Hold(24.57, 1.00, 24.66, "crickets"),   # anchor's deadpan
 ]
 
 
@@ -597,8 +592,6 @@ def hold_frame(h, T, p):
         big_caption(c, p, 0.25, 1.0, "JANNA...?", 1250, fg=YEL, bg=RED, size=100, tilt=2, em="\U0001F3A4")
     elif h.kind == "drumroll":
         typewriter(c, "KAWASAN PALING TERJEJAS IALAH...", p / 0.6, 1250, 64)
-        if p > 0.6:
-            paste_center(c, emoji("\U0001F941", 160), W / 2, 1420, 1 + 0.15 * abs(math.sin(tau * 30)))
     elif h.kind == "laugh":
         rain = emoji("\U0001F602", 110)
         rng = np.random.default_rng(5)
@@ -638,47 +631,38 @@ def sfx_list():
         ("whoosh", O(9.40), 0.8, 0.0, 1.5),
         ("static", hold_out("signal"), 0.9, 0.0, None),
         ("static", hold_out("signal") + 0.55, 0.7, 0.0, None),
-        ("ding", hold_out("signal") + 1.05, 0.5, 0.0, 0.3),
+        ("ding", hold_out("signal") + 0.75, 0.5, 0.0, 0.3),
         ("pop", O(13.25), 0.8, 0.0, 0.3),
         ("sizzle", O(13.30), 0.6, 0.0, 0.9),
         ("bird", O(14.15), 0.8, 0.0, 1.6),
         # -- bird gag lands
-        ("laugh", hold_out("bird") + 0.05, 1.8, 0.0, 1.1),
-        ("pop", hold_out("bird") + 0.15, 0.7, 0.0, 0.3),
         ("whoosh", O(15.82) - 0.45, 0.5, 0.0, 1.5),
         ("pop", O(16.95), 0.8, 0.0, 0.3),
         # -- anchor's question hangs
-        ("riser", hold_out("suspense") + 1.0 - 2.45, 1.4, 0.0, 2.6),
-        ("boom", hold_out("suspense") + 0.25, 0.6, 0.0, 1.2),
-        ("dundun", O(21.25), 0.75, 0.0, 0.95),
-        # -- drumroll before "ketiak saya"
-        ("drumroll", hold_out("drumroll") + 1.90 - 1.60, 2.6, 0.0, 2.4),
+        # -- suspense stinger rings through the pause before "ketiak saya"
+        ("dundun", O(21.25), 0.8, 0.0, 2.3),
         ("scratch", O(22.55), 1.0, 0.0, None),
         ("boom", O(23.50), 1.0, 0.0, 1.8),
         ("stamp", O(23.62), 1.0, 0.0, None),
         ("fly", O(23.60), 0.7, 0.0, 1.0),
         ("fail", O(23.95), 0.65, 0.0, 2.2),
         ("fly", hold_out("laugh"), 0.6, 1.0, 1.4),
-        ("laugh", hold_out("laugh") + 0.1, 1.6, 0.0, 1.6),
+        ("laugh_nat", hold_out("laugh") + 0.05, 1.4, 2.8, 2.2),
         # -- deadpan anchor
         ("boom", hold_out("crickets"), 0.5, 0.0, 0.8),
         ("crickets", hold_out("crickets") + 0.05, 2.5, 3.0, 1.2),
         ("whoosh", O(24.58) - 0.45, 0.35, 0.0, 1.5),
         ("pop", O(25.65), 0.7, 0.0, 0.3),
         # -- hmm
-        ("pop", hold_out("think") + 0.1, 0.7, 0.0, 0.3),
-        ("riser", hold_out("think") + 1.0 - 2.45, 1.4, 0.0, 2.6),
         ("whoosh", O(28.46) - 0.45, 0.5, 0.0, 1.5),
         ("stamp", O(29.47), 1.0, 0.0, None),
-        # -- drumroll, then the heavenly reveal
-        ("drumroll2", hold_out("drumroll2") + 1.90 - 1.60, 2.6, 0.0, 2.4),
-        ("choir", O(31.63) - 0.45, 0.6, 0.0, 3.6),
+        # -- the heavenly reveal
+        ("choir", O(31.63) - 0.45, 0.6, 0.0, 2.6),
         ("sparkle", O(31.63), 0.7, 0.0, 2.0),
-        ("ding", hold_out("glow") + 0.1, 1.2, 0.0, 1.2),
         ("whoosh", O(32.80) - 0.45, 0.6, 0.0, 1.5),
         ("pop", O(36.50), 0.8, 0.0, 0.3),
         ("ding", O(37.90), 0.8, 0.0, 1.2),
-        ("laugh", O(38.30), 2.2, 0.0, 2.9),
+        ("laugh_nat", O(38.30), 1.4, 5.5, 3.0),
     ]
 
 
