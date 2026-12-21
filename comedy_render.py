@@ -20,6 +20,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 WD, OUT = sys.argv[1], sys.argv[2]
+TAU = 0.0   # output-time clock for looping animations (keeps running in freeze-frames)
 W, H, FPS = 1080, 1920, 30
 SRC_DUR = 38.82
 END_HOLD = 2.4                      # freeze-frame end card
@@ -145,7 +146,7 @@ BROLL = {k: load_broll(k) for k in ("thermo", "egg", "bird")}
 BROLL_TL = [
     (3.25, 4.10, "thermo", 1.00, 1.10, 0.45),
     (4.10, 4.92, "egg", 1.08, 1.00, 0.70),
-    (14.15, 15.80, "bird", 1.00, 1.12, 0.62),
+    (14.15, 15.82, "bird", 1.00, 1.12, 0.62),
 ]
 
 
@@ -262,25 +263,25 @@ def name_strap(c, t, t0, t1, name, role, color):
 
 
 # ------------------------------------------------------------------ captions / gags
-def big_caption(c, t, t0, t1, txt, y, fg=WHITE, bg=RED, size=92, tilt=-3, em=None):
+def big_caption(c, t, t0, t1, txt, y, fg=WHITE, bg=RED, size=92, tilt=-3, em=None, fo=0.15):
     if not (t0 <= t <= t1):
         return
     s = pop(t, t0)
-    a = fade(t, t0, t1, 0.05, 0.15)
+    a = fade(t, t0, t1, 0.05, fo)
     im = label(txt, size, fg, bg, tilt=tilt)
     paste_center(c, im, W / 2, y, s, a)
     if em:
         e = emoji(em, 150)
-        bob = 10 * math.sin(t * 8)
+        bob = 10 * math.sin(TAU * 8)
         paste_center(c, e, W / 2 + im.width / 2 - 20, y - im.height / 2 + bob, s, a, angle=12)
 
 
-def stamp(c, t, t0, t1, lines, cx, cy, color=RED, angle=-14):
+def stamp(c, t, t0, t1, lines, cx, cy, color=RED, angle=-14, fo=0.2):
     if not (t0 <= t <= t1):
         return
     p = clamp((t - t0) / 0.18)
     s = 2.2 - 1.2 * ease_out(p)
-    a = fade(t, t0, t1, 0.08, 0.2)
+    a = fade(t, t0, t1, 0.08, fo)
     w, h = 640, 120 + 110 * (len(lines) - 1)
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -312,16 +313,16 @@ def armpit_callout(c, t, t0, t1):
         d.polygon([(cx + 100, cy - 70), (cx + 175, cy - 85), (cx + 135, cy - 140)], fill=RED + (255,))
     # stink waves
     for i in range(3):
-        ph = (t * 1.3 + i / 3) % 1
+        ph = (TAU * 1.3 + i / 3) % 1
         yy = cy - 40 - ph * 260
         xx = cx + 40 + 30 * math.sin(ph * 9 + i)
         al = int(230 * (1 - ph))
-        pts = [(xx + 18 * math.sin(k / 3 + t * 6 + i), yy - k * 9) for k in range(14)]
+        pts = [(xx + 18 * math.sin(k / 3 + TAU * 6 + i), yy - k * 9) for k in range(14)]
         d.line(pts, fill=(110, 200, 40, al), width=12, joint="curve")
     # flies orbiting
     fly = emoji("\U0001FAB0", 70)
     for i in range(3):
-        ang = t * (5 + i) + i * 2.1
+        ang = TAU * (5 + i) + i * 2.1
         paste_center(c, fly, cx + 40 + 190 * math.cos(ang), cy - 60 + 120 * math.sin(ang * 1.3), 1.0, 1.0)
 
 
@@ -340,15 +341,15 @@ def sweat_drops(c, t, t0, t1, seed):
         paste_center(c, drop, x, y, 0.8 + 0.3 * rng.random(), 1 - ph)
 
 
-def sparkles(c, t, t0, t1, cx, cy):
+def sparkles(c, t, t0, t1, cx, cy, fo=0.2):
     if not (t0 <= t <= t1):
         return
     sp = emoji("\u2728", 90)
     for i in range(7):
-        ang = i * 0.9 + t * 1.5
-        rad = 230 + 40 * math.sin(t * 4 + i)
-        tw = 0.6 + 0.5 * abs(math.sin(t * 6 + i * 1.7))
-        paste_center(c, sp, cx + rad * math.cos(ang), cy + rad * math.sin(ang), tw, fade(t, t0, t1))
+        ang = i * 0.9 + TAU * 1.5
+        rad = 230 + 40 * math.sin(TAU * 4 + i)
+        tw = 0.6 + 0.5 * abs(math.sin(TAU * 6 + i * 1.7))
+        paste_center(c, sp, cx + rad * math.cos(ang), cy + rad * math.sin(ang), tw, fade(t, t0, t1, 0.15, fo))
 
 
 def sun_corner(c, t, t0, t1):
@@ -356,7 +357,7 @@ def sun_corner(c, t, t0, t1):
         return
     s = pop(t, t0, 0.3)
     e = emoji("\U0001F31E", 210)
-    paste_center(c, e, 900, 330, s * (1 + 0.05 * math.sin(t * 6)), fade(t, t0, t1), angle=(t * 40) % 360)
+    paste_center(c, e, 900, 330, s * (1 + 0.05 * math.sin(TAU * 6)), fade(t, t0, t1), angle=(TAU * 40) % 360)
 
 
 BOTTLE_KF = [(31.30, 920, 960), (31.55, 720, 760), (31.80, 660, 780), (32.05, 660, 840),
@@ -378,7 +379,9 @@ def punch(t):
     return 1.0
 
 
-def compose(fr, t):
+def compose(fr, t, tau=None, look=None):
+    global TAU
+    TAU = t if tau is None else tau
     sc, s0 = scene_at(min(t, SRC_DUR - 0.01))
     # ---- camera moves
     z, zc = punch(t), (W / 2, H * 0.4)
@@ -401,13 +404,15 @@ def compose(fr, t):
     # ---- heat look for the field reporter
     if sc == "B" and t < SRC_DUR:
         fr = warm(fr, 1.0)
-        fr = heat_shimmer(fr, t)
+        fr = heat_shimmer(fr, TAU)
     if 19.6 <= t < 22.55:
         fr = vignette(fr, clamp((t - 19.6) / 1.5) * 0.9)
     # ---- B-roll inserts
     for b0, b1, name, z0, z1, fy in BROLL_TL:
         if b0 <= t < b1:
             fr = broll_frame(name, (t - b0) / (b1 - b0), z0, z1, fy)
+    if look:
+        fr = look(fr)
     # ---- white flash on cuts to/from the field
     for cpt in (9.84, 32.80):
         if 0 <= t - cpt < 0.12:
@@ -418,7 +423,7 @@ def compose(fr, t):
 
     # ---- overlays
     if t < SRC_DUR:
-        news_package(c, t)
+        news_package(c, TAU)
     name_strap(c, t, 0.3, 4.4, "ALIA", "Pembaca Berita • Studio", NAVY)
     name_strap(c, t, 10.0, 14.0, "JANNA", "Wartawan Lapangan • LIVE 36°C", RED)
 
@@ -430,28 +435,28 @@ def compose(fr, t):
 
     sweat_drops(c, t, 12.4, 14.15, 3)
     big_caption(c, t, 13.3, 14.15, "SANGAT PANAS", 330, em="\U0001F975")
-    big_caption(c, t, 14.25, 15.80, "BURUNG PUN CARI AIRCOND", 360, fg=NAVY, bg=YEL, size=66, em="\U0001F426")
+    big_caption(c, t, 14.25, 15.82, "BURUNG PUN CARI AIRCOND", 360, fg=NAVY, bg=YEL, size=66, em="\U0001F426", fo=0.02)
 
-    big_caption(c, t, 17.0, 19.05, "KAWASAN PALING TERJEJAS?", 330, fg=WHITE, bg=RED, size=66, tilt=-2, em="\u26A0\uFE0F")
+    big_caption(c, t, 17.0, 19.05, "KAWASAN PALING TERJEJAS?", 330, fg=WHITE, bg=RED, size=66, tilt=-2, em="\u26A0\uFE0F", fo=0.02)
     if 20.4 <= t < 22.55:
         a = fade(t, 20.4, 22.55, 0.3, 0.05)
         im = text_img("...", font("Anton", 160), WHITE, stroke=6)
         paste_center(c, im, W / 2, 330, 1.0, a)
 
-    armpit_callout(c, t, 23.50, 24.55)
-    stamp(c, t, 23.60, 24.55, ["ZON BENCANA", "TAHAP: KRITIKAL"], 700, 560)
-    big_caption(c, t, 23.65, 24.55, "KETIAK SAYA", 1250, fg=YEL, bg=RED, size=110, tilt=3, em="\U0001F62D")
+    armpit_callout(c, t, 23.50, 24.57)
+    stamp(c, t, 23.60, 24.57, ["ZON BENCANA", "TAHAP: KRITIKAL"], 700, 560, fo=0.02)
+    big_caption(c, t, 23.65, 24.57, "KETIAK SAYA", 1250, fg=YEL, bg=RED, size=110, tilt=3, em="\U0001F62D", fo=0.02)
 
     if 24.6 <= t < 25.6:
         paste_center(c, emoji("\U0001F610", 170), 860, 380, pop(t, 24.6), fade(t, 24.6, 25.6))
-    big_caption(c, t, 25.7, 28.4, "LANGKAH KESELAMATAN?", 330, fg=WHITE, bg=NAVY, size=72, em="\U0001F6E1\uFE0F")
+    big_caption(c, t, 25.7, 28.46, "LANGKAH KESELAMATAN?", 330, fg=WHITE, bg=NAVY, size=72, em="\U0001F6E1\uFE0F", fo=0.02)
 
     stamp(c, t, 29.45, 31.25, ["NASIHAT RASMI", "PIHAK BERKUASA"], 540, 330, color=(20, 90, 200), angle=8)
-    if 31.45 <= t < 32.80:
+    if 31.63 <= t < 32.80:
         bx, by = bottle_pos(t)
-        light_rays(c, bx, by, t, fade(t, 31.45, 32.80, 0.25, 0.25))
-        sparkles(c, t, 31.45, 32.80, bx, by)
-        big_caption(c, t, 31.55, 32.80, "PENYELAMAT KETIAK", 300, fg=NAVY, bg=YEL, size=80, tilt=-3, em="\u2728")
+        light_rays(c, bx, by, TAU, fade(t, 31.63, 32.80, 0.2, 0.03))
+        sparkles(c, t, 31.63, 32.80, bx, by, fo=0.03)
+        big_caption(c, t, 31.66, 32.80, "PENYELAMAT KETIAK", 300, fg=NAVY, bg=YEL, size=80, tilt=-3, em="\u2728", fo=0.03)
 
     big_caption(c, t, 36.55, 37.9, "JAGA DIRI", 420, fg=WHITE, bg=NAVY, size=100, tilt=-3, em="\U0001F64F")
     big_caption(c, t, 37.95, SRC_DUR, "JAGA KETIAK!", 420, fg=YEL, bg=RED, size=120, tilt=3, em="\U0001F60E")
@@ -467,49 +472,250 @@ def compose(fr, t):
     return np.asarray(c.convert("RGB"))
 
 
-# ------------------------------------------------------------------ sound design
-# (file, start time in edit, volume, trim start, trim length or None)
-SFX = [
-    ("jingle", 0.00, 0.30, 0.0, 6.0),
-    ("pop", 2.40, 0.9, 0.0, 0.3),
-    ("boom", 3.25, 0.9, 0.0, 1.8),
-    ("sizzle", 4.10, 0.9, 0.0, 1.2),
-    ("whoosh", 9.40, 0.8, 0.0, 1.5),
-    ("pop", 13.25, 0.8, 0.0, 0.3),
-    ("sizzle", 13.30, 0.6, 0.0, 0.9),
-    ("bird", 14.15, 0.8, 0.0, 1.6),
-    ("whoosh", 15.40, 0.5, 0.0, 1.5),
-    ("pop", 16.95, 0.8, 0.0, 0.3),
-    ("whoosh", 18.65, 0.5, 0.0, 1.5),
-    ("dundun", 21.25, 0.75, 0.0, 1.4),
-    ("scratch", 22.55, 1.0, 0.0, None),
-    ("boom", 23.50, 1.0, 0.0, 1.8),
-    ("stamp", 23.62, 1.0, 0.0, None),
-    ("fly", 23.60, 0.7, 0.0, 1.0),
-    ("fail", 23.95, 0.65, 0.0, 2.2),
-    ("whoosh", 24.15, 0.4, 0.0, 1.5),
-    ("boom", 24.60, 0.5, 0.0, 0.8),
-    ("pop", 25.65, 0.7, 0.0, 0.3),
-    ("whoosh", 28.05, 0.5, 0.0, 1.5),
-    ("stamp", 29.47, 1.0, 0.0, None),
-    ("choir", 30.85, 0.55, 0.0, 2.6),
-    ("sparkle", 31.35, 0.7, 0.0, 2.0),
-    ("whoosh", 32.40, 0.6, 0.0, 1.5),
-    ("pop", 36.50, 0.8, 0.0, 0.3),
-    ("ding", 37.90, 0.8, 0.0, 1.2),
-    ("laugh", 38.30, 2.2, 0.0, 2.9),
+# ------------------------------------------------------------------ dramatic freeze-frames
+# Inserted beats so each punchline gets room to land. Source audio is split at
+# `split` (chosen on silent gaps) and silence is inserted while the picture
+# holds on the source frame at `frame_t` with an extra look/overlay.
+class Hold:
+    def __init__(self, split, dur, frame_t, kind):
+        self.split, self.dur, self.frame_t, self.kind = split, dur, frame_t, kind
+        self.out = 0.0    # output start time, filled by layout()
+        self.frame = None
+
+
+HOLDS = [
+    Hold(9.84, 1.40, 9.80, "signal"),       # connecting to the field reporter
+    Hold(15.82, 1.10, 15.79, "bird"),       # let the bird gag breathe
+    Hold(19.07, 1.00, 19.00, "suspense"),   # anchor's question hangs
+    Hold(22.20, 1.90, 22.18, "drumroll"),   # "...kawasan paling terjejas ialah..."
+    Hold(24.57, 1.40, 24.50, "laugh"),      # after "ketiak saya"
+    Hold(24.57, 1.20, 24.66, "crickets"),   # anchor's deadpan
+    Hold(28.44, 1.00, 28.40, "think"),      # "langkah keselamatan?" ... hmm
+    Hold(31.63, 1.90, 31.60, "drumroll2"),  # before the product reveal
+    Hold(32.76, 1.10, 32.55, "glow"),       # let the reveal shine
 ]
 
 
+def layout():
+    added = 0.0
+    for h in HOLDS:
+        h.out = h.split + added
+        added += h.dur
+    return added
+
+
+ADDED = layout()
+TOTAL = DUR + ADDED
+N = int(TOTAL * FPS)
+
+
+def O(t_src):
+    """source time -> output time (events at a split land after its holds)"""
+    return t_src + sum(h.dur for h in HOLDS if h.split <= t_src)
+
+
+def at_output(T):
+    """output time -> (source time, active hold, hold progress)"""
+    prev, cur = 0.0, 0.0
+    for h in HOLDS:
+        seg = h.split - prev
+        if T < cur + seg:
+            return prev + (T - cur), None, 0.0
+        cur += seg
+        if T < cur + h.dur:
+            return h.frame_t, h, (T - cur) / h.dur
+        cur += h.dur
+        prev = h.split
+    return prev + (T - cur), None, 0.0
+
+
+def desat(fr, k):
+    g = cv2.cvtColor(fr, cv2.COLOR_RGB2GRAY)[..., None].astype(np.float32)
+    return np.clip(fr.astype(np.float32) * (1 - k) + g * k, 0, 255).astype(np.uint8)
+
+
+def contrast(fr, k):
+    return np.clip((fr.astype(np.float32) - 128) * k + 128, 0, 255).astype(np.uint8)
+
+
+_RNG = np.random.default_rng(11)
+
+
+def tv_static(fr, k):
+    small = _RNG.integers(0, 255, (H // 4, W // 4), dtype=np.uint8)
+    n = cv2.resize(small, (W, H), interpolation=cv2.INTER_NEAREST)[..., None].repeat(3, 2)
+    out = fr.copy()
+    sh = int(30 * k)                                  # RGB split
+    out[..., 0] = np.roll(fr[..., 0], sh, 1)
+    out[..., 2] = np.roll(fr[..., 2], -sh, 1)
+    for _ in range(int(6 * k)):                       # tearing bands
+        y = int(_RNG.integers(0, H - 80))
+        hgt = int(_RNG.integers(10, 80))
+        out[y:y + hgt] = np.roll(out[y:y + hgt], int(_RNG.integers(-120, 120)), 1)
+    return (out.astype(np.float32) * (1 - k) + n.astype(np.float32) * k).astype(np.uint8)
+
+
+def typewriter(c, txt, p, y, size=76, fg=WHITE, bg=(0, 0, 0)):
+    n = int(len(txt) * clamp(p))
+    if n <= 0:
+        return
+    im = label(txt[:n], size, fg, bg, tilt=0)
+    paste_center(c, im, W / 2, y)
+
+
+def hold_frame(h, T, p):
+    tau = T
+    z0 = lambda zc, zmax, k=0.0, ct=1.0: (lambda fr: contrast(desat(zoom_frame(fr, 1 + (zmax - 1) * ease_out(p), *zc), k), ct))
+    look = None
+    if h.kind == "signal":
+        look = lambda fr: tv_static(fr, clamp(p / 0.25) if p < 0.85 else clamp((1 - p) / 0.15))
+    elif h.kind == "bird":
+        look = z0((W / 2, H * 0.62), 1.15)
+    elif h.kind == "suspense":
+        look = z0((W / 2, 560), 1.28, 0.55)
+    elif h.kind in ("drumroll", "drumroll2"):
+        zc = (W / 2, 640) if h.kind == "drumroll" else bottle_pos(31.60)
+        look = lambda fr: vignette(z0(zc, 1.18, 1.0, 1.25)(fr), 0.9)
+    elif h.kind == "crickets":
+        look = lambda fr: desat(fr, 0.35)
+    elif h.kind == "think":
+        look = z0((W / 2, 560), 1.2, 0.3)
+    fr = compose(h.frame.copy(), h.frame_t, tau, look)
+    c = Image.fromarray(fr).convert("RGBA")
+    if h.kind == "signal":
+        if 0.15 < p < 0.9:
+            a = fade(p, 0.15, 0.9, 0.08, 0.08)
+            card = label("MENYAMBUNG KE LOKASI" + "." * (1 + int(tau * 4) % 3), 70, WHITE, NAVY)
+            paste_center(c, card, W / 2, 820, 1.0, a)
+            paste_center(c, emoji("\U0001F4E1", 170), W / 2, 640, 1 + 0.08 * math.sin(tau * 12), a)
+            d = ImageDraw.Draw(c)                    # loading bar
+            d.rounded_rectangle((240, 930, 840, 970), 20, outline=WHITE, width=5)
+            d.rounded_rectangle((248, 938, 248 + int(584 * clamp((p - 0.15) / 0.7)), 962), 14, fill=YEL)
+    elif h.kind == "bird":
+        big_caption(c, p, 0.15, 1.0, "LOGIK JUGA...", 1250, fg=WHITE, bg=NAVY, size=80, tilt=-3, em="\U0001F602")
+    elif h.kind == "suspense":
+        big_caption(c, p, 0.25, 1.0, "JANNA...?", 1250, fg=YEL, bg=RED, size=100, tilt=2, em="\U0001F3A4")
+    elif h.kind == "drumroll":
+        typewriter(c, "KAWASAN PALING TERJEJAS IALAH...", p / 0.6, 1250, 64)
+        if p > 0.6:
+            paste_center(c, emoji("\U0001F941", 160), W / 2, 1420, 1 + 0.15 * abs(math.sin(tau * 30)))
+    elif h.kind == "laugh":
+        rain = emoji("\U0001F602", 110)
+        rng = np.random.default_rng(5)
+        for i in range(10):
+            x, st, sp = rng.uniform(80, 1000), rng.uniform(0, 0.5), rng.uniform(0.9, 1.4)
+            y = -100 + (p - st) * sp * 2200
+            if p > st:
+                paste_center(c, rain, x, y, 1.0, 1.0, angle=(tau * 200 + i * 40) % 360)
+    elif h.kind == "crickets":
+        typewriter(c, "krik... krik...", p / 0.5, 1250, 80, fg=WHITE, bg=(30, 30, 30))
+        cr = emoji("\U0001F997", 120)
+        paste_center(c, cr, 200 + 600 * p, 1420 + 20 * math.sin(tau * 20), 1.0)
+    elif h.kind == "think":
+        big_caption(c, p, 0.1, 1.0, "HMMM...", 1250, fg=NAVY, bg=YEL, size=100, tilt=-2, em="\U0001F914")
+    elif h.kind == "drumroll2":
+        typewriter(c, "PENYELAMAT KITA IALAH...", p / 0.6, 1250, 72)
+        if p > 0.6:
+            paste_center(c, emoji("\U0001F941", 160), W / 2, 1420, 1 + 0.15 * abs(math.sin(tau * 30)))
+    elif h.kind == "glow":
+        big_caption(c, p, 0.1, 1.0, "WAJIB ADA!", 1250, fg=WHITE, bg=(20, 150, 60), size=110, tilt=3, em="\u2705")
+    return np.asarray(c.convert("RGB"))
+
+
+def hold_out(kind):
+    return next(h.out for h in HOLDS if h.kind == kind)
+
+
+# ------------------------------------------------------------------ sound design
+# (file, OUTPUT time, volume, trim start, trim length or None)
+def sfx_list():
+    return [
+        ("jingle", 0.00, 0.30, 0.0, 6.0),
+        ("pop", O(2.40), 0.9, 0.0, 0.3),
+        ("boom", O(3.25), 0.9, 0.0, 1.8),
+        ("sizzle", O(4.10), 0.9, 0.0, 1.2),
+        # -- connecting to location
+        ("whoosh", O(9.40), 0.8, 0.0, 1.5),
+        ("static", hold_out("signal"), 0.9, 0.0, None),
+        ("static", hold_out("signal") + 0.55, 0.7, 0.0, None),
+        ("ding", hold_out("signal") + 1.05, 0.5, 0.0, 0.3),
+        ("pop", O(13.25), 0.8, 0.0, 0.3),
+        ("sizzle", O(13.30), 0.6, 0.0, 0.9),
+        ("bird", O(14.15), 0.8, 0.0, 1.6),
+        # -- bird gag lands
+        ("laugh", hold_out("bird") + 0.05, 1.8, 0.0, 1.1),
+        ("pop", hold_out("bird") + 0.15, 0.7, 0.0, 0.3),
+        ("whoosh", O(15.82) - 0.45, 0.5, 0.0, 1.5),
+        ("pop", O(16.95), 0.8, 0.0, 0.3),
+        # -- anchor's question hangs
+        ("riser", hold_out("suspense") + 1.0 - 2.45, 1.4, 0.0, 2.6),
+        ("boom", hold_out("suspense") + 0.25, 0.6, 0.0, 1.2),
+        ("dundun", O(21.25), 0.75, 0.0, 0.95),
+        # -- drumroll before "ketiak saya"
+        ("drumroll", hold_out("drumroll") + 1.90 - 1.60, 2.6, 0.0, 2.4),
+        ("scratch", O(22.55), 1.0, 0.0, None),
+        ("boom", O(23.50), 1.0, 0.0, 1.8),
+        ("stamp", O(23.62), 1.0, 0.0, None),
+        ("fly", O(23.60), 0.7, 0.0, 1.0),
+        ("fail", O(23.95), 0.65, 0.0, 2.2),
+        ("fly", hold_out("laugh"), 0.6, 1.0, 1.4),
+        ("laugh", hold_out("laugh") + 0.1, 1.6, 0.0, 1.6),
+        # -- deadpan anchor
+        ("boom", hold_out("crickets"), 0.5, 0.0, 0.8),
+        ("crickets", hold_out("crickets") + 0.05, 2.5, 3.0, 1.2),
+        ("whoosh", O(24.58) - 0.45, 0.35, 0.0, 1.5),
+        ("pop", O(25.65), 0.7, 0.0, 0.3),
+        # -- hmm
+        ("pop", hold_out("think") + 0.1, 0.7, 0.0, 0.3),
+        ("riser", hold_out("think") + 1.0 - 2.45, 1.4, 0.0, 2.6),
+        ("whoosh", O(28.46) - 0.45, 0.5, 0.0, 1.5),
+        ("stamp", O(29.47), 1.0, 0.0, None),
+        # -- drumroll, then the heavenly reveal
+        ("drumroll2", hold_out("drumroll2") + 1.90 - 1.60, 2.6, 0.0, 2.4),
+        ("choir", O(31.63) - 0.45, 0.6, 0.0, 3.6),
+        ("sparkle", O(31.63), 0.7, 0.0, 2.0),
+        ("ding", hold_out("glow") + 0.1, 1.2, 0.0, 1.2),
+        ("whoosh", O(32.80) - 0.45, 0.6, 0.0, 1.5),
+        ("pop", O(36.50), 0.8, 0.0, 0.3),
+        ("ding", O(37.90), 0.8, 0.0, 1.2),
+        ("laugh", O(38.30), 2.2, 0.0, 2.9),
+    ]
+
+
+def voice_track(path):
+    """source audio with silence inserted at every hold"""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{WD}/src.mp4", "-vn", "-ac", "2", "-ar", "48000",
+                          "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.int16).reshape(-1, 2)
+    parts, prev = [], 0
+    for h in HOLDS:
+        i = int(h.split * 48000)
+        seg = a[prev:i].astype(np.float32)
+        if len(seg) > 240:                       # 5 ms fade-out at the split
+            seg[-240:] *= np.linspace(1, 0, 240)[:, None]
+        parts += [seg, np.zeros((int(h.dur * 48000), 2), np.float32)]
+        prev = i
+    parts.append(a[prev:].astype(np.float32))
+    out = np.concatenate(parts)
+    out = np.concatenate([out, np.zeros((int(TOTAL * 48000) - len(out), 2), np.float32)])[:int(TOTAL * 48000)]
+    import wave
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(48000)
+        w.writeframes(out.astype(np.int16).tobytes())
+
+
 def mix_audio(path):
-    ins = ["-i", f"{WD}/src.mp4"]
-    parts = [f"[0:a]apad=whole_dur={DUR},atrim=0:{DUR}[a0]"]
+    voice_track(f"{WD}/voice.wav")
+    ins = ["-i", f"{WD}/voice.wav"]
+    parts = ["[0:a]anull[a0]"]
     labels = ["[a0]"]
-    for i, (f, st, vol, ss, ln) in enumerate(SFX, 1):
+    for i, (f, st, vol, ss, ln) in enumerate(sfx_list(), 1):
         ins += ["-i", f"{WD}/sfx/{f}.mp3"]
         tr = f"atrim={ss}:{ss + ln}," if ln else ""
         fo = f"afade=t=out:st={max(0, (ln or 9) - 0.3)}:d=0.3," if ln else ""
-        ms = int(st * 1000)
+        ms = max(0, int(st * 1000))
         parts.append(f"[{i}:a]{tr}asetpts=PTS-STARTPTS,{fo}volume={vol},"
                      f"aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[s{i}]")
         labels.append(f"[s{i}]")
@@ -519,8 +725,24 @@ def mix_audio(path):
                     "-map", "[aout]", "-c:a", "pcm_s16le", path], check=True)
 
 
+def grab(t):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", f"{WD}/src.mp4", "-frames:v", "1",
+                          "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(H, W, 3)
+
+
+def render_frame(T, reader):
+    t, h, p = at_output(T)
+    if h is not None:
+        return hold_frame(h, T, p)
+    return compose(reader(t).copy(), t, T)
+
+
 def main():
     mix_audio(f"{WD}/mix.wav")
+    for h in HOLDS:
+        h.frame = grab(h.frame_t)
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", f"{WD}/src.mp4", "-vf", f"fps={FPS},scale={W}:{H}",
                             "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -528,14 +750,20 @@ def main():
                             "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
                             "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
-    last = None
+    state = {"idx": -1, "frame": None}
+
+    def reader(t):
+        want = int(round(t * FPS))
+        while state["idx"] < want:
+            buf = dec.stdout.read(W * H * 3)
+            if len(buf) < W * H * 3:
+                break
+            state["frame"] = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+            state["idx"] += 1
+        return state["frame"]
+
     for i in range(N):
-        t = i / FPS
-        buf = dec.stdout.read(W * H * 3) if t < SRC_DUR else b""
-        if len(buf) == W * H * 3:
-            last = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-        fr = compose(last.copy(), t)
-        enc.stdin.write(fr.tobytes())
+        enc.stdin.write(render_frame(i / FPS, reader).tobytes())
         if i % 150 == 0:
             print(f"frame {i}/{N}", file=sys.stderr)
     enc.stdin.close()

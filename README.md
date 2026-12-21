@@ -12,3 +12,7 @@ zoom dramatik + "dun dun dun", bulatan "ZON BENCANA" pada ketiak dengan lalat, c
 kad penutup, dan SFX (Epidemic Sound melalui Higgsfield).
 
 `comedy_render.py` — skrip render (perlukan src.mp4, broll/*.png, sfx/*.mp3, fonts Anton/Bangers/Inter).
+
+`output/wartawan_cuaca_lawak_v2.mp4` (53s) — versi v2 dengan jeda dramatik di setiap sambungan: static TV
+"menyambung ke lokasi", freeze + zoom, drumroll hitam-putih sebelum "ketiak saya" dan sebelum produk,
+hujan 😂 + gelak, "krik... krik..." pada muka selamba Alia, "HMMM...", "WAJIB ADA!".
