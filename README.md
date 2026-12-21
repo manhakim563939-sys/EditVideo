@@ -22,3 +22,6 @@ sebelum "ketiak saya" tanpa drum, gelak natural selepas punchline, "krik... krik
 
 `output/wartawan_cuaca_lawak_v4.mp4` (46s) — sama seperti v3 tetapi tiada bunyi gelak; diganti bunyi "toink"
 (spring kartun) selepas "ketiak saya" dan pada kad penutup.
+
+`output/wartawan_cuaca_lawak_v5.mp4` (46s) — v4 + bunyi & teks "HAA...?" (suara perempuan terkejut) pada reaksi
+selamba Alia selepas "ketiak saya", diikuti "krik... krik...".

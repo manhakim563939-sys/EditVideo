@@ -487,7 +487,7 @@ HOLDS = [
     Hold(9.84, 0.90, 9.80, "signal"),       # connecting to the field reporter
     Hold(22.20, 1.20, 22.18, "drumroll"),   # "...kawasan paling terjejas ialah..." (no drum)
     Hold(24.57, 1.30, 24.50, "laugh"),      # after "ketiak saya"
-    Hold(24.57, 1.00, 24.66, "crickets"),   # anchor's deadpan
+    Hold(24.57, 1.60, 24.66, "crickets"),   # anchor's deadpan: "Haa...?" then krik krik
 ]
 
 
@@ -601,9 +601,12 @@ def hold_frame(h, T, p):
             if p > st:
                 paste_center(c, rain, x, y, 1.0, 1.0, angle=(tau * 200 + i * 40) % 360)
     elif h.kind == "crickets":
-        typewriter(c, "krik... krik...", p / 0.5, 1250, 80, fg=WHITE, bg=(30, 30, 30))
-        cr = emoji("\U0001F997", 120)
-        paste_center(c, cr, 200 + 600 * p, 1420 + 20 * math.sin(tau * 20), 1.0)
+        if p < 0.42:
+            big_caption(c, p, 0.0, 0.42, "HAA...?", 1250, fg=YEL, bg=RED, size=110, tilt=-3, em="\U0001F633", fo=0.05)
+        else:
+            typewriter(c, "krik... krik...", (p - 0.42) / 0.3, 1250, 80, fg=WHITE, bg=(30, 30, 30))
+            cr = emoji("\U0001F997", 120)
+            paste_center(c, cr, 200 + 600 * (p - 0.42) / 0.58, 1420 + 20 * math.sin(tau * 20), 1.0)
     elif h.kind == "think":
         big_caption(c, p, 0.1, 1.0, "HMMM...", 1250, fg=NAVY, bg=YEL, size=100, tilt=-2, em="\U0001F914")
     elif h.kind == "drumroll2":
@@ -649,8 +652,9 @@ def sfx_list():
         ("fly", hold_out("laugh"), 0.6, 1.0, 1.4),
         ("toink", hold_out("laugh") + 0.1, 1.0, 0.0, None),
         # -- deadpan anchor
-        ("boom", hold_out("crickets"), 0.5, 0.0, 0.8),
-        ("crickets", hold_out("crickets") + 0.05, 2.5, 3.0, 1.2),
+        ("boom", hold_out("crickets"), 0.35, 0.0, 0.8),
+        ("haa_f", hold_out("crickets") + 0.02, 1.6, 3.75, 0.95),
+        ("crickets", hold_out("crickets") + 0.68, 2.5, 3.0, 0.95),
         ("whoosh", O(24.58) - 0.45, 0.35, 0.0, 1.5),
         ("pop", O(25.65), 0.7, 0.0, 0.3),
         # -- hmm
