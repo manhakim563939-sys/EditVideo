@@ -5,3 +5,10 @@ latar kertas bertekstur + grid, subjek sebagai potongan "sticker" bergaris putih
 diagram (ikon orang, carta duit menurun, garis masa 2 tahun, kiraan RM), cop "TETAP PEMBAZIRAN", dan sari kata.
 
 `vox_render.py` — skrip render (perlukan frame 30fps + mask `rembg u2net_human_seg` + font Google).
+
+`output/wartawan_cuaca_lawak.mp4` — drama pendek "wartawan cuaca" diedit jadi lawak: pakej berita TV
+(LIVE, nama Alia/Janna, ticker), B-roll AI (termometer, telur goreng atas jalan, burung depan aircond),
+zoom dramatik + "dun dun dun", bulatan "ZON BENCANA" pada ketiak dengan lalat, cahaya syurga pada deodoran,
+kad penutup, dan SFX (Epidemic Sound melalui Higgsfield).
+
+`comedy_render.py` — skrip render (perlukan src.mp4, broll/*.png, sfx/*.mp3, fonts Anton/Bangers/Inter).
