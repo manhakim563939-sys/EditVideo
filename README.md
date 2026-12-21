@@ -16,3 +16,6 @@ kad penutup, dan SFX (Epidemic Sound melalui Higgsfield).
 `output/wartawan_cuaca_lawak_v2.mp4` (53s) — versi v2 dengan jeda dramatik di setiap sambungan: static TV
 "menyambung ke lokasi", freeze + zoom, drumroll hitam-putih sebelum "ketiak saya" dan sebelum produk,
 hujan 😂 + gelak, "krik... krik..." pada muka selamba Alia, "HMMM...", "WAJIB ADA!".
+
+`output/wartawan_cuaca_lawak_v3.mp4` (46s) — v3: jeda dikurangkan kepada 4 (static ke lokasi, jeda hitam-putih
+sebelum "ketiak saya" tanpa drum, gelak natural selepas punchline, "krik... krik..."), gelak natural di penutup.
