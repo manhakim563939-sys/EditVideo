@@ -647,7 +647,7 @@ def sfx_list():
         ("fly", O(23.60), 0.7, 0.0, 1.0),
         ("fail", O(23.95), 0.65, 0.0, 2.2),
         ("fly", hold_out("laugh"), 0.6, 1.0, 1.4),
-        ("laugh_nat", hold_out("laugh") + 0.05, 1.4, 2.8, 2.2),
+        ("toink", hold_out("laugh") + 0.1, 1.0, 0.0, None),
         # -- deadpan anchor
         ("boom", hold_out("crickets"), 0.5, 0.0, 0.8),
         ("crickets", hold_out("crickets") + 0.05, 2.5, 3.0, 1.2),
@@ -662,7 +662,7 @@ def sfx_list():
         ("whoosh", O(32.80) - 0.45, 0.6, 0.0, 1.5),
         ("pop", O(36.50), 0.8, 0.0, 0.3),
         ("ding", O(37.90), 0.8, 0.0, 1.2),
-        ("laugh_nat", O(38.30), 1.4, 5.5, 3.0),
+        ("toink", O(38.85), 1.0, 0.0, None),
     ]
 
 

@@ -19,3 +19,6 @@ hujan 😂 + gelak, "krik... krik..." pada muka selamba Alia, "HMMM...", "WAJIB 
 
 `output/wartawan_cuaca_lawak_v3.mp4` (46s) — v3: jeda dikurangkan kepada 4 (static ke lokasi, jeda hitam-putih
 sebelum "ketiak saya" tanpa drum, gelak natural selepas punchline, "krik... krik..."), gelak natural di penutup.
+
+`output/wartawan_cuaca_lawak_v4.mp4` (46s) — sama seperti v3 tetapi tiada bunyi gelak; diganti bunyi "toink"
+(spring kartun) selepas "ketiak saya" dan pada kad penutup.
