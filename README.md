@@ -47,7 +47,7 @@ melepasi baris 142 px) dan punch-in zoom ditambah ikut dialog (`SHOTS` dalam skr
 
 ## `output/barang_naik_dramatik.mp4` dan `output/review_produk_dramatik.mp4`
 
-Dua lagi skit (31.5s dan 37.5s) dengan gaya yang sama: suara dan rakaman asal
+Dua lagi skit (30.9s dan 37.5s) dengan gaya yang sama: suara dan rakaman asal
 dikekalkan, subtitle asal dibuang dengan crop, zoom ikut dialog, B-roll z_image.
 
 - `skit_render.py` - enjin umum (potongan, slow-motion, zoom, warna, bunyi)
