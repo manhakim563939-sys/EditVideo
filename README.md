@@ -29,3 +29,15 @@ selamba Alia selepas "ketiak saya", diikuti "krik... krik...".
 `output/wartawan_cuaca_lawak_v6.mp4` (47s) — v5 + babak burung lebih dramatik: angin sejuk & ❄️ dari aircond,
 zoom mengejut + gegar + warna sejuk pada "aircond" dengan hentakan orkestra, teks "AIRCOND!! 🥶",
 jeda 1.1s "AHHH... SEJUKNYA 😌" dengan bunyi angin aircond.
+
+## `output/selfie_01_dramatik.mp4`
+
+Skit "selfie 01" (27.9s, 1080x1920). Suara dan rakaman asal dikekalkan; babak
+tanpa dialog (tangan diangkat, tangan ditarik, deodorant keluar) dijadikan
+slow-motion. B-roll katak / hazmat / tangan ke langit dijana dengan z_image.
+
+- `selfie_render.py` - potongan, slow-motion, kamera, transition, bunyi
+- `selfie_hyperframes/index.html` - motion graphic (HyperFrames), dirender lutsinar
+  dengan `npx hyperframes render --format mov` lalu ditindih oleh skrip di atas.
+  Folder `assets/` (gsap, font, `plan.js`, `selfie.jpg`) tidak disimpan di sini;
+  dua fail terakhir dihasilkan oleh `selfie_render.py plan`.

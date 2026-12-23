@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<style>
+@font-face{font-family:Anton;src:url(assets/Anton.ttf)}
+@font-face{font-family:Bangers;src:url(assets/Bangers.ttf)}
+@font-face{font-family:Marker;src:url(assets/Marker.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton}
+#root>*{position:absolute}
+.h{visibility:hidden}
+.pop{font-family:Bangers;color:#ffe14d;-webkit-text-stroke:14px #14110f;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.45));white-space:nowrap;line-height:1}
+.c{left:0;width:1080px;text-align:center}
+.slab{display:inline-block;padding:14px 40px;border-radius:14px;color:#fff;background:#d81e2c;box-shadow:0 12px 0 rgba(0,0,0,.35)}
+#fx{left:0;top:0}
+/* camera viewfinder */
+#vf{inset:0}
+#vf i{position:absolute;width:110px;height:110px;border:8px solid #fff}
+#vf .a{left:60px;top:230px;border-right:0;border-bottom:0}#vf .b{right:60px;top:230px;border-left:0;border-bottom:0}
+#vf .d{left:60px;bottom:200px;border-right:0;border-top:0}#vf .e{right:60px;bottom:200px;border-left:0;border-top:0}
+#vf .rec{position:absolute;left:100px;top:262px;font-size:44px;color:#fff;text-shadow:0 3px 8px #000}
+#vf .rec b{color:#ff2d3c}
+#focus{left:140px;top:640px;width:250px;height:840px}
+#focus i{position:absolute;width:56px;height:56px;border:7px solid #ffe14d}
+/* smell meter */
+#meter{left:70px;bottom:250px;width:940px;padding:26px 34px 34px;border-radius:26px;background:rgba(12,16,12,.86);border:5px solid #9be22d;color:#fff}
+#meter .r{display:flex;justify-content:space-between;font-size:56px;letter-spacing:1px}
+#meter .r span:last-child{color:#c8ff4a}
+#meter .t{height:52px;margin-top:14px;border-radius:26px;background:#2b3327;overflow:hidden}
+#fill{height:100%;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#54d62c,#ffd21f 55%,#ff2a2a)}
+.bar{left:0;width:1080px;height:215px;background:#000}
+.tape{left:-80px;width:1240px;height:112px;background:repeating-linear-gradient(-45deg,#ffd21f 0 60px,#14110f 60px 120px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#red{inset:0;background:radial-gradient(circle,rgba(255,0,0,0) 35%,rgba(255,0,0,.75))}
+#rays{left:0;top:0;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background:repeating-conic-gradient(rgba(255,226,120,.55) 0 9deg,rgba(255,226,120,0) 9deg 22deg);-webkit-mask-image:radial-gradient(circle,transparent 130px,#000 230px,transparent 1200px)}
+#halo{left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,215,0) 28%,rgba(255,240,170,.6) 46%,rgba(255,226,120,0) 70%)}
+#alt{right:60px;top:300px;color:#fff;text-align:right;text-shadow:0 5px 14px rgba(0,0,0,.6)}
+#alt small{display:block;font-size:44px}#alt b{font-size:120px;font-weight:400;font-variant-numeric:tabular-nums}
+#pol{left:150px;top:340px;width:780px;padding:38px 38px 0;background:#fbfaf5;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#pol .p{width:704px;height:704px;overflow:hidden;background:#111}
+#pol img{width:704px;height:704px;object-fit:cover;filter:contrast(1.06) saturate(1.12)}
+#pol .cap{font-family:Marker;font-size:70px;text-align:center;padding:34px 0 46px;color:#1b1b1b;line-height:1.05}
+#ok{left:560px;top:930px;font-size:84px;color:#1c9a3c;border:12px solid #1c9a3c;border-radius:20px;padding:4px 30px;background:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+
+  <div id="j1" class="pop h" style="left:560px;top:330px;font-size:120px">JANNA!</div>
+  <div id="j2" class="pop h" style="left:150px;top:1120px;font-size:165px">JANNA!!</div>
+  <div id="j3" class="pop h" style="left:120px;top:1330px;font-size:240px;color:#ff5a3c">JANNA!!!</div>
+
+  <div id="focus" class="h"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i></div>
+  <div id="atas" class="pop h" style="left:70px;top:330px;font-size:135px">DARI ATAS ☝️</div>
+
+  <div id="vf" class="h"><i class="a"></i><i class="b"></i><i class="d"></i><i class="e"></i><div class="rec"><b>●</b> SELFIE</div></div>
+  <div id="senyum" class="c h" style="top:1330px"><span class="pop" style="display:inline-block;font-size:170px">SENYUM! 😁</span></div>
+  <div id="meter" class="h"><div class="r"><span>TAHAP BAU 👃</span><span id="pct">0%</span></div><div class="t"><div id="fill"></div></div></div>
+
+  <div id="b1" class="bar h" style="top:0"></div><div id="b2" class="bar h" style="bottom:0"></div>
+  <div id="tidak" class="c h" style="top:1270px"><span id="tk" class="pop" style="display:inline-block;font-size:190px;color:#fff">TIDAAAKK!!!</span></div>
+
+  <div id="dc" class="c h" style="top:1400px"><span class="pop" style="display:inline-block;font-size:190px">DOUBLE CHIN!</span></div>
+
+  <div id="red" class="h"></div>
+  <div id="t1" class="tape h" style="top:120px;transform:rotate(-4deg)"></div><div id="t2" class="tape h" style="top:1600px;transform:rotate(3deg)"></div>
+  <div id="bhy" class="c h" style="top:1290px"><span class="slab" style="font-size:210px;line-height:1.1">☢ BAHAYA</span></div>
+
+  <div id="terasa" class="c h" style="top:1360px"><span class="pop" style="display:inline-block;font-size:165px;color:#fff">TERASA... 💔</span></div>
+
+  <div id="rays" class="h"></div><div id="halo" class="h"></div>
+  <div id="senjata" class="c h" style="top:1330px"><span class="pop" style="display:inline-block;font-size:165px">SENJATA RAHSIA!</span></div>
+
+  <div id="naik" class="pop h" style="left:70px;top:1180px;font-size:140px">NAIK! 🙌</div>
+  <div id="alt" class="h"><small>KETINGGIAN TANGAN</small><b id="m">0 m</b></div>
+  <div id="langit" class="c h" style="top:1450px"><span class="pop" style="display:inline-block;font-size:200px">KE LANGIT!!</span></div>
+
+  <div id="pol" class="h"><div class="p"><img src="assets/selfie.jpg" alt=""></div><div class="cap">Angle atas,<br>ketiak wangi!</div></div>
+  <div id="ok" class="h">SELAMAT ✔</div>
+</div>
+<script>
+const P=window.PLAN,M=P.m,tl=gsap.timeline({paused:true});
+const show=(q,a,b,from,d=.22,ease="back.out(2.4)")=>{
+  tl.set(q,{visibility:"visible"},a);
+  if(from)tl.fromTo(q,from,{x:0,y:0,scale:1,opacity:1,duration:d,ease},a);
+  tl.set(q,{visibility:"hidden"},b)};
+const small={scale:.2,opacity:0}, big={scale:2.4,opacity:0};
+
+show("#j1",M.j1,M.j2+.45,{scale:.2,opacity:0,rotation:8});
+show("#j2",M.j2,M.j3+.27,small,.16);
+show("#j3",M.j3,1.0,big,.12,"power3.out");
+
+show("#focus",M.sini,P.pose-.05,{scale:1.7,opacity:0},.3,"power3.out");
+tl.to("#focus",{opacity:.25,duration:.12,repeat:5,yoyo:true},M.sini+.4);
+show("#atas",M.atas-.3,P.pose-.05,{y:260,scale:.6,opacity:0},.25);
+
+show("#vf",P.pose,P.rescue);
+show("#senyum",P.pose+.12,P.nose,small,.18);
+show("#meter",P.nose+.05,P.rescue,{y:320,opacity:0},.2,"power3.out");
+tl.fromTo("#fill",{scaleX:.05},{scaleX:1,duration:.42,ease:"power2.in"},P.nose+.12);
+const pct={set v(x){this._=x;document.getElementById("pct").textContent=x>.995?"999%!!":Math.round(x*100)+"%"},get v(){return this._||0}};
+tl.fromTo(pct,{v:0},{v:1,duration:.42,ease:"power2.in"},P.nose+.12);
+
+tl.set(["#b1","#b2"],{visibility:"visible"},P.rescue).set(["#b1","#b2"],{visibility:"hidden"},P.talk+.98);
+tl.fromTo("#b1",{y:-215},{y:0,duration:.35,ease:"power2.out"},P.rescue).fromTo("#b2",{y:215},{y:0,duration:.35,ease:"power2.out"},P.rescue);
+tl.to("#b1",{y:-215,duration:.12},P.talk+.86).to("#b2",{y:215,duration:.12},P.talk+.86);
+tl.set("#tidak",{visibility:"visible"},P.rescue+.45).set("#tidak",{visibility:"hidden"},P.talk+.1);
+tl.fromTo("#tk",{scale:.35,opacity:0},{scale:1.12,opacity:1,duration:1.75,ease:"power1.out"},P.rescue+.45);
+tl.fromTo("#tidak",{x:-7},{x:7,duration:.05,repeat:36,yoyo:true,ease:"none"},P.rescue+.45);
+
+show("#dc",M.frog+.12,M.frogEnd,big,.14,"power3.out");
+
+show("#red",M.hazmat,M.hazmatEnd);tl.fromTo("#red",{opacity:.95},{opacity:.15,duration:.2,repeat:5,yoyo:true},M.hazmat);
+tl.set(["#t1","#t2"],{visibility:"visible"},M.hazmat).set(["#t1","#t2"],{visibility:"hidden"},M.hazmatEnd);
+tl.fromTo("#t1",{x:-1300,rotation:-4},{x:0,duration:.22,ease:"power3.out"},M.hazmat).fromTo("#t2",{x:1300,rotation:3},{x:0,duration:.22,ease:"power3.out"},M.hazmat);
+show("#bhy",M.hazmat+.05,M.hazmatEnd,big,.14,"power3.out");
+
+show("#terasa",M.hmm+.25,P.product,{y:-120,opacity:0},.45,"bounce.out");
+
+// product reveal: rays track the bottle (hand-tracked, source px over output time)
+const B=[[0,336,760],[.25,160,700],[.5,80,740],[.75,120,840],[1,220,888],[1.25,300,948],[1.5,310,955]];
+tl.set(["#rays","#halo"],{visibility:"visible"},P.product).set(["#rays","#halo"],{visibility:"hidden"},P.advice);
+tl.set(["#rays","#halo"],{x:B[0][1],y:B[0][2]},P.product);
+B.slice(1).forEach((b,i)=>tl.to(["#rays","#halo"],{x:b[1],y:b[2],duration:.25,ease:"none"},P.product+B[i][0]));
+tl.fromTo("#rays",{rotation:0,opacity:0},{rotation:38,duration:1.5,ease:"none"},P.product).to("#rays",{opacity:1,duration:.25},P.product);
+tl.fromTo("#halo",{scale:.6},{scale:1.1,duration:.375,repeat:3,yoyo:true},P.product);
+show("#senjata",P.product+.3,P.advice,big,.16,"power3.out");
+
+show("#naik",M.tangan,M.langit,{y:260,scale:.5,opacity:0},.3);
+show("#alt",M.langit,M.langitEnd);
+const alt={set v(x){this._=x;document.getElementById("m").textContent=Math.round(x).toLocaleString("en-US")+" m"},get v(){return this._||0}};
+tl.fromTo(alt,{v:2},{v:12000,duration:1.2,ease:"power2.in"},M.langit);
+show("#langit",M.langit+.38,M.langitEnd,small,.2);
+
+tl.set("#pol",{visibility:"visible"},P.end);
+tl.fromTo("#pol",{y:-900,rotation:-22,scale:1.25},{y:0,rotation:-4,scale:1,duration:.55,ease:"back.out(1.3)"},P.end+.05);
+tl.to("#pol",{rotation:-2.5,scale:1.03,duration:1.9,ease:"sine.inOut"},P.end+.62);
+tl.set("#ok",{visibility:"visible"},P.end+.95);
+tl.fromTo("#ok",{scale:3,opacity:0,rotation:-30},{scale:1,opacity:1,rotation:-11,duration:.16,ease:"power3.in"},P.end+.85);
+
+// canvas: green smell drifting from the raised arm to Alia's nose, plus sparkles
+const cx=document.getElementById("fx").getContext("2d");
+const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+function puff(x,y,r,a,h){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`hsla(${h},85%,50%,${a})`);g.addColorStop(1,`hsla(${h},85%,40%,0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
+function star(x,y,r,a){cx.save();cx.translate(x,y);cx.globalAlpha=a;cx.fillStyle="#fffbe0";cx.shadowColor="#ffd84a";cx.shadowBlur=24;cx.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,k=i%2?r*.2:r;cx.lineTo(k*Math.sin(q),-k*Math.cos(q))}cx.fill();cx.restore()}
+function draw(T){
+  cx.clearRect(0,0,1080,1920);
+  const w=P.win[Math.min(P.win.length-1,Math.max(0,Math.round(T*30)))];
+  const s0=P.pose+.35;
+  if(T>=s0&&T<P.talk){
+    const age=T-s0,rate=T<P.rescue?1:.55;
+    // path stays under Janna's chin so her face is never covered
+    const path=(u,k)=>{const v=1-u,x=v*v*v*300+3*v*v*u*430+3*v*u*u*690+u*u*u*850,y=v*v*v*940+3*v*v*u*1190+3*v*u*u*1010+u*u*u*765;
+      return [(x+22*Math.sin(u*11+k*2+T*3)-w[1])*w[0],(y+34*Math.sin(u*8-k*1.7-T*2.6)*(1-.4*u)+(k-3)*17*(1-.35*u)-w[2])*w[0]]};
+    const reach=Math.min(1,age/.75);
+    cx.save();cx.lineCap="round";cx.filter=`blur(${7*w[0]}px)`;
+    for(let k=0;k<7;k++)for(let q=0;q<26;q++){
+      const u0=q/26*reach,u1=(q+1.15)/26*reach,a=path(u0,k),b=path(u1,k);
+      const al=.42*Math.sin(Math.PI*Math.min(1,u0*.9+.08))*(.55+.45*Math.sin(u0*14-T*6+k*2.1));
+      cx.strokeStyle=`hsla(${84+k*5},90%,${46+k*3}%,${Math.max(0,al)})`;cx.lineWidth=(12+10*Math.sin(k*2.3+u0*6)**2)*w[0];
+      cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.stroke()}
+    cx.restore();
+    for(let i=0;i<22;i++){const u=(age/1.1*rate+rnd(i))%1;if(u>reach)continue;const a=path(u,rnd(i+3)*6);puff(a[0],a[1],(45+45*u)*w[0],.13*Math.sin(Math.PI*u),88)}
+  }
+  if(T>=M.hazmat&&T<M.hazmatEnd)for(let i=0;i<14;i++){const u=((T*.5+rnd(i))%1);puff(rnd(i+20)*1080,1950-u*900,260,.2*(1-u),100)}
+  const sp=(a,b,px,py,R,n)=>{if(T<a||T>=b)return;for(let i=0;i<n;i++){const u=((T-a)*1.3+rnd(i))%1,q=rnd(i+5)*6.283;star(px+R*(.35+.65*rnd(i+11))*Math.cos(q),py+R*(.35+.65*rnd(i+11))*Math.sin(q),(24+40*rnd(i+2))*Math.sin(u*Math.PI),1)}};
+  sp(P.product+.1,P.advice,260,820,430,16);
+  sp(P.smile+.15,P.end,620,1280,330,14);
+  sp(P.end+.95,P.total+1,540,820,620,18);
+}
+const clock={_:0,set t(v){this._=v;draw(v)},get t(){return this._}};
+tl.fromTo(clock,{t:0},{t:P.total,duration:P.total,ease:"none"},0);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script>
+</body>
+</html>
