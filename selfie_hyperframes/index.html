@@ -25,7 +25,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 #vf .d{left:60px;bottom:200px;border-right:0;border-top:0}#vf .e{right:60px;bottom:200px;border-left:0;border-top:0}
 #vf .rec{position:absolute;left:100px;top:262px;font-size:44px;color:#fff;text-shadow:0 3px 8px #000}
 #vf .rec b{color:#ff2d3c}
-#focus{left:140px;top:640px;width:250px;height:840px}
+#focus{left:0;top:0;width:270px;height:900px}
+#focusw{left:0;top:0;transform-origin:0 0}
 #focus i{position:absolute;width:56px;height:56px;border:7px solid #ffe14d}
 /* smell meter */
 #meter{left:70px;bottom:250px;width:940px;padding:26px 34px 34px;border-radius:26px;background:rgba(12,16,12,.86);border:5px solid #9be22d;color:#fff}
@@ -55,7 +56,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
   <div id="j2" class="pop h" style="left:150px;top:1120px;font-size:165px">JANNA!!</div>
   <div id="j3" class="pop h" style="left:120px;top:1330px;font-size:240px;color:#ff5a3c">JANNA!!!</div>
 
-  <div id="focus" class="h"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i></div>
+  <div id="focusw"><div id="focus" class="h"><i style="left:0;top:0;border-right:0;border-bottom:0"></i><i style="right:0;top:0;border-left:0;border-bottom:0"></i><i style="left:0;bottom:0;border-right:0;border-top:0"></i><i style="right:0;bottom:0;border-left:0;border-top:0"></i></div></div>
   <div id="atas" class="pop h" style="left:70px;top:330px;font-size:135px">DARI ATAS ☝️</div>
 
   <div id="vf" class="h"><i class="a"></i><i class="b"></i><i class="d"></i><i class="e"></i><div class="rec"><b>●</b> SELFIE</div></div>
@@ -123,7 +124,7 @@ show("#bhy",M.hazmat+.05,M.hazmatEnd,big,.14,"power3.out");
 show("#terasa",M.hmm+.25,P.product,{y:-120,opacity:0},.45,"bounce.out");
 
 // product reveal: rays track the bottle (hand-tracked, source px over output time)
-const B=[[0,336,760],[.25,160,700],[.5,80,740],[.75,120,840],[1,220,888],[1.25,300,948],[1.5,310,955]];
+const B=[[0,336,760],[.25,160,700],[.5,80,740],[.75,120,840],[1,220,888],[1.25,300,948],[1.5,310,955]].map(b=>{const w=P.win[Math.min(P.win.length-1,Math.round((P.product+b[0])*30))];return [b[0],(b[1]-w[1])*w[0],(b[2]-w[2])*w[0]]});
 tl.set(["#rays","#halo"],{visibility:"visible"},P.product).set(["#rays","#halo"],{visibility:"hidden"},P.advice);
 tl.set(["#rays","#halo"],{x:B[0][1],y:B[0][2]},P.product);
 B.slice(1).forEach((b,i)=>tl.to(["#rays","#halo"],{x:b[1],y:b[2],duration:.25,ease:"none"},P.product+B[i][0]));
@@ -148,9 +149,12 @@ const cx=document.getElementById("fx").getContext("2d");
 const rnd=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)};
 function puff(x,y,r,a,h){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`hsla(${h},85%,50%,${a})`);g.addColorStop(1,`hsla(${h},85%,40%,0)`);cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}
 function star(x,y,r,a){cx.save();cx.translate(x,y);cx.globalAlpha=a;cx.fillStyle="#fffbe0";cx.shadowColor="#ffd84a";cx.shadowBlur=24;cx.beginPath();for(let i=0;i<8;i++){const q=i*Math.PI/4,k=i%2?r*.2:r;cx.lineTo(k*Math.sin(q),-k*Math.cos(q))}cx.fill();cx.restore()}
+const win=T=>P.win[Math.min(P.win.length-1,Math.max(0,Math.round(T*30)))];
+const fw=document.getElementById("focusw");
 function draw(T){
   cx.clearRect(0,0,1080,1920);
-  const w=P.win[Math.min(P.win.length-1,Math.max(0,Math.round(T*30)))];
+  const w=win(T);
+  fw.style.transform=`translate(${(165-w[1])*w[0]}px,${(700-w[2])*w[0]}px) scale(${w[0]})`;
   const s0=P.pose+.35;
   if(T>=s0&&T<P.talk){
     const age=T-s0,rate=T<P.rescue?1:.55;
@@ -169,8 +173,8 @@ function draw(T){
   }
   if(T>=M.hazmat&&T<M.hazmatEnd)for(let i=0;i<14;i++){const u=((T*.5+rnd(i))%1);puff(rnd(i+20)*1080,1950-u*900,260,.2*(1-u),100)}
   const sp=(a,b,px,py,R,n)=>{if(T<a||T>=b)return;for(let i=0;i<n;i++){const u=((T-a)*1.3+rnd(i))%1,q=rnd(i+5)*6.283;star(px+R*(.35+.65*rnd(i+11))*Math.cos(q),py+R*(.35+.65*rnd(i+11))*Math.sin(q),(24+40*rnd(i+2))*Math.sin(u*Math.PI),1)}};
-  sp(P.product+.1,P.advice,260,820,430,16);
-  sp(P.smile+.15,P.end,620,1280,330,14);
+  sp(P.product+.1,P.advice,300,860,430,16);
+  sp(P.smile+.15,P.end,(630-w[1])*w[0],(1320-w[2])*w[0],330,14);
   sp(P.end+.95,P.total+1,540,820,620,18);
 }
 const clock={_:0,set t(v){this._=v;draw(v)},get t(){return this._}};

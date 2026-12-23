@@ -70,37 +70,61 @@ ZOOMX = [POSE, O(7.10), SMILE]
 FLASH = [POSE, PROD, ENDT]
 
 
+# Punch-ins, timed to the words: (source time, zoom, centre x, centre y, extra drift per second).
+# CUT keys jump (the footage itself cuts there), the others snap across in SNAP seconds.
+SNAP = 0.13
+CUTS = {0.0, 1.02, 6.12, 7.10, 10.70, 13.24, 15.40}
+SHOTS = [
+    (0.00, 1.10, 490, 860, .05), (0.54, 1.30, 490, 880, .05), (0.74, 1.58, 490, 900, .10),       # Janna x3
+    (1.02, 1.10, 470, 900, .03), (2.56, 1.62, 330, 1080, .05), (3.24, 1.10, 470, 900, .02),       # "angle dari sini"
+    (4.12, 1.34, 420, 860, .05),                                                                 # "atas"
+    (6.12, 1.00, 540, 900, .14),
+    (7.10, 1.55, 300, 800, .06),                                                                 # "eh awat hang Alia"
+    (8.42, 1.10, 540, 900, .04), (9.50, 1.95, 330, 760, .30),                                    # both, then "double chin"
+    (10.70, 1.10, 480, 900, .03), (11.42, 1.48, 450, 960, .08),                                  # "angle bawah tu"
+    (13.24, 1.12, 440, 760, .26), (14.32, 1.72, 440, 760, .10),                                  # "faham"
+    (15.40, 1.10, 560, 900, .03), (16.45, 1.55, 610, 1120, .05), (17.22, 1.10, 560, 900, .04),    # "deodorant ni"
+    (18.42, 1.36, 520, 960, .06), (19.12, 1.60, 540, 900, .12),                                  # "angkat tangan"
+]
+
+
+def shot(t):
+    k = max(i for i, s in enumerate(SHOTS) if s[0] <= t + 1e-6)
+    t0, z, cx, cy, d = SHOTS[k]
+    now = np.array([z * (1 + d * (t - t0)), cx, cy], float)
+    if k and t0 not in CUTS and t - t0 < SNAP:
+        p = SHOTS[k - 1]
+        old = np.array([p[1] * (1 + p[4] * (t0 - p[0])), p[2], p[3]], float)
+        now = old + (now - old) * ez((t - t0) / SNAP)
+    return tuple(now)
+
+
 def cam(T):
     """zoom, centre x, centre y"""
     n, t, _ = src_at(T)
-    if t < 1.02:
-        return 1 + 0.06 * t, 420, 640
-    if n == "call":
-        return 1 + 0.08 * (t - 1.02) / 3.5, 400, 900
     if n == "pose":
         return (1.0, 540, 960) if T < NOSE_IN else (1 + 0.95 * ez((T - NOSE_IN) / 0.16) + 0.1 * (T - NOSE_IN), 850, 740)
-    if n == "rescue":
-        return 1.16 - 0.14 * (T - RESC) / 2.16, 480, 760
-    if n == "talk":
-        if t < 7.10:
-            return 1.0, 540, 960
-        if t < 10.72:
-            return 1 + 0.16 * (1 - ez((t - 7.1) / 0.3)) + 0.05 * (t - 7.1) / 3.6, 540, 700
-        if t < 13.26:
-            return 1 + 0.05 * (t - 10.72), 480, 760
-        return 1 + 0.38 * ez((t - 13.26) / 1.3), 435, 735
-    if n == "advice":
-        return 1 + 0.10 * (t - 15.34) / 4.2, 560, 760
+    if n == "rescue":                # creeping push-in on both faces
+        return 1.03 + 0.30 * (T - RESC) / 2.16, 560, 800
     if n == "product":
-        return 1.0, 540, 960
+        return 1 + 0.26 * ez((T - PROD) / 1.5), 300, 860
     if n == "smile":
-        return 1.02 + 0.20 * (T - SMILE) / 1.3, 510, 520
-    return 1.22, 510, 520
+        return 1.04 + 0.30 * ez((T - SMILE) / 1.28), 520, 860
+    if n == "end":
+        return 1.34, 520, 860
+    return shot(t)
+
+
+SUB_Y = 142                          # burned-in subtitles live above this row
 
 
 def window(T):
     z, cx, cy = cam(T)
-    return z, min(max(cx - W / z / 2, 0), W - W / z), min(max(cy - H / z / 2, 0), H - H / z)
+    n, t, _ = src_at(T)
+    top = 0
+    if n in ("call", "talk", "advice") and not 6.12 <= t < 7.10:
+        top, z = SUB_Y, max(z, 1.085)
+    return z, min(max(cx - W / z / 2, 0), W - W / z), min(max(cy - H / z / 2, top), H - H / z)
 
 
 # ------------------------------------------------------------------ plan for HyperFrames
@@ -226,6 +250,9 @@ def picture(T, rd):
         d = T - z
         if -0.10 <= d < 0.12:
             f = zoom_blur(f, 1 - abs(d) / 0.12)
+    for ts, *_ in SHOTS:             # light zoom blur on every punch-in
+        if ts not in CUTS and 0 <= T - O(ts) < 0.10 and not any(a <= T < b for a, b, _ in BROLL):
+            f = zoom_blur(f, 0.45)
     if 0 <= T - NOSE_IN < 0.16:
         f = zoom_blur(f, 0.8)
     for z in FLASH:
@@ -242,7 +269,10 @@ def sfx():
     return [
         ("pop", m(.30), -17, 0, .1), ("pop", m(.54), -16, .5, .15), ("pop", m(.74), -14, .9, .2),
         ("whoosh", m(1.02) - .80, -15, 0, 1.6),
+        ("whoosh", m(2.56) - .80, -20, 0, 1.4),
         ("pop", m(4.14), -16, 0, .1),
+        ("whoosh", m(8.42) - .80, -17, 0, 1.4),
+        ("whoosh", m(16.45) - .80, -19, 0, 1.4),
         ("shutter", POSE - .22, -11, 0, 1.0),
         ("whoosh", NOSE_IN - .75, -16, 0, 1.4),
         ("hiss", NOSE_IN, -25, 0, 1.4),

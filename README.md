@@ -41,3 +41,6 @@ slow-motion. B-roll katak / hazmat / tangan ke langit dijana dengan z_image.
   dengan `npx hyperframes render --format mov` lalu ditindih oleh skrip di atas.
   Folder `assets/` (gsap, font, `plan.js`, `selfie.jpg`) tidak disimpan di sini;
   dua fail terakhir dihasilkan oleh `selfie_render.py plan`.
+
+`output/selfie_01_dramatik_v2.mp4`: subtitle asal di bahagian atas dibuang (crop
+melepasi baris 142 px) dan punch-in zoom ditambah ikut dialog (`SHOTS` dalam skrip).
