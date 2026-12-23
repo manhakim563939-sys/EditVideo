@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#ipu{left:36px;top:90px;width:520px;padding:12px 26px 18px;border-radius:22px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#ipu p{font-size:38px;line-height:52px}#ipu div{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}#in{font-size:104px;line-height:112px}#is{font-size:50px}
+#lock{left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;border:12px solid #ff2d2d;border-radius:50%;box-shadow:0 0 40px rgba(255,40,40,.9),inset 0 0 40px rgba(255,40,40,.5)}
+#lock i{position:absolute;background:#ff2d2d}#lock i:nth-child(1){left:168px;top:-60px;width:12px;height:120px}#lock i:nth-child(2){left:168px;bottom:-60px;width:12px;height:120px}#lock i:nth-child(3){top:168px;left:-60px;width:120px;height:12px}#lock i:nth-child(4){top:168px;right:-60px;width:120px;height:12px}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:66px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:80px;line-height:1.6;display:flex;justify-content:space-between;white-space:nowrap}
+#ok{left:90px;top:1100px;width:900px;text-align:center;white-space:nowrap;font-size:88px;line-height:1.6;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="ipu" class="h"><p>🌫️ IPU DALAM KERETA</p><div><span id="in">55</span><span id="is">SEDERHANA</span></div></div>
+  <div id="lock" class="h"><i></i><i></i><i></i><i></i></div>
+  <div id="car" class="h"><h1>Syarat Kongsi Kereta</h1><p id="r1"><span>KONGSI MINYAK</span><span>✅</span></p><p id="r2"><span>KONGSI TOL</span><span>✅</span></p><p id="r3"><span>KONGSI BAU</span><span>❌</span></p></div>
+  <div id="ok" class="h">PAKAI DEODORAN DULU 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("JIMAT MINYAK ⛽",V(1.78),O(2.72),{y:1420,size:150,from:up});
+word("OKSIGEN!! 😫",G.gasp+.10,O(3.72)+.1,{y:1420,size:185,from:big,shake:1,color:"#fff"});
+word("UMUR NAK HABIS 💀",O(5.08),O(6.02),{y:1440,size:135,from:up,color:"#fff"});
+word("AIRCOND KAN ADA?",V(8.62),O(9.76)-.2,{y:1440,size:145,from:up});
+word("MENYERAH KALAH 🏳️",O(11.72),O(12.48),{y:1440,size:135,from:big,color:"#fff"});
+word("TAK ADA BAU? 🤨",O(14.75),O(15.46),{y:1440,size:145,from:up});
+word("BARU LETAK PAGI TADI!",V(17.90),O(18.72),{y:1440,size:118,from:up});
+word("PEWANGI PUN PENGSAN 🏥",O(19.20),O(20.18)-.05,{y:1440,size:102,from:big,color:"#ffb060"});
+word("KENAPA AKU?! 😳",O(21.86),O(22.68)-.1,{y:1430,size:150,from:big});
+word("PUNCA DIKESAN! ☢️",G.scan+.82,G.sniff,{y:1430,size:135,from:big,shake:1,color:"#ff5a3c"});
+word("OH... AKU RUPANYA 😶",G.oh+.45,O(28.06)-.1,{y:1440,size:120,from:small,color:"#fff"});
+word("PENYELAMAT TIBA ✨",G.holy+.45,O(29.30)-.1,{y:1440,size:130,from:big});
+word("SEBELUM MASUK KERETA! ☝️",V(30.70),V(31.50),{y:1440,size:102,from:up});
+word("UDARA KEMBALI BERSIH 🌸",G.fresh+.12,E,{y:1440,size:108,from:up});
+// air pollution index: [output time, value]
+const K=[[G.gasp,55],[G.gasp+.8,155],[O(11.70),155],[O(12.4),210],[O(19.15),210],[O(19.9),290],[G.scan+.1,290],[G.scan+.85,350],[O(25.72),350],[O(26.30),500],[O(32.80),500],[O(33.75),12]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 12};
+show("#ipu",G.gasp,E,{x:-640},.25,"power3.out");
+[[G.gasp+.8],[O(12.4)],[O(19.9)],[O(26.3)],[O(33.75)]].forEach(([t])=>tl.fromTo("#ipu",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
+show("#rays",G.holy+.3,O(29.30),{scale:.3,opacity:0},.35);tl.set("#rays",{visibility:"visible"},O(32.72));tl.set("#rays",{visibility:"hidden"},G.fresh);
+show("#lock",G.scan+.05,G.sniff,{scale:3,opacity:0},.75,"power2.in");
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.45,.85,1.3][i]));
+tl.fromTo("#r3",{color:"#1b1b1b"},{color:"#d81e2c",duration:.1},E+1.35);
+tl.set("#ok",{visibility:"visible"},E+2.1);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-5,duration:.15,ease:"power3.in"},E+2.1);
+function haze(T,x,y,a,n=4,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*95;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=15;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+26*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const cl=t=>Math.max(0,Math.min(1,t)),ipu=$("#ipu"),rays=$("#rays"),lock=$("#lock");
+start(T=>{
+  const v=val(T);$("#in").textContent=Math.round(v);
+  const L=v<=50?["BAIK 😌","#2f9e44"]:v<=100?["SEDERHANA","#1c7ed6"]:v<=200?["TIDAK SIHAT","#e8a400"]:v<=300?["SANGAT TIDAK SIHAT","#e8590c"]:["BERBAHAYA ☠️","#c92a2a"];
+  $("#is").textContent=L[0];$("#is").style.fontSize=L[0].length>14?"32px":"50px";ipu.style.background=L[1];
+  // rays sit behind the deodorant: first in Alia's hand, then the close-up
+  const holy=T<G.c10,u=cl(((28.06+(T-G.holy)*.65)-28.5)/.5),q=holy?at(760-255*u,690+70*u,T):at(660,960,T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=holy?1.15:2.1;rays.style.opacity=holy?.75:.55;
+  const p=at(230,890,T);lock.style.left=Math.max(200,p[0])+"px";lock.style.top=p[1]+"px";
+  if(T>=G.scan+.85&&T<G.sniff){const z=at(230,700,T);haze(T,Math.max(230,z[0]),z[1],1,4,260)}
+  if(T>=O(25.72)&&T<G.sad){const a=cl((T-O(25.72))/.2)*cl((G.sad-T)/.3);haze(T,105,900,a,2,420);haze(T+1,975,900,a,2,420)}
+  sparkles(T,G.holy+.35,O(29.30),q[0],q[1],330,14);sparkles(T,O(32.75),G.fresh,q[0],q[1],430,18);
+  sparkles(T,G.fresh,E,540,800,560,16);
+});
+</script>
+</body>
+</html>

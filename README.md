@@ -69,3 +69,8 @@ Enjin sama, tetapan dalam `skits/rm12.py` dan `skits/rm12.html`.
 Skit "overthinking 01" (32s): "ada bau pelik" rupanya bau bonus.
 Enjin sama, tetapan dalam `skits/otk.py` dan `skits/otk.html`. Suara asal lewat 0.26-0.40 saat
 berbanding mulut, jadi `VOICE` memainkan suara setiap klip lebih awal.
+
+## `output/kongsi_kereta_dramatik.mp4`
+
+Skit "kongsi kereta" (42s): jimat minyak, tapi IPU dalam kereta naik sampai deodoran keluar.
+Enjin sama, tetapan dalam `skits/krt.py` dan `skits/krt.html`. Suara asal lewat 0.22-0.40 saat, dibetulkan ikut klip.
