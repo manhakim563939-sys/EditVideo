@@ -53,3 +53,8 @@ dikekalkan, subtitle asal dibuang dengan crop, zoom ikut dialog, B-roll z_image.
 - `skit_render.py` - enjin umum (potongan, slow-motion, zoom, warna, bunyi)
 - `skits/<nama>.py` - tetapan setiap skit (`naik`, `review`)
 - `skits/<nama>.html`, `common.js`, `common.css` - motion graphic HyperFrames
+
+## `output/wartawan_cuaca_dramatik.mp4`
+
+Skit pertama diedit semula (47.7s) dengan enjin yang sama (`skits/cuaca.py`,
+`skits/cuaca.html`): subtitle asal dibuang, zoom ikut dialog, gelak tidak dipakai.

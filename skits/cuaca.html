@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#live{left:40px;top:150px;display:flex;font-size:44px;line-height:64px}
+#live b{font-weight:400;background:#dc1e28;padding:0 22px;border-radius:10px 0 0 10px}#live span{background:rgba(14,26,60,.92);color:#ffd200;padding:0 22px;border-radius:0 10px 10px 0}
+#tick{left:0;top:1772px;width:1080px;height:68px;background:rgba(10,10,14,.9);overflow:hidden;font-size:38px;line-height:68px;white-space:nowrap}
+#tick p{position:absolute;left:220px;top:0}#tick b{position:absolute;left:0;top:0;width:205px;text-align:center;font-weight:400;background:#dc1e28}
+.strap{left:40px;top:1530px;width:720px}.strap b{display:block;font-weight:400;font-size:74px;line-height:1.25;padding:0 28px;color:#fff}.strap span{display:inline-block;background:#fff;color:#0e1a3c;font-size:40px;padding:6px 28px}
+#sig{left:140px;top:700px;width:800px;padding:30px;text-align:center;font-size:72px;background:rgba(14,26,60,.95);border:6px solid #fff;border-radius:24px}
+.map{left:90px;width:900px;padding:26px 40px 32px;border-radius:28px;background:linear-gradient(160deg,rgba(18,52,120,.95),rgba(8,20,60,.95));border:5px solid #fff;overflow:hidden}
+.map h1{font-weight:400;font-size:50px;color:#ffd200;letter-spacing:2px}.map .r{display:flex;justify-content:space-between;font-size:84px;line-height:1.36}
+#m1{top:1190px}#q3,#e3{color:#ff6a4d}
+#card{top:470px;padding:44px 52px 54px}#card h1{font-size:78px;text-align:center}#card .r{font-size:104px;line-height:1.5}#e4{color:#7dff9a}
+.tape{left:-80px;width:1240px;height:96px;line-height:96px;font-size:60px;color:#15120a;white-space:nowrap;overflow:hidden;background:repeating-linear-gradient(-55deg,#ffd200 0 420px,#15120a 420px 470px);text-align:center}
+#zone{left:500px;top:1110px;font-size:78px;line-height:1.15;text-align:center;color:#ff2a2a;border:12px solid #ff2a2a;border-radius:20px;padding:10px 26px;background:rgba(255,255,255,.92)}#zone small{font-size:44px;display:block}
+#rasmi{left:200px;top:1230px;width:680px;font-size:104px;line-height:1.15;text-align:center;color:#1450c8;border:14px solid #1450c8;border-radius:24px;padding:12px;background:rgba(255,255,255,.93)}#rasmi small{display:block;font-size:52px}
+#red{inset:0;box-shadow:inset 0 0 220px 60px rgba(255,20,20,.85)}#ice{inset:0;background:linear-gradient(rgba(90,190,255,.42),rgba(150,220,255,.14));box-shadow:inset 0 0 200px 50px rgba(235,250,255,.8)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="ice" class="h"></div><div id="red" class="h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="rays" class="rays h"></div>
+  <div id="live" class="h"><b id="dot">● LIVE</b><span>BERITA PANAS TV</span></div>
+  <div id="tick" class="h"><p id="tk">AMARAN CUACA PANAS 36°C &nbsp;•&nbsp; BURUNG MULA BERATUR DEPAN AIRCOND &nbsp;•&nbsp; TELUR MASAK SENDIRI ATAS JALAN &nbsp;•&nbsp; KAWASAN PALING TERJEJAS: KETIAK &nbsp;•&nbsp; ORANG RAMAI DINASIHATKAN PAKAI DEODORAN &nbsp;•&nbsp; AMARAN CUACA PANAS 36°C &nbsp;•&nbsp; BURUNG MULA BERATUR DEPAN AIRCOND &nbsp;•&nbsp; TELUR MASAK SENDIRI ATAS JALAN &nbsp;•&nbsp; KAWASAN PALING TERJEJAS: KETIAK</p><b>TERKINI</b></div>
+  <div id="s1" class="strap h"><b style="background:#0e1a3c">ALIA</b><span>Pembaca Berita • Studio</span></div>
+  <div id="s2" class="strap h"><b style="background:#dc1e28">JANNA</b><span>Wartawan Lapangan • LIVE 36°C</span></div>
+  <div id="sig" class="h">📡 KE LOKASI...</div>
+  <div id="m1" class="map h"><h1>KAWASAN TERJEJAS</h1><div id="q1" class="r h"><span>☀️ KUALA LUMPUR</span><span>36°</span></div><div id="q2" class="r h"><span>🌤️ IPOH</span><span>35°</span></div><div id="q3" class="r h"><span>🔥 ??????</span><span>99°</span></div></div>
+  <div id="t1" class="tape h" style="top:236px">⚠ KAWASAN LARANGAN ⚠ BAHAYA ⚠ JANGAN DEKAT ⚠</div><div id="t2" class="tape h" style="top:1640px">⚠ BAHAYA ⚠ JANGAN HIDU ⚠ KAWASAN LARANGAN ⚠</div>
+  <div id="zone" class="h">ZON BENCANA<small>TAHAP: KRITIKAL</small></div>
+  <div id="rasmi" class="h">NASIHAT RASMI<small>PIHAK BERKUASA</small></div>
+  <div id="card" class="map h"><h1>RAMALAN ESOK</h1><div id="e1" class="r h"><span>☀️ KL</span><span>36°</span></div><div id="e2" class="r h"><span>🌤️ IPOH</span><span>35°</span></div><div id="e3" class="r h"><span>🔥 KETIAK</span><span>99°</span></div><div id="e4" class="r h"><span>🌸 KETIAK</span><span>WANGI!</span></div></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,on=(q,...r)=>{for(let i=0;i<r.length;i+=2)tl.set(q,{visibility:"visible"},r[i]).set(q,{visibility:"hidden"},r[i+1])};
+const slam=(q,a,b,r)=>{on(q,a,b);tl.fromTo(q,{scale:2.8,opacity:0,rotation:r-18},{scale:1,opacity:1,rotation:r,duration:.15,ease:"power3.in"},a)};
+on("#live",0,G.arm,O(23.22),E);on("#tick",0,G.arm,G.deadpan,E);
+$("#tk").innerHTML+=" &nbsp;•&nbsp; "+$("#tk").innerHTML+" &nbsp;•&nbsp; "+$("#tk").innerHTML;
+tl.fromTo("#tk",{x:0},{x:-190*E,duration:E,ease:"none"},0);
+for(let k=0;k<E;k++)tl.set("#dot",{opacity:1},k).set("#dot",{opacity:.55},k+.5);
+show("#s1",.25,O(1.96),{x:-800},.3,"power3.out");show("#s2",O(10.40),O(13.36),{x:-800},.3,"power3.out");
+word("PANAS TERIK! 🥵",O(2.60),O(3.30),{y:1400,size:180,from:big});
+word("36°C!! 🔥",O(3.40),O(4.10),{y:1330,size:270,from:big,shake:1,color:"#ff5a3c"});
+word("TELUR MASAK",O(4.16),O(4.92),{y:240,size:170,from:up});word("SENDIRI 🍳",O(4.30),O(4.92),{y:420,size:170,from:up});
+word("JOM KE LOKASI 🏃",O(5.74),O(7.10),{y:1420,size:140,from:small});
+show("#sig",O(9.84),O(10.32),{scale:.6,opacity:0},.1);
+word("SANGAT PANASSS!",O(13.38),O(14.16),{y:1400,size:165,from:big,color:"#ff5a3c",shake:1});
+word("BURUNG PUN...",O(14.42),O(15.40),{y:1420,size:170,from:up});
+word("CARI AIRCOND!! 🥶",O(15.42),G.bird+.04,{y:1420,size:145,from:big,color:"#9fe4ff"});
+word("AHHH... SEJUKNYA 😌",G.bird+.08,O(15.82),{y:1420,size:108,color:"#fff",from:small,grow:1});
+show("#ice",O(14.6),O(15.82),{opacity:0},O(15.45)-O(14.6),"power2.in");
+show("#m1",O(17.04),O(19.06),{y:500,opacity:0},.2,"power3.out");show("#q1",O(17.10),O(19.06),{x:-300,opacity:0});show("#q2",O(17.40),O(19.06),{x:-300,opacity:0});show("#q3",O(17.84),O(19.06),{x:-300,opacity:0});
+tl.fromTo("#q3",{scale:1},{scale:1.05,duration:.12,repeat:7,yoyo:true},O(18.05));
+word("PALING TERUK SETAKAT INI",O(20.42),G.arm,{y:1420,size:98,color:"#fff",from:up});
+word("IALAH...",G.arm+.45,O(23.2),{y:1420,size:200,color:"#fff",from:{opacity:0},grow:1});
+word("KETIAK SAYA!! 😭",O(23.26),G.stunned,{y:1400,size:165,from:big,shake:1});
+on("#red",O(23.22),G.deadpan);tl.fromTo("#red",{opacity:.25},{opacity:1,duration:.22,repeat:Math.floor((G.deadpan-O(23.22))/.22)-1,yoyo:true},O(23.22));
+show("#t1",O(23.24),G.deadpan,{x:-1300},.2,"power3.out");show("#t2",O(23.30),G.deadpan,{x:1300},.2,"power3.out");
+tl.set("#t1",{rotation:-4},0).set("#t2",{rotation:3},0);slam("#zone",O(23.60),G.deadpan,8);
+word("TOLONGGG!! 🪰",G.stunned+.05,G.deadpan,{y:1420,size:140,from:small,color:"#b6f03c",grow:1});
+word("HAA...?? 😳",G.deadpan+.04,G.deadpan+.80,{y:1400,size:210,from:big});
+word("krik... krik... 🦗",G.deadpan+.84,O(24.60),{y:1430,size:125,color:"#fff",from:{opacity:0}});
+word("LANGKAH KESELAMATAN? 🛡️",O(26.44),O(28.40),{y:1440,size:98,from:up});
+slam("#rasmi",O(29.44),O(30.16),-6);
+word("ORANG RAMAI DAH TAK TAHAN! 🤢",O(30.22),O(30.80),{y:1430,size:84,color:"#b6f03c",from:big});
+word("SEBELUM KELUAR...",O(30.86),O(31.62),{y:1420,size:135,color:"#fff",from:up});
+word("PAKAI NI DULU! ✨",O(31.70),G.hero,{y:1420,size:150,from:big});
+word("PENYELAMAT KETIAK",G.hero+.04,O(32.80),{y:1420,size:122,from:big,grow:1});
+const bx=T=>{const k=[[31.66,725,715],[31.8,665,770],[32.0,640,785],[32.4,625,785],[32.8,620,785]].map(p=>[O(p[0]),p[1],p[2]]);let i=0;while(i<3&&T>k[i+1][0])i++;
+  const u=Math.max(0,Math.min(1,(T-k[i][0])/(k[i+1][0]-k[i][0])));return at(k[i][1]+u*(k[i+1][1]-k[i][1]),k[i][2]+u*(k[i+1][2]-k[i][2]),T)};
+on("#rays",O(31.66),O(32.80));
+const F0=O(31.66),F1=O(32.80);for(let f=Math.ceil(F0*30);f<F1*30;f++){const p=bx(f/30);tl.set("#rays",{x:p[0],y:p[1],rotation:(f/30-F0)*24,opacity:Math.min(1,(f/30-F0)*4)},f/30)}
+word("JAGA DIRI 🙏",O(37.32),O(38.0),{y:1420,size:170,color:"#fff",from:small});
+word("JAGA KETIAK!! 😎",O(38.04),E,{y:1400,size:160,from:big});
+show("#card",E+.02,null,{y:-1300,rotation:-10},.36,"back.out(1.2)");
+show("#e1",E+.40,null,{x:-420,opacity:0});show("#e2",E+.75,null,{x:-420,opacity:0});show("#e3",E+1.10,E+1.75,{x:-420,opacity:0});
+tl.set("#e3",{position:"absolute",width:786},0);
+show("#e4",E+1.75,null,{scale:1.6,opacity:0},.2);
+word("SEKIAN. JAGA KETIAK! 😎",E+2.15,P.total+1,{y:1330,size:112,from:small});
+start(T=>{
+  // signal loss before the field report
+  const s0=O(9.84),s1=O(10.32);
+  if(T>=s0&&T<s1){const f=Math.round(T*30),k=1-Math.max(0,(T-s0-.3)/.18);cx.globalAlpha=Math.max(0,k)*.9;
+    for(let y=0;y<96;y++)for(let x=0;x<54;x++){const v=rnd(x*3.1+y*71.7+f*13.3)*255|0;cx.fillStyle=`rgb(${v},${v},${v})`;cx.fillRect(x*20,y*20,20,20)}
+    for(let i=0;i<6;i++){cx.fillStyle=["#0ff","#f0f","#fff"][i%3];cx.globalAlpha=.4*k;cx.fillRect(0,rnd(f+i*7)*1900,1080,10+50*rnd(f*2+i))}cx.globalAlpha=1}
+  // aircond wind and snow
+  const b0=O(14.5),b1=O(15.82);
+  if(T>=b0&&T<b1){const k=Math.min(1,(T-b0)/.8);cx.lineWidth=9;cx.lineCap="round";
+    for(let i=0;i<12;i++){const u=(T*1.1+rnd(i))%1,x=60+i*88,y=420+u*1150;cx.strokeStyle=`rgba(225,246,255,${.5*k*Math.sin(u*Math.PI)})`;cx.beginPath();
+      for(let j=0;j<12;j++)cx.lineTo(x+24*Math.sin(j/2.4+T*6+i),y+j*20);cx.stroke()}
+    cx.fillStyle="#fff";for(let i=0;i<46;i++){const u=(T*(.5+.5*rnd(i+3))+rnd(i))%1;cx.globalAlpha=k*.95;cx.beginPath();cx.arc(rnd(i+9)*1080+40*Math.sin(T*3+i),u*1900,5+11*rnd(i+4),0,7);cx.fill()}cx.globalAlpha=1}
+  // armpit: target ring, stink, flies
+  const a0=O(23.24);
+  if(T>=a0&&T<G.deadpan){const p=at(205,1155,T),z=win(T)[0],r=88*z,u=Math.min(1,(T-a0)/.3);cx.lineWidth=16;cx.strokeStyle="#ff2222";cx.lineCap="round";
+    cx.beginPath();cx.ellipse(p[0],p[1],r*1.1,r,-.2,-1.6,-1.6+6.6*u);cx.stroke();
+    cx.lineWidth=13;for(let i=0;i<5;i++){const v=(T*1.1+i/5)%1;cx.strokeStyle=`rgba(140,215,45,${.85*Math.sin(v*Math.PI)})`;cx.beginPath();
+      for(let j=0;j<14;j++)cx.lineTo(p[0]+(i-2)*52+20*Math.sin(j/2.2+T*8+i),p[1]-60-v*330-j*11);cx.stroke()}
+    cx.font="78px sans-serif";for(let i=0;i<5;i++){const q=T*(5+i*.8)+i*1.7;cx.fillText("🪰",p[0]-40+r*1.7*Math.cos(q),p[1]+r*1.15*Math.sin(q*1.3))}}
+  // green haze over the crowd
+  if(T>=O(30.16)&&T<O(30.80))for(let i=0;i<14;i++){const x=rnd(i)*1080+60*Math.sin(T*2+i),y=300+rnd(i+5)*1300-(T-O(30.16))*180,R=170+130*rnd(i+2),g=cx.createRadialGradient(x,y,0,x,y,R);
+    g.addColorStop(0,"rgba(140,215,45,.38)");g.addColorStop(1,"rgba(140,215,45,0)");cx.fillStyle=g;cx.fillRect(x-R,y-R,2*R,2*R)}
+  // sweat in the field
+  for(const [a,b] of [[11.66,14.16],[19.3,22.2]])if(T>=O(a)&&T<O(b)){cx.fillStyle="rgba(190,232,255,.9)";
+    for(let i=0;i<7;i++){const v=(T*1.2+rnd(i))%1,s=i%2?1:-1,p=at(555+s*150,650,T),z=win(T)[0];cx.beginPath();cx.ellipse(p[0]+s*z*70*v,p[1]+z*(260*v*v-70*v),7*z,12*z,-s*.4,0,7);cx.fill()}}
+  if(T>=O(31.70)&&T<O(32.80)){const p=bx(T);sparkles(T,O(31.70),O(32.80),p[0],p[1],430,18)}
+  sparkles(T,E+1.75,P.total+1,540,1000,560,20);
+});
+</script>
+</body>
+</html>
