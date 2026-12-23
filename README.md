@@ -58,3 +58,8 @@ dikekalkan, subtitle asal dibuang dengan crop, zoom ikut dialog, B-roll z_image.
 
 Skit pertama diedit semula (47.7s) dengan enjin yang sama (`skits/cuaca.py`,
 `skits/cuaca.html`): subtitle asal dibuang, zoom ikut dialog, gelak tidak dipakai.
+
+## `output/baki_rm12_dramatik.mp4`
+
+Skit "baki rm12" (37s): setiap perbelanjaan digunting kecuali deodoran.
+Enjin sama, tetapan dalam `skits/rm12.py` dan `skits/rm12.html`.
