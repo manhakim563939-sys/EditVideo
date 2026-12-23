@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#ot{left:36px;top:150px;width:560px;padding:10px 24px 18px;border-radius:20px;background:rgba(14,12,22,.86);border:5px solid #fff}
+#ot p{font-size:46px;line-height:66px;display:flex;justify-content:space-between}#ot div{height:26px;border-radius:13px;background:#3a3550;overflow:hidden}#ot i{display:block;height:26px;width:502px;transform-origin:0 50%;background:linear-gradient(90deg,#4be07a,#ffd43a 45%,#ff3b30)}
+.bub{background:#fff;color:#15131c;border:9px solid #15131c;border-radius:80px;font-size:70px;line-height:1.1;padding:22px 40px;white-space:nowrap}
+.row{left:130px;width:820px;height:124px;border-radius:24px;background:rgba(255,255,255,.95);color:#14212e;border:8px solid #14212e;display:flex;align-items:center;justify-content:space-between;padding:0 34px;font-size:62px;white-space:nowrap}.row b{font-weight:400;color:#0f8ad8}
+#res{left:120px;top:250px;width:840px;padding:44px 54px 50px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#res h1{font-family:Marker;font-weight:400;font-size:70px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:16px;margin-bottom:18px;white-space:nowrap}
+#res .r{font-size:78px;line-height:1.35}#res .r p{display:flex;justify-content:space-between}#res .r div{height:34px;border-radius:17px;background:#dcdcd4;overflow:hidden;margin-bottom:16px}#res .r i{display:block;height:34px;width:732px;transform-origin:0 50%}
+#ok{left:110px;top:1130px;width:860px;text-align:center;white-space:nowrap;font-size:86px;line-height:1.6;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="ot" class="h"><p><span>🧠 OVERTHINKING</span><span id="op">0%</span></p><div><i id="ob"></i></div></div>
+  <div id="b1" class="bub h" style="left:60px;top:1250px">AKU BUSUK KE?!</div><div id="b2" class="bub h" style="left:430px;top:1420px">KETIAK AKU??</div>
+  <div id="m1" class="row h" style="top:1290px"><span>🌅 PAGI</span><b>MANDI 🚿</b></div><div id="m2" class="row h" style="top:1430px"><span>☀️ TENGAH HARI</span><b>MANDI 🚿</b></div><div id="m3" class="row h" style="top:1570px"><span>🌙 BALIK KERJA</span><b>MANDI 🚿</b></div>
+  <div id="res" class="h"><h1>Keputusan Ujian Bau</h1><div id="r1" class="r"><p><span>BAU BADAN</span><span>0%</span></p><div><i id="i1" style="background:#5fc24a"></i></div></div><div id="r2" class="r"><p><span>OVERTHINKING</span><span id="n2">0%</span></p><div><i id="i2" style="background:#ff3b30"></i></div></div><div id="r3" class="r"><p><span>BAU BONUS 💰</span><span id="n3">0%</span></p><div><i id="i3" style="background:#f0b400"></i></div></div></div>
+  <div id="ok" class="h">MANDI TU KEKALKAN 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("BAU PELIK?! 🤢",V(2.90),O(3.46),{y:1400,size:175,from:big,color:"#b6f03c"});
+word("BAU APA?! 😳",V(4.00),O(4.50),{y:1400,size:190,from:big,shake:1});
+word("TIAP KALI LALU... 👃",O(5.36),O(5.98),{y:1430,size:125,from:up,color:"#fff"});
+word("BAU SOMETHING... 🤔",O(7.90),O(8.82),{y:1420,size:125,from:up,color:"#fff"});
+show("#b1",G.think+.12,O(8.90),{scale:.2,opacity:0,rot:-4});show("#b2",G.think+.34,O(8.90),{scale:.2,opacity:0,rot:4});
+word("MODE OVERTHINKING: ON",O(8.905),O(9.0),{y:1470,size:108,from:big,shake:1,color:"#ff5a3c"});
+word("2 KALI SEHARI TAU! 🛁",O(9.70),O(10.20),{y:1440,size:115,from:up});
+word("BUKAN! BUKAN! ✋",O(11.50),O(12.30),{y:1400,size:150,from:big,color:"#fff"});
+[["#m1",12.62],["#m2",13.95],["#m3",14.90]].forEach(([q,t])=>show(q,V(t),O(16.22),{x:-900,opacity:0},.2));
+word("KATA 2 KALI?? 🤨",O(15.62),O(16.22),{y:1120,size:125,from:big,rot:-4});
+word("DENGAR DULU! ✋",O(16.74),O(17.55),{y:1400,size:155,from:up});
+word("SAMPAI HATI... 💔",O(17.96),G.sob,{y:1420,size:145,from:up,color:"#fff"});
+word("HATI ALIA TERLUKA 😭",G.sob+.08,O(19.36)-.17,{y:1440,size:112,from:small,color:"#9fd0ff"});
+word("TAPI... 🤫",O(20.84),O(21.20),{y:1400,size:190,color:"#fff",from:up});
+word("BAU BONUS!! 💰",O(21.98),O(22.72),{y:1400,size:150,from:big,shake:1});
+word("BAU AKULAH TU 😎",V(24.50),E,{y:1430,size:140,from:big});
+// overthinking meter: [output time, value]
+const K=[[O(3.70),0],[O(3.95),12],[O(7.90),12],[O(8.35),45],[G.think,45],[O(8.92),100],[V(13.05),100],[V(13.35),140],[V(14.47),140],[V(14.75),180],[V(15.62),180],[V(15.9),240],[O(18.0),240],[G.sob+.7,999],[O(21.98),999],[O(22.55),0]];
+show("#ot",O(3.70),O(22.95),{x:-640},.25,"power3.out");
+tl.set("#ob",{scaleX:0},0);for(let i=1;i<K.length;i++)if(K[i][1]!==K[i-1][1])tl.to("#ob",{scaleX:Math.min(1,K[i][1]/100),duration:K[i][0]-K[i-1][0],ease:"none"},K[i-1][0]);
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 0};
+// eye line of Alia: source time, x, y, face width, tilt
+const EY=[[24.02,557,766,241,-4],[24.2,560,756,234,-4],[24.38,554,765,231,-5],[24.56,555,768,231,-4],[24.74,557,767,229,-4],[24.8,559,752,227,-4],[24.86,561,730,228,-4],[24.92,564,711,230,-3],[24.98,568,689,230,-2],[25.04,570,672,231,0],[25.1,572,656,232,0],[25.16,571,642,232,0],[25.22,570,631,231,-1],[25.28,572,621,231,-1],[25.34,572,613,231,-1]];
+const eye=s=>{let i=0;while(i<EY.length-2&&s>EY[i+1][0])i++;const a=EY[i],b=EY[i+1],u=Math.max(0,Math.min(1,(s-a[0])/(b[0]-a[0])));return a.map((v,k)=>v+u*(b[k]-v))};
+const src=T=>T<G.cool?23.02+T-G.c11:24.80+(T-G.cool)*.5;
+const PX=["1111111111111111111","0111111111011111111","0112211110001122111","0011221110000112211","0001111100000011110"];
+function glasses(x,y,w,r){const s=w/19;cx.save();cx.translate(x,y);cx.rotate(r*Math.PI/180);
+  PX.forEach((l,j)=>[...l].forEach((c,i)=>{if(c>0){cx.fillStyle=c>1?"#fff":"#0b0b10";cx.fillRect((i-9.5)*s,(j-1.6)*s,s+1,s+1)}}));cx.restore()}
+function haze(T,x,y,a){for(let i=0;i<4;i++){const X=x+(i-1.5)*95;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=15;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+26*Math.sin(v*9+T*9+i),py=y-v*330;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+function notes(T,a,b,n){if(T<a||T>=b)return;cx.font="96px sans-serif";cx.textAlign="center";cx.fillStyle="#000";for(let i=0;i<n;i++){const y=((rnd(i)*2300+(T-a)*(900+500*rnd(i+3)))%2300)-160,x=rnd(i+6)*1080+40*Math.sin(T*4+i);
+  cx.save();cx.translate(x,y);cx.rotate(.7*Math.sin(T*5+i*2));cx.fillText("💵",0,0);cx.restore()}}
+show("#res",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+tl.set(["#i1","#i2","#i3"],{scaleX:0},0);tl.fromTo("#r1",{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+.45);tl.fromTo("#r2",{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+.95);tl.fromTo("#r3",{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+1.45);
+tl.to("#i2",{scaleX:1,duration:.4,ease:"power2.out"},E+1.0);tl.to("#i3",{scaleX:1,duration:.4,ease:"power2.out"},E+1.5);
+tl.set("#ok",{visibility:"visible"},E+2.25);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-5,duration:.15,ease:"power3.in"},E+2.25);
+start(T=>{
+  $("#op").textContent=Math.round(val(T))+"%";
+  const cl=t=>Math.max(0,Math.min(1,t));
+  $("#n2").textContent=Math.round(999*cl((T-E-1)/.4))+"%";$("#n3").textContent=Math.round(100*cl((T-E-1.5)/.4))+"%";
+  if(T>=V(2.86)&&T<O(3.46)){const p=at(690,520,T);haze(T,p[0],p[1]+40,cl((T-V(2.86))/.15))}
+  if(T>=O(18.0)&&T<O(19.18))rain(T,O(18.0),O(19.18));
+  notes(T,O(21.0+.98),O(22.72),16);
+  const g0=V(24.50)-.30,g1=V(24.50);
+  if(T>=g0&&T<E){const e=eye(src(T)),w=win(T),p=at(e[1],e[2],T),u=cl((T-g0)/(g1-g0));glasses(p[0],p[1]-900*(1-u)*(1-u),e[3]*w[0]*1.04,e[4])}
+  if(T>=G.cool&&T<E){notes(T,G.cool,E,14)}
+  sparkles(T,E+1.55,P.total+1,540,900,600,20);
+});
+</script>
+</body>
+</html>

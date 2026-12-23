@@ -63,3 +63,9 @@ Skit pertama diedit semula (47.7s) dengan enjin yang sama (`skits/cuaca.py`,
 
 Skit "baki rm12" (37s): setiap perbelanjaan digunting kecuali deodoran.
 Enjin sama, tetapan dalam `skits/rm12.py` dan `skits/rm12.html`.
+
+## `output/overthinking_dramatik.mp4`
+
+Skit "overthinking 01" (32s): "ada bau pelik" rupanya bau bonus.
+Enjin sama, tetapan dalam `skits/otk.py` dan `skits/otk.html`. Suara asal lewat 0.26-0.40 saat
+berbanding mulut, jadi `VOICE` memainkan suara setiap klip lebih awal.

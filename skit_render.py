@@ -44,6 +44,21 @@ def O(ts):
     return OUT0["end"] + ts - S.SEGS[-1][2]
 
 
+# {segment: (a, b, lead)}: play source voice a..b that many seconds early, for clips recorded with a late voice
+VOICE = getattr(S, "VOICE", {})
+
+
+def V(ts):
+    """time in the source voice -> output time"""
+    for n, a, b, s in S.SEGS:
+        if n in VOICE and VOICE[n][0] <= ts < VOICE[n][1]:
+            return OUT0[n] + ts - a - VOICE[n][2]
+    return O(ts)
+
+
+S.V = V
+
+
 def src_at(T):
     for n, a, b, s in S.SEGS:
         if T < OUT0[n] + (b - a) / s - 1e-6:
@@ -210,12 +225,12 @@ def sound(path):
     for n, a, b, s in S.SEGS:
         if s != 1.0:
             continue
-        ld = getattr(S, "VOICE_LEAD", {}).get(n, 0)      # source voice runs late here: play it this much earlier
-        x = v[int((a - (S.VOICE_PRE if ld else 0)) * SR):int((b + ld) * SR)].copy()
+        va, vb, ld = VOICE.get(n, (a, b, 0))
+        x = v[int(va * SR):int(vb * SR)].copy()
         r = np.linspace(0, 1, 240, dtype=np.float32)[:, None]
         x[:240] *= r
         x[-240:] *= r[::-1]
-        i = int((OUT0[n] - ld - (S.VOICE_PRE if ld else 0)) * SR)
+        i = int((OUT0[n] + va - a - ld) * SR)
         out[i:i + len(x)] += x
     for f, st, db, ss, ln, *fo in S.SFX(O, OUT0):
         x = pcm(f"{WD}/sfx/{f}.mp3")[int(ss * SR):int((ss + ln) * SR)]
@@ -236,7 +251,7 @@ def sound(path):
 
 # ------------------------------------------------------------------ modes
 def plan():
-    p = dict(total=N / FPS, seg=OUT0, map=[[a, b, s, OUT0[n]] for n, a, b, s in S.SEGS],
+    p = dict(total=N / FPS, seg=OUT0, voice=[[*VOICE[n], OUT0[n] - a] for n, a, b, s in S.SEGS if n in VOICE], map=[[a, b, s, OUT0[n]] for n, a, b, s in S.SEGS],
              win=[[round(float(v), 4) for v in window(i / FPS)] for i in range(N)])
     open(f"{DEST}/assets/plan.js", "w").write("window.PLAN=" + json.dumps(p) + ";")
     html = open(f"{DEST}/index.html").read()

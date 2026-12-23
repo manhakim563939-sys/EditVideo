@@ -2,6 +2,8 @@
 const P=window.PLAN,E=P.seg.end,tl=gsap.timeline({paused:true}),root=document.getElementById("root");
 const $=q=>document.querySelector(q);
 const O=t=>{for(const [a,b,s,o] of P.map)if(t<b)return o+(t-a)/s;return E+t-P.map[P.map.length-1][1]};
+// time in the source voice -> output time (clips whose voice is played early)
+const V=t=>{for(const [a,b,l,o] of P.voice||[])if(t>=a&&t<b)return o+t-l;return O(t)};
 const win=T=>P.win[Math.min(P.win.length-1,Math.max(0,Math.round(T*30)))];
 const at=(x,y,T)=>{const w=win(T);return [(x-w[1])*w[0],(y-w[2])*w[0]]};
 const small={scale:.2,opacity:0},big={scale:2.4,opacity:0},up={y:260,scale:.6,opacity:0};

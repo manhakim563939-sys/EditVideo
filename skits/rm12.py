@@ -8,11 +8,9 @@ SEGS = [
     ("talk2", 27.00, 31.00, 1.0),
 ]
 END = 3.8
-# the recording's voice is 0.56 s late in the last scene (measured on six lip closures); VOICE_PRE keeps the
-# word "JANGAN", which was spoken before the picture cut
-LATE = 0.56
-VOICE_LEAD = {"talk2": LATE}
-VOICE_PRE = 0.10
+# the recording's voice is 0.56 s late in the last scene (measured on six lip closures); starting at 26.90
+# keeps the word "JANGAN", which was spoken before the picture cut
+VOICE = {"talk2": (26.90, 31.56, 0.56)}
 CRF = 22
 GAIN = 0.64
 CUTS = {0.0, 0.38, 1.54, 4.50, 6.64, 9.50, 10.66, 11.84, 13.48, 14.70, 17.40, 20.62, 23.26, 26.28, 26.90}
