@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#board,#card{overflow:hidden}
+#board{left:90px;top:1230px;width:900px;padding:24px 34px 30px;border-radius:26px;background:rgba(10,12,18,.9);border:5px solid #ff4242}
+#board .t{font-size:46px;color:#ffd21f;letter-spacing:2px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:78px;line-height:1.3}
+.row b{font-weight:400;color:#ff4b4b}
+#th{left:850px;top:330px;width:150px;height:900px}
+#th .tube{position:absolute;left:40px;top:0;width:70px;height:780px;border-radius:40px;background:rgba(20,16,16,.75);border:7px solid #fff;overflow:hidden}
+#merc{position:absolute;left:0;bottom:0;width:100%;height:100%;transform-origin:50% 100%;background:linear-gradient(#ff1f1f,#ff8a1f)}
+#th .bulb{position:absolute;left:5px;top:745px;width:140px;height:140px;border-radius:50%;background:#ff2a1f;border:7px solid #fff}
+#deg{left:560px;top:380px;width:270px;text-align:right;font-size:120px;text-shadow:0 6px 0 #000,0 0 24px #000}
+#ecg{left:70px;top:1290px;width:940px;padding:22px 34px 22px;border-radius:26px;background:rgba(4,16,10,.9);border:5px solid #2ee57a}
+#ecg .r{display:flex;justify-content:space-between;font-size:60px;color:#2ee57a}
+#ecg canvas{display:block;width:862px;height:170px}
+.chip{left:215px;width:650px;padding:6px 34px;border-radius:20px;background:rgba(12,12,16,.88);display:flex;justify-content:space-between;font-size:72px}
+#card{left:90px;top:330px;width:900px;padding:44px 52px 54px;background:#fbfaf5;color:#1b1b1b;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#card h1{font-family:Marker;font-weight:400;font-size:78px;text-align:center;border-bottom:7px solid #1b1b1b;padding-bottom:18px;margin-bottom:22px}
+#card .row{font-size:92px;line-height:1.42}
+#ok{left:250px;top:1190px;font-size:118px;color:#1c9a3c;border:14px solid #1c9a3c;border-radius:24px;padding:6px 40px;background:rgba(255,255,255,.94)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="rays" class="rays h"></div>
+  <div id="board" class="h"><div class="t">PAPAN HARGA HARI INI</div>
+    <div class="row"><span>🐔 AYAM</span><b>▲ 300%</b></div><div id="r2" class="row h"><span>🥬 SAYUR</span><b>▲ 450%</b></div><div id="r3" class="row h"><span>🚌 TAMBANG</span><b>▲ 999%</b></div></div>
+  <div id="th" class="h"><div class="tube"><div id="merc"></div></div><div class="bulb"></div></div><div id="deg" class="h">28°</div>
+  <div id="ecg" class="h"><div class="r"><span>💚 GAJI</span><span>KENAIKAN: 0.00%</span></div><canvas id="hb" width="862" height="170"></canvas></div>
+  <div id="c1" class="chip h" style="top:1330px"><span>HARGA</span><span>❌</span></div><div id="c2" class="chip h" style="top:1460px"><span>SUHU</span><span>❌</span></div><div id="c3" class="chip h" style="top:1590px"><span>GAJI</span><span>❌</span></div>
+  <div id="card" class="h"><h1>Laporan Hari Ini</h1>
+    <div id="k1" class="row h"><span>HARGA</span><b>▲ NAIK</b></div><div id="k2" class="row h"><span>SUHU</span><b>▲ NAIK</b></div><div id="k3" class="row h"><span>GAJI</span><b style="color:#777">▬ SETIA</b></div><div id="k4" class="row h"><span>PELUH</span><b style="color:#1c9a3c">💧</b></div></div>
+  <div id="ok" class="h">TERKAWAL ✔</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+word("NAIK! 📈",O(2.16),O(2.64),{y:1330,size:220,color:"#ff5a3c",from:up});
+word("❓",O(2.96),O(3.36),{y:330,size:260,x:-330});
+word("AYAM NAIK! 🚀",O(3.84),O(4.46),{y:1440,size:180,from:big});
+show("#board",O(4.46),O(6.26),{y:420,opacity:0},.22);
+show("#r2",O(4.56),O(6.26),{x:-300,opacity:0});show("#r3",O(5.04),O(6.26),{x:-300,opacity:0});
+word("SEMUA NAIK!!",O(5.5),O(6.26),{y:1040,size:190,from:big,rot:-3,shake:1});
+show("#th",O(8.14),O(9.62),{x:260,opacity:0},.3);show("#deg",O(8.14),O(9.62));
+tl.fromTo("#merc",{scaleY:.25},{scaleY:1,duration:1.45,ease:"power1.in"},O(8.14));
+count("#deg",O(8.14),1.4,28,36,x=>Math.round(x)+"°","power1.in");
+word("36 DARJAH! 🥵",O(9.68),O(10.62),{y:1400,size:185,from:big,shake:1});
+word("PELUH NAIK! 💦",O(12.5),O(13.14),{y:1050,size:180,from:up,color:"#bfeaff"});
+word("GAJI?? 💸",O(13.44),O(14.04),{y:1380,size:230,from:big,grow:1});
+show("#ecg",O(14.04),O(15.62),{y:380,opacity:0},.3);tl.set("#ecg",{visibility:"visible"},O(16.30)).set("#ecg",{visibility:"hidden"},O(17.16));
+word("GAJI YANG SETIA 💔",O(15.7),O(16.3),{y:1450,size:140,color:"#fff"});
+word("0 PERUBAHAN",O(16.42),O(17.16),{y:1150,size:125,color:"#fff",from:big});
+show("#c1",O(18.18),O(20.06),small);show("#c2",O(18.48),O(20.06),small);show("#c3",O(18.78),O(20.06),small);
+word("LUAR KAWALAN!",O(19.68),O(20.06),{y:1130,size:160,color:"#ff5a3c",from:big,rot:-4});
+word("TAPI... 🤫",O(20.68),O(20.94),{y:1400,size:190,color:"#fff"});
+word("BOLEH KAWAL! 💪",O(22.3),O(22.92),{y:1450,size:165,from:big});
+const R0=P.seg.reveal,R1=P.seg.smile,B=at(617,1340,(R0+R1)/2);
+tl.set("#rays",{visibility:"visible",x:B[0],y:B[1]},R0).set("#rays",{visibility:"hidden"},R1);
+tl.fromTo("#rays",{rotation:0,opacity:.2},{rotation:30,opacity:1,duration:R1-R0,ease:"none"},R0);
+word("NAH! PENYELAMAT KETIAK",R0+.12,R1,{y:300,size:112,from:big});
+show("#card",E+.02,null,{y:-1300,rotation:-14},.42,"back.out(1.2)");
+["#k1","#k2","#k3","#k4"].forEach((k,i)=>show(k,E+[.35,.75,1.15,1.5][i],null,{x:-420,opacity:0}));
+tl.set("#ok",{visibility:"visible"},E+1.7);tl.fromTo("#ok",{scale:3,opacity:0,rotation:-26},{scale:1,opacity:1,rotation:-7,duration:.16,ease:"power3.in"},E+1.62);
+const hb=$("#hb").getContext("2d");
+start(T=>{
+  // sweat level climbs up the screen
+  const s0=O(12.0),s1=O(13.14);
+  if(T>=s0&&T<s1){const u=(T-s0)/(s1-s0),lv=1930-900*u*u*(3-2*u);
+    for(let k=0;k<2;k++){cx.fillStyle=k?"rgba(70,175,255,.50)":"rgba(150,220,255,.42)";cx.beginPath();cx.moveTo(0,1920);
+      for(let x=0;x<=1080;x+=20)cx.lineTo(x,lv-k*-26+24*Math.sin(x/105+T*(7+k*3)+k*2)+10*Math.sin(x/47-T*9));cx.lineTo(1080,1920);cx.fill()}
+    cx.fillStyle="rgba(205,240,255,.75)";
+    for(let i=0;i<26;i++){const v=(T*(.7+.5*rnd(i))+rnd(i+4))%1,y=1920-v*(1920-lv);cx.beginPath();cx.arc(rnd(i+8)*1080,y,6+14*rnd(i+2),0,7);cx.fill()}
+    for(let i=0;i<10;i++){const v=(T*1.5+rnd(i))%1,p=at(330+rnd(i+6)*150,690,T);cx.beginPath();cx.ellipse(p[0]+(rnd(i+1)-.5)*120,p[1]+v*560,9,17,0,0,7);cx.fill()}}
+  rain(T,O(14.04),O(17.16));
+  if(T>=O(14.04)&&T<O(17.16)){hb.clearRect(0,0,862,170);hb.strokeStyle="#2ee57a";hb.lineWidth=7;hb.shadowColor="#2ee57a";hb.shadowBlur=16;hb.beginPath();
+    const off=(T-O(14.04))*430;for(let x=0;x<=862;x+=4){const q=x+off-520;let y=95;if(q>-260&&q<-200)y-=70*Math.sin((q+260)/60*Math.PI*2);if(q>-90&&q<-50)y-=26*Math.sin((q+90)/40*Math.PI*2);x?hb.lineTo(x,y):hb.moveTo(x,y)}hb.stroke()}
+  sparkles(T,R0,R1,B[0],B[1],420,16);
+  const p=at(615,1260,T);sparkles(T,O(24.0),E,p[0],p[1],330,14);
+  sparkles(T,E+1.75,P.total+1,540,1260,560,18);
+});
+</script>
+</body>
+</html>

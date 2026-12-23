@@ -1,0 +1,12 @@
+@font-face{font-family:Anton;src:url(Anton.ttf)}
+@font-face{font-family:Bangers;src:url(Bangers.ttf)}
+@font-face{font-family:Marker;src:url(Marker.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Anton;color:#fff}
+#root>*{position:absolute}
+#fx{left:0;top:0}
+.h{visibility:hidden}
+.w{left:0;width:1080px;text-align:center}
+.w span{display:inline-block;font-family:Bangers;-webkit-text-stroke:14px #14110f;paint-order:stroke fill;filter:drop-shadow(0 10px 0 rgba(0,0,0,.45));white-space:nowrap;line-height:1.05}
+.rays{left:0;top:0;width:3200px;height:3200px;margin:-1600px 0 0 -1600px;background:repeating-conic-gradient(rgba(255,226,120,.55) 0 9deg,rgba(255,226,120,0) 9deg 22deg);-webkit-mask-image:radial-gradient(circle,transparent 150px,#000 260px,transparent 1250px)}

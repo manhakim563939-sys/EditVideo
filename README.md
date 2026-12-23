@@ -44,3 +44,12 @@ slow-motion. B-roll katak / hazmat / tangan ke langit dijana dengan z_image.
 
 `output/selfie_01_dramatik_v2.mp4`: subtitle asal di bahagian atas dibuang (crop
 melepasi baris 142 px) dan punch-in zoom ditambah ikut dialog (`SHOTS` dalam skrip).
+
+## `output/barang_naik_dramatik.mp4` dan `output/review_produk_dramatik.mp4`
+
+Dua lagi skit (31.5s dan 37.5s) dengan gaya yang sama: suara dan rakaman asal
+dikekalkan, subtitle asal dibuang dengan crop, zoom ikut dialog, B-roll z_image.
+
+- `skit_render.py` - enjin umum (potongan, slow-motion, zoom, warna, bunyi)
+- `skits/<nama>.py` - tetapan setiap skit (`naik`, `review`)
+- `skits/<nama>.html`, `common.js`, `common.css` - motion graphic HyperFrames

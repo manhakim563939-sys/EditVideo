@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#vf{inset:0}#vf i{position:absolute;width:110px;height:110px;border:8px solid #fff}
+#vf .a{left:60px;top:190px;border-right:0;border-bottom:0}#vf .b{right:60px;top:190px;border-left:0;border-bottom:0}
+#vf .d{left:60px;bottom:190px;border-right:0;border-top:0}#vf .e{right:60px;bottom:190px;border-left:0;border-top:0}
+#rec{left:100px;top:222px;font-size:52px;text-shadow:0 3px 8px #000}#rec b{color:#ff2d3c;font-weight:400}
+.tk{right:100px;top:214px;font-size:66px;color:#ffe14d;text-shadow:0 3px 10px #000}
+.clap{left:190px;top:600px;width:700px;height:620px;transform-origin:50% 50%}
+.clap .bar{position:absolute;left:0;top:0;width:700px;height:92px;border-radius:12px;transform-origin:12px 88px;background:repeating-linear-gradient(-60deg,#fff 0 62px,#15151a 62px 124px);border:6px solid #15151a}
+.clap .bd{position:absolute;left:0;top:96px;width:700px;height:470px;border-radius:14px;background:#1d1d24;border:8px solid #f4f4f4;padding:20px 40px}
+.clap .bd p{font-size:50px;color:#bdbdc8;border-bottom:5px solid #55555f;padding-bottom:8px}.clap .bd div{font-family:Bangers;font-size:208px;line-height:1.15;text-align:center;color:#ffe14d;white-space:nowrap}
+.cut{left:115px;top:1300px;width:850px;text-align:center;font-size:290px;line-height:1.1;color:#fff;background:#d81e2c;border:14px solid #fff;border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#meter{left:70px;top:1330px;width:940px;padding:26px 34px 34px;border-radius:26px;background:rgba(16,10,12,.88);border:5px solid #ff4b4b}
+#meter .r{display:flex;justify-content:space-between;font-size:64px}#meter .t{height:56px;margin-top:14px;border-radius:28px;background:#33262a;overflow:hidden}
+#fill{height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#54d62c,#ffd21f 55%,#ff2a2a)}
+#list{left:70px;top:1390px;width:760px;padding:20px 36px 26px;border-radius:26px;background:rgba(255,255,255,.94);color:#17171c;transform-origin:0 100%}
+#list .r{font-size:68px;line-height:1.36;white-space:nowrap}
+#fail{left:110px;top:1540px;font-size:112px;color:#d81e2c;border:14px solid #d81e2c;border-radius:22px;padding:4px 30px;background:rgba(255,255,255,.95);white-space:nowrap}
+#views{left:70px;top:230px;padding:10px 34px;border-radius:20px;background:rgba(10,10,14,.82);font-size:70px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="vf" class="h"><i class="a"></i><i class="b"></i><i class="d"></i><i class="e"></i></div><div id="rec" class="h"><b>●</b> REC</div>
+  <div id="meter" class="h"><div class="r"><span>TAHAP OVERACTING 🎭</span><span id="pct">0%</span></div><div class="t"><div id="fill"></div></div></div>
+  <div id="list" class="h"><div id="l1" class="r h">✅ BAU SEDAP</div><div id="l2" class="r h">✅ TAK MELEKIT</div><div id="l3" class="r h">✅ BAJU TAK KUNING</div><div id="l4" class="r h">✅ TAHAN LAMA</div></div>
+  <div id="fail" class="h">TAK PERNAH PAKAI!</div>
+  <div id="views" class="h">👁 <span id="vn">0</span> VIEWS</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+// clapperboard: slides in, snaps shut on `hit`, flies out (output times)
+let nc=0;
+function clap(txt,a,hit,b,stay,y){const e=document.createElement("div");e.className="clap h";e.id="cl"+nc++;e.style.top=(y||600)+"px";
+  e.innerHTML=`<div class="bar" id="${e.id}b"></div><div class="bd"><p>REVIEW DEODORANT</p><div id="${e.id}t">${txt}</div></div>`;root.appendChild(e);
+  const q="#"+e.id;tl.set(q,{visibility:"visible"},a);tl.set(q+"b",{rotation:-26},a);
+  tl.fromTo(q,{y:a>0?-900:0,rotation:-8},{y:0,rotation:-3,duration:a>0?.18:.01,ease:"power2.out"},a);
+  tl.to(q+"b",{rotation:0,duration:.07,ease:"power3.in"},hit-.07).fromTo(q,{scale:1.1},{scale:1,duration:.12},hit);
+  if(!stay){tl.to(q,{y:1700,rotation:14,duration:.18,ease:"power2.in"},b-.18);tl.set(q,{visibility:"hidden"},b)}return q}
+let nk=0;
+function cut(a,b){const e=document.createElement("div");e.className="cut h";e.id="ct"+nk++;e.textContent="CUT!!";root.appendChild(e);const q="#"+e.id;
+  tl.set(q,{visibility:"visible"},a).set(q,{visibility:"hidden"},b);tl.fromTo(q,{scale:2.6,opacity:0,rotation:14},{scale:1,opacity:1,rotation:-6,duration:.13,ease:"power3.in"},a);
+  tl.fromTo(q,{x:-9},{x:9,duration:.045,repeat:7,yoyo:true,ease:"none"},a+.13)}
+[[0,6.24,1],[7.58,9.84,2],[14.82,15.96,3],[19.64,24.46,4]].forEach(([a,b,n])=>{
+  tl.set(["#vf","#rec"],{visibility:"visible"},O(a)).set(["#vf","#rec"],{visibility:"hidden"},O(b));
+  const e=document.createElement("div");e.className="tk h";e.id="tk"+n;e.textContent="TAKE "+n;root.appendChild(e);
+  tl.set("#tk"+n,{visibility:"visible"},O(a)).set("#tk"+n,{visibility:"hidden"},O(b))});
+for(let k=0;k<Math.floor(P.total);k++)tl.set("#rec",{opacity:1},k).set("#rec",{opacity:.25},k+.5);
+
+clap("TAKE 1",0,O(.24),O(.62),false,330);
+word("AMAT...",O(3.86),O(4.82),{y:1370,size:150,from:up});
+word("TERLALU...!!",O(4.88),O(5.64),{y:1350,size:190,from:big,color:"#ff9d2e"});
+word("SANGAAAT!!!",O(5.70),O(6.24),{y:1320,size:235,from:big,color:"#ff5a3c",shake:1});
+cut(O(6.28),O(6.92));
+show("#meter",O(6.92),O(7.58),{y:380,opacity:0},.16,"power3.out");tl.fromTo("#fill",{scaleX:.05},{scaleX:1,duration:.3,ease:"power2.in"},O(6.98));
+count("#pct",O(6.98),.3,0,1,x=>x>.995?"999%!!":Math.round(x*100)+"%");
+clap("TAKE 2",O(7.58),O(7.68),O(8.02),false,330);
+word("z z Z Z 😴",O(8.2),O(9.84),{y:1390,size:170,color:"#cfe0ff",grow:1});
+cut(O(9.88),O(10.64));
+word("OVERACTING JUGA! 🤦",O(10.7),O(11.96),{y:1420,size:130,from:big});
+word("ZZZZ... 💤",O(13.2),O(13.76),{y:1420,size:210,color:"#cfe0ff",grow:1});
+clap("TAKE 3",O(14.2),O(14.52),O(14.94),false,1230);
+word("DRAMA... 🎻",O(15.02),O(15.92),{y:1400,size:160,color:"#fff",grow:1});
+word("*lampu pun padam*",O(16.02),O(16.50),{y:880,size:100,color:"#fff",from:{opacity:0}});
+cut(O(16.56),O(17.40));
+word("REVIEW JUJUR! ☝️",O(18.86),O(19.62),{y:1420,size:155,from:big});
+clap("TAKE 4",O(19.62),O(19.70),O(20.16),false,330);
+show("#list",O(21.04),O(24.46),{scale:.3,opacity:0});
+[["#l1",21.06],["#l2",22.08],["#l3",23.32],["#l4",24.10]].forEach(([q,t])=>show(q,O(t),O(24.46),{x:-260,opacity:0},.16));
+word("PERFECT! 😍",O(25.3),O(26.40),{y:1400,size:190,from:big});
+show("#views",O(24.6),O(27.5),{y:-240,opacity:0});count("#vn",O(24.7),2.5,0,1000000,x=>Math.round(x).toLocaleString("en-US"));
+word("VIRAL DAH NI! 🔥",O(26.44),O(27.5),{y:1400,size:170,from:big,color:"#ff9d2e"});
+// the glowing checklist comes back, then falls apart
+show("#list",O(28.14),O(29.84),{scale:.3,opacity:0});["#l1","#l2","#l3","#l4"].forEach(q=>tl.set(q,{visibility:"visible"},O(28.14)).set(q,{visibility:"hidden"},O(29.84)));
+tl.set("#fail",{visibility:"visible"},O(28.88)).set("#fail",{visibility:"hidden"},O(29.84));
+tl.fromTo("#fail",{scale:3,opacity:0,rotation:-30},{scale:1,opacity:1,rotation:-8,duration:.14,ease:"power3.in"},O(28.80));
+tl.to("#list",{rotation:24,y:900,duration:.45,ease:"power2.in"},O(29.36));tl.to("#fail",{y:900,rotation:-30,duration:.45,ease:"power2.in"},O(29.39));
+const F=P.seg.facepalm;
+word("SABAR... 😤",F+.2,O(30.52),{y:1420,size:170,color:"#fff",grow:1});
+word("AAARGHHH!!!",O(30.54),O(30.90),{y:1380,size:220,color:"#fff",from:big,shake:1});
+word("PAKAILAH DULU! 😭",O(31.1),O(32.58),{y:1420,size:145,from:big});
+clap("TAKE 5",O(33.0),O(33.26),P.seg.end,false,1230);
+const q=clap("TAKE 5",E,E+1.74,null,true);
+count(q+"t",E+.25,1.45,5,47,x=>"TAKE "+Math.round(x),"power1.in");
+word("BERSAMBUNG... 😩",E+1.92,P.total+1,{y:1360,size:150,color:"#fff"});
+
+const FC=["#ff4b4b","#ffd21f","#36c5ff","#54d62c","#ff7ad9"];
+start(T=>{
+  const p=at(650,900,T);sparkles(T,O(5.66),O(6.24),p[0],p[1],620,22);
+  // sleepy z's drift up from Janna's head
+  if(T>=O(8.0)&&T<O(9.84)){cx.save();cx.fillStyle="#dfe9ff";cx.shadowColor="#5b7cff";cx.shadowBlur=22;
+    for(let i=0;i<7;i++){const u=((T-O(8.0))*.55+i/7)%1,a=at(470,700,T);cx.globalAlpha=Math.sin(u*Math.PI);cx.font=`${50+90*u}px Bangers`;cx.fillText("Z",a[0]+60+150*u+30*Math.sin(u*9+i),a[1]-420*u)}cx.restore()}
+  rain(T,O(14.86),O(16.52));
+  if(T>=O(24.5)&&T<O(27.5)){const s=T-O(24.5);for(let i=0;i<110;i++){const y=-120-rnd(i)*1500+s*(620+520*rnd(i+3));if(y>1960)continue;
+    cx.save();cx.translate(rnd(i+6)*1080+40*Math.sin(s*4+i),y);cx.rotate(s*6*(rnd(i+2)-.5)+i);cx.scale(1,Math.cos(s*9+i));cx.fillStyle=FC[i%5];cx.fillRect(-13,-20,26,40);cx.restore()}}
+});
+</script>
+</body>
+</html>
