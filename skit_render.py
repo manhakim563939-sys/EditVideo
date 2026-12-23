@@ -210,11 +210,12 @@ def sound(path):
     for n, a, b, s in S.SEGS:
         if s != 1.0:
             continue
-        x = v[int(a * SR):int(b * SR)].copy()
+        ld = getattr(S, "VOICE_LEAD", {}).get(n, 0)      # source voice runs late here: play it this much earlier
+        x = v[int((a - (S.VOICE_PRE if ld else 0)) * SR):int((b + ld) * SR)].copy()
         r = np.linspace(0, 1, 240, dtype=np.float32)[:, None]
         x[:240] *= r
         x[-240:] *= r[::-1]
-        i = int(OUT0[n] * SR)
+        i = int((OUT0[n] - ld - (S.VOICE_PRE if ld else 0)) * SR)
         out[i:i + len(x)] += x
     for f, st, db, ss, ln, *fo in S.SFX(O, OUT0):
         x = pcm(f"{WD}/sfx/{f}.mp3")[int(ss * SR):int((ss + ln) * SR)]
