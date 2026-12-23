@@ -61,5 +61,5 @@ Skit pertama diedit semula (47.7s) dengan enjin yang sama (`skits/cuaca.py`,
 
 ## `output/baki_rm12_dramatik.mp4`
 
-Skit "baki rm12" (37s): setiap perbelanjaan digunting kecuali deodoran.
+Skit "baki rm12" (37s): semua belanja dipotong kecuali deodoran.
 Enjin sama, tetapan dalam `skits/rm12.py` dan `skits/rm12.html`.

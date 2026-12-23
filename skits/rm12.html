@@ -7,19 +7,12 @@
 <script src="assets/plan.js"></script>
 <link rel="stylesheet" href="assets/common.css" />
 <style>
-#hud{left:40px;top:150px;display:flex;font-size:48px;line-height:72px}
-#hud b{font-weight:400;background:#0f7a3d;padding:0 24px;border-radius:14px 0 0 14px}#hud span{background:rgba(12,14,18,.9);color:#ffe14d;padding:0 24px;border-radius:0 14px 14px 0}
-.half{left:140px;top:1150px;width:800px;height:380px}
-.half>div{width:800px;height:380px;border-radius:34px;background:#fffdf3;border:12px solid #17171c;color:#17171c;display:flex;align-items:center;gap:34px;padding:0 44px}
-.half i{font-style:normal;font-size:190px}.half p{font-size:88px;line-height:1.12}.half p b{font-weight:400;color:#d81e2c;display:block;font-size:120px}
-.sc{left:-80px;top:1240px;font-size:230px;line-height:1}
 #calc{left:120px;top:1130px;width:840px;padding:30px 40px 34px;border-radius:34px;background:#23252d;border:8px solid #fff}
 #calc div{background:#c9dcb4;color:#14240c;border-radius:16px;padding:8px 30px;text-align:right;font-size:108px;line-height:1.25;height:150px;white-space:nowrap}
 #calc p{margin-top:16px;font-size:66px;color:#ffe14d;text-align:center;height:92px}
-.chip{left:180px;width:720px;padding:6px 36px;border-radius:22px;background:rgba(255,253,243,.96);color:#17171c;display:flex;justify-content:space-between;font-size:80px}
 #res{left:130px;top:250px;width:820px;padding:44px 54px 60px;background:#fffef8;color:#1b1b1b;box-shadow:0 40px 90px rgba(0,0,0,.6)}
 #res h1{font-family:Marker;font-weight:400;font-size:84px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:16px;margin-bottom:22px}
-#res .r{display:flex;justify-content:space-between;font-size:84px;line-height:1.5;position:relative}#res .r u{position:absolute;left:0;top:62px;width:712px;height:9px;background:#d81e2c;transform-origin:0 50%}
+#res .r{display:flex;justify-content:space-between;font-size:84px;line-height:1.5;position:relative}
 #ok{left:130px;top:1130px;width:820px;text-align:center;white-space:nowrap;font-size:86px;line-height:1.5;color:#1c9a3c;border:14px solid #1c9a3c;border-radius:24px;background:rgba(255,255,255,.95)}
 #red{inset:0;box-shadow:inset 0 0 220px 60px rgba(255,20,20,.85)}
 </style>
@@ -28,79 +21,35 @@
 <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
   <div id="red" class="h"></div>
   <canvas id="fx" width="1080" height="1920"></canvas>
-  <div id="rays" class="rays h"></div>
-  <div id="hud" class="h"><b>👛 BAKI RM12</b><span>JIMAT RM<span id="sv" style="padding:0;background:none">0</span></span></div>
   <div id="calc" class="h"><div id="lcd"></div><p id="per"></p></div>
-  <div id="h1" class="chip h" style="top:1210px"><span>🍛 NASI LEMAK</span><span>✂️</span></div><div id="h2" class="chip h" style="top:1350px"><span>🥤 TEH AIS</span><span>✂️</span></div><div id="h3" class="chip h" style="top:1490px"><span>🎬 WAYANG</span><span>✂️</span></div>
-  <div id="res" class="h"><h1>Resit Jimat</h1><div id="r1" class="r"><span>NASI LEMAK</span><span>RM6</span><u></u></div><div id="r2" class="r"><span>TEH AIS</span><span>RM3</span><u></u></div><div id="r3" class="r"><span>WAYANG</span><span>RM20</span><u></u></div><div id="r4" class="r" style="color:#1c9a3c"><span>DEODORAN</span><span>KEKAL ✔</span></div></div>
+  <div id="res" class="h"><h1>Resit Jimat</h1><div class="r"><span>NASI LEMAK</span><span style="color:#d81e2c">POTONG</span></div><div class="r"><span>AIR</span><span style="color:#d81e2c">POTONG</span></div><div class="r"><span>WAYANG</span><span style="color:#d81e2c">POTONG</span></div><div id="r4" class="r" style="color:#1c9a3c"><span>DEODORAN</span><span>KEKAL ✔</span></div></div>
   <div id="ok" class="h">KAWAN MASIH ADA! 🥰</div>
 </div>
 <script src="assets/common.js"></script>
 <script>
 const G=P.seg;
-// price card shown at a, sliced in two at c, gone at b (output times)
-let nc=0;
-function slice(ic,name,price,a,c,b,c2){const n="cd"+nc++,H=`<div><i>${ic}</i><p>${name}<b>${price}</b></p></div>`;
-  ["polygon(0 0,60% 0,42% 100%,0 100%)","polygon(60% 0,100% 0,100% 100%,42% 100%)"].forEach((k,i)=>{const e=document.createElement("div");e.className="half h";e.id=n+i;e.style.clipPath=k;e.innerHTML=H;root.appendChild(e);
-    tl.set("#"+e.id,{visibility:"visible"},a).set("#"+e.id,{visibility:"hidden"},b);
-    tl.fromTo("#"+e.id,{scale:.3,opacity:0},{scale:1,opacity:1,duration:.12,ease:"back.out(2)"},a);
-    tl.to("#"+e.id,{x:i?120:-120,y:i?90:40,rotation:i?13:-12,duration:.16,ease:"power3.out"},c);tl.to("#"+e.id,{y:900,rotation:i?40:-40,duration:.3,ease:"power2.in"},b-.3)});
-  const s=document.createElement("div");s.className="sc h";s.id=n+"s";s.textContent="✂️";root.appendChild(s);
-  const t0=c2||c;tl.set("#"+s.id,{visibility:"visible"},t0-.1).set("#"+s.id,{visibility:"hidden"},c+.24);
-  tl.fromTo("#"+s.id,{x:-160},{x:1120,duration:c+.24-t0+.1,ease:"power1.inOut"},t0-.1);tl.fromTo("#"+s.id,{rotation:-24},{rotation:24,duration:.07,repeat:Math.floor((c+.34-t0)/.07),yoyo:true},t0-.1)}
-show("#hud",O(3.40),E,{y:-220,opacity:0});
-const saved=[];
-const bump=(t,v0,v1)=>{saved.push([t,v0,v1]);tl.fromTo("#hud",{scale:1.14},{scale:1,duration:.3,ease:"power2.out",immediateRender:false},t)};
-tl.set("#hud",{transformOrigin:"0 50%"},0);
-word("ISI WALLET AKU...",.12,O(.38),{y:300,size:130,color:"#fff",from:{opacity:0}});
 word("KOSONG 🥲",O(.62),O(1.54),{y:300,size:210,color:"#fff",from:small});
 word("RM12 JE!! 😭",O(3.38),O(4.46),{y:1380,size:195,from:big,shake:1,color:"#ff5a3c"});
-word("GAJI: 10 HARI LAGI 📅",O(4.88),O(6.56),{y:1420,size:118,from:up});
 show("#calc",O(7.90),O(9.46),{y:560,opacity:0},.2,"power3.out");
-word("MAKAN TENGAH HARI?",O(9.84),O(10.62),{y:1420,size:125,from:up});
 word("NASI LEMAK 🤤",O(11.36),O(11.84),{y:1430,size:165,from:big});
-slice("🍛","NASI LEMAK","RM6.00",O(11.86),O(12.40),O(12.94),O(12.0));bump(O(12.42),0,6);
 word("ROTI JE... 🍞",O(12.96),O(13.48),{y:1430,size:190,color:"#fff",from:up});
-word("AIR...?? 🥤",O(14.12),O(14.70),{y:1400,size:200,from:big});
-slice("🥤","TEH AIS","RM3.00",O(14.72),O(15.06),O(15.78));bump(O(15.08),6,9);
-word("AIR PAIP OFIS 🚰",O(15.86),O(17.0),{y:1330,size:140,from:up});word("PERCUMA!!",O(16.40),O(17.0),{y:1480,size:170,from:big,color:"#7dff9a",rot:-4});
+word("AIR PAIP OFIS 🚰",O(15.86),O(17.0),{y:1430,size:140,from:up});
 word("ALAMAKKK!! 😱",O(17.54),O(18.40),{y:1400,size:170,from:big,color:"#ff5a3c",shake:1});
-slice("🎬","TIKET WAYANG","RM20.00",O(19.88),O(21.12),O(21.76));bump(O(21.14),9,29);
-word("TRAILER TIKTOK 📱",O(21.82),O(22.90),{y:1330,size:130,from:up});word("PERCUMA!!",O(22.32),O(22.90),{y:1480,size:170,from:big,color:"#7dff9a",rot:-4});
-word("YANG NI PUN...?? 😨",O(24.86),O(26.28),{y:1430,size:125,from:up});
-word("JANGAAAAAN!!!",G.snatch+.10,O(26.90),{y:1400,size:150,color:"#fff",from:small,grow:1});
+word("TRAILER TIKTOK 📱",O(21.82),O(22.90),{y:1430,size:130,from:up});
 word("JANGAN!!!",O(27.02),O(27.62),{y:1360,size:260,from:big,shake:1,color:"#ff3b30"});
 tl.set("#red",{visibility:"visible"},G.snatch+.4).set("#red",{visibility:"hidden"},O(27.62));tl.fromTo("#red",{opacity:0},{opacity:1,duration:O(27.0)-G.snatch-.4,ease:"none"},G.snatch+.4);
-[["#h1",27.78],["#h2",28.18],["#h3",28.58]].forEach(([q,t])=>show(q,O(t),O(29.20),{x:-700,opacity:0},.18));
 word("YANG NI TAK BOLEH POTONG! 🚫",O(29.26),O(30.76),{y:1440,size:88,from:big});
 word("KAWAN PUN HILANG!!",O(30.80),E,{y:1430,size:140,from:big,shake:1,color:"#b6f03c"});
-const bk=[[29.2,745,960],[29.6,715,905],[30.0,710,955],[30.5,690,1060],[30.78,688,1140]].map(p=>[O(p[0]),p[1],p[2]]);
-const pos=(k,T)=>{let i=0;while(i<k.length-2&&T>k[i+1][0])i++;const u=Math.max(0,Math.min(1,(T-k[i][0])/(k[i+1][0]-k[i][0])));return at(k[i][1]+u*(k[i+1][1]-k[i][1]),k[i][2]+u*(k[i+1][2]-k[i][2]),T)};
-const F0=O(29.22),F1=O(30.78);tl.set("#rays",{visibility:"visible"},F0).set("#rays",{visibility:"hidden"},F1);
-for(let f=Math.ceil(F0*30);f<F1*30;f++){const p=pos(bk,f/30);tl.set("#rays",{x:p[0],y:p[1],rotation:(f/30-F0)*24,opacity:Math.min(.85,(f/30-F0)*4)},f/30)}
 show("#res",E+.02,null,{y:-1400},.45,"back.out(1.1)");
-["#r1 u","#r2 u","#r3 u"].forEach((q,i)=>tl.fromTo(q,{scaleX:0},{scaleX:1,duration:.16,ease:"power2.in"},E+.55+i*.4));
-tl.fromTo("#r4",{opacity:0,scale:1.5},{opacity:1,scale:1,duration:.2,ease:"back.out(2)"},E+1.78);
-tl.set("#ok",{visibility:"visible"},E+2.32);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-5,duration:.15,ease:"power3.in"},E+2.32);
+tl.fromTo("#r4",{opacity:0},{opacity:1,duration:.25},E+.95);
+show("#ok",E+1.7,null,{opacity:0,y:40},.25);
 const keys=["1","12","12 ÷","12 ÷ 1","12 ÷ 10","= RM1.20"],k0=O(8.0);
-const bot=[[24.8,170,790],[25.8,215,825],[26.3,235,750]].map(p=>[O(p[0]),p[1],p[2]]);
 start(T=>{
   // calculator types itself
   const n=Math.floor((T-k0)/.17);$("#lcd").textContent=n<0?"0":keys[Math.min(n,5)];$("#per").textContent=n>=5?"SEHARI JE?! 😱":"";
-  let sv=0;for(const [t,v0,v1] of saved)if(T>=t)sv=Math.round(v0+(v1-v0)*Math.min(1,(T-t)/.3));$("#sv").textContent=sv;
-  // moth and dust leave the wallet
-  const a0=O(.45),a1=O(1.54);
-  if(T>=a0&&T<a1){const p=at(420,1080,T),u=(T-a0)/(a1-a0);cx.fillStyle="rgba(225,215,190,.55)";
-    for(let i=0;i<26;i++){const v=(u*1.4+rnd(i))%1;cx.beginPath();cx.arc(p[0]+(rnd(i+3)-.5)*340*v,p[1]-v*620,4+9*rnd(i+1),0,7);cx.fill()}
-    cx.save();cx.translate(p[0]+60+230*Math.sin(u*7),p[1]-60-560*u);cx.rotate(.4*Math.sin(u*9));cx.scale(.35+.65*Math.abs(Math.sin(T*22)),1);cx.fillStyle="#000";cx.font="260px sans-serif";cx.textAlign="center";cx.fillText("🦋",0,0);cx.restore()}
-  // scissors close in on the deodorant
-  const s0=O(25.36),s1=O(26.28);
-  if(T>=s0&&T<s1){const p=pos(bot,T),u=(T-s0)/(s1-s0);cx.save();cx.translate(p[0]+620-430*u,p[1]+30+380*(1-u));cx.scale(-1,1);cx.rotate(.35*Math.sin(T*26));cx.fillStyle="#000";cx.font="250px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText("✂️",0,0);cx.restore()}
-  if(T>=F0&&T<F1){const p=pos(bk,T);sparkles(T,F0,F1,p[0],p[1],360,16)}
   // stink behind the runaway friends
   if(T>=O(30.80)&&T<E)for(let i=0;i<12;i++){const x=rnd(i)*1080,y=250+rnd(i+5)*700,R=160+130*rnd(i+2),g=cx.createRadialGradient(x,y,0,x,y,R);
     g.addColorStop(0,"rgba(140,215,45,.32)");g.addColorStop(1,"rgba(140,215,45,0)");cx.fillStyle=g;cx.fillRect(x-R,y-R,2*R,2*R)}
-  sparkles(T,E+1.80,P.total+1,540,900,600,22);
 });
 </script>
 </body>
