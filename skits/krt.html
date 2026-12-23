@@ -65,7 +65,7 @@ start(T=>{
   const holy=T<G.c10,u=cl(((28.06+(T-G.holy)*.65)-28.5)/.5),q=holy?at(760-255*u,690+70*u,T):at(660,960,T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=holy?1.15:2.1;rays.style.opacity=holy?.75:.55;
   const p=at(230,890,T);lock.style.left=Math.max(200,p[0])+"px";lock.style.top=p[1]+"px";
   if(T>=G.scan+.85&&T<G.sniff){const z=at(230,700,T);haze(T,Math.max(230,z[0]),z[1],1,4,260)}
-  if(T>=O(25.72)&&T<G.sad){const a=cl((T-O(25.72))/.2)*cl((G.sad-T)/.3);haze(T,105,900,a,2,420);haze(T+1,975,900,a,2,420)}
+  if(T>=O(25.72)&&T<G.sad){const a=cl((T-O(25.72))/.2)*cl((G.sad-T)/.3);haze(T,140,900,a,2,420);haze(T+1,940,900,a,2,420)}
   sparkles(T,G.holy+.35,O(29.30),q[0],q[1],330,14);sparkles(T,O(32.75),G.fresh,q[0],q[1],430,18);
   sparkles(T,G.fresh,E,540,800,560,16);
 });

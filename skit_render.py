@@ -19,9 +19,9 @@ import cv2
 import numpy as np
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
-SNAP = 0.13
 MODE, SKIT, WD, DEST = sys.argv[1:5]
 S = importlib.import_module(f"skits.{SKIT}")
+SNAP = getattr(S, "SNAP", 0.13)        # seconds a punch-in takes; longer = calmer, and no blur
 SRC = f"{WD}/dl/src.mp4"
 XX, YY = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 VIG = np.clip(1.12 - 1.1 * (((XX - W / 2) / W) ** 2 + ((YY - H / 2) / H) ** 2), .35, 1)[..., None]
@@ -192,7 +192,7 @@ def picture(T, rd):
             if k0 <= t < k1 and not inb:
                 f = look(f, kind, min(1, (O(t) - O(k0)) / fade), T)
         for s in S.SHOTS:            # light zoom blur on every punch-in
-            if s[0] not in S.CUTS and 0 <= T - O(s[0]) < 0.10 and not inb:
+            if SNAP < 0.2 and s[0] not in S.CUTS and 0 <= T - O(s[0]) < 0.10 and not inb:
                 f = zoom_blur(f, 0.45)
     for w in map(O, S.WHIP):
         d = T - w
