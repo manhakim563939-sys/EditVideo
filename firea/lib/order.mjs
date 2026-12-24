@@ -10,13 +10,20 @@ export const VOUCHERS = { FIREAMUSK: { 1: 6, 2: 6, 3: 10 }, FIREAKEDUA: { 1: 5, 
 export const normKod = kod => String(kod || "").trim().toUpperCase().replace(/\s+/g, "");
 export const kodSah = kod => normKod(kod) in VOUCHERS;
 
-export function quote(qty, negeri, kod) {
-  const price = PACKAGES[qty];
-  if (!price || !STATES.includes(negeri)) return null;
+// Satu order = satu jenis pakej x bilangan set (cth. 3 botol x 2 set = 6 botol). Harga & voucher dikira setiap set,
+// postage Sabah/Sarawak/Labuan sekali setiap order. Lebih dari MAX_SET: pelanggan WhatsApp dulu.
+export const MAX_SET = 5;
+
+export function quote(pakej, negeri, kod, set = 1) {
+  const unit = PACKAGES[pakej];
+  if (!unit || !STATES.includes(negeri) || !Number.isInteger(set) || set < 1 || set > MAX_SET) return null;
+  const qty = pakej * set, price = unit * set;
   const pos = isEast(negeri) ? EAST_SHIPPING : 0;
-  const k = normKod(kod), diskaun = kodSah(k) ? VOUCHERS[k][qty] || 0 : 0;
-  return { qty, price, pos, diskaun, voucher: diskaun ? k : "", jumlah: price - diskaun + pos };
+  const k = normKod(kod), diskaun = kodSah(k) ? (VOUCHERS[k][pakej] || 0) * set : 0;
+  return { qty, pakej, set, price, pos, diskaun, voucher: diskaun ? k : "", jumlah: price - diskaun + pos };
 }
+// "6 botol: 3 botol x 2 set" untuk Telegram. "(6 botol)" mesti di depan: CRM baca jumlah botol dari situ.
+export const pakejText = q => `Firea (${q.qty} botol)` + (q.set > 1 ? ` = ${q.pakej} botol x ${q.set} set` : "");
 const SUMBER = { shop: "fireadeodorant.com/shop", repeat: "fireadeodorant.com/repeat" };
 export const sumberLabel = s => SUMBER[s] || "fireadeodorant.com";
 export const sumberKey = s => (s in SUMBER ? s : "website");

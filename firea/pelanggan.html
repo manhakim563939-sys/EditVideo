@@ -134,7 +134,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="list" id="list"></div>
   <div class="locked" id="locked" hidden>Rekod pelanggan hanya boleh dilihat oleh pemilik dan Editor page ini.</div>
-  <p class="rule">Tarikh follow-up dikira dari tarikh beli: 1 botol = hari ke-25, 2 botol = hari ke-50, 3 botol = hari ke-110. Minta feedback: hari ke-10 selepas beli (lebih kurang 7 hari selepas barang sampai).</p>
+  <p class="rule">Tarikh follow-up dikira dari tarikh beli: 1 botol = hari ke-25, 2 botol = hari ke-50, 3 botol = hari ke-110, lebih dari 3 botol = 30 hari sebotol. Minta feedback: hari ke-10 selepas beli (lebih kurang 7 hari selepas barang sampai).</p>
 </div>
 
 <button class="fab" id="addBtn" type="button" hidden>+ Tambah pembelian</button>
@@ -166,6 +166,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <button type="button" class="pk" data-q="3">3 botol<small>RM69</small></button>
       </div>
     </div>
+    <label for="f-btl">Jumlah botol (tukar kalau beli banyak set, cth. 3 botol × 2 set = 6)<input id="f-btl" type="number" inputmode="numeric" min="1" max="99" step="1"></label>
     <div class="two">
       <label for="f-harga">Jumlah bayaran (RM)<input id="f-harga" type="number" inputmode="decimal" min="0" step="0.01"></label>
       <label for="f-bayar">Bayaran<select id="f-bayar"><option>COD</option><option>FPX / Kad</option><option>Online Transfer</option></select></label>
@@ -195,7 +196,7 @@ const dayNum = s => { const [y, m, d] = s.split("-").map(Number); return Date.UT
 const addDays = (s, n) => { const t = new Date((dayNum(s) + n) * 864e5); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`; };
 const fmt = s => { if (!s) return "-"; const [y, m, d] = s.split("-"); return `${+d} ${["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"][+m - 1]} ${y}`; };
 const initials = n => String(n || "?").trim().split(/\s+/).filter(w => !/^(bin|binti|bt|bte|b\.?)$/i.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || "?";
-const fuDays = q => FU_DAYS[q] ?? Math.max(20, q * 40 - 10);
+const fuDays = q => FU_DAYS[q] ?? q * 30;
 // Tarikh follow-up sentiasa dikira semula dari tarikh beli, supaya perubahan FU_DAYS terpakai pada rekod lama juga.
 const fuDate = r => r.tarikhBeli ? addDays(r.tarikhBeli, fuDays(+r.botol || 1)) : r.followUpDate;
 const normTel = t => { let d = String(t || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; else if (d && !d.startsWith("6")) d = "60" + d; return d; };
@@ -345,7 +346,7 @@ $("#list").addEventListener("click", async e => {
 /* ===== borang ===== */
 let qty = 1;
 function setQty(n, keepPrice) {
-  qty = n;
+  qty = n; if (+$("#f-btl").value !== n) $("#f-btl").value = n;
   document.querySelectorAll(".pk").forEach(p => p.setAttribute("aria-pressed", +p.dataset.q === n));
   if (!keepPrice) $("#f-harga").value = PRICE[n] ?? "";
   preview();
@@ -356,6 +357,7 @@ function preview() {
   $("#fuPreview").textContent = `🔔 Follow-up: ${fmt(addDays(t, d))} (hari ke-${d})`;
 }
 document.querySelectorAll(".pk").forEach(p => p.addEventListener("click", () => setQty(+p.dataset.q)));
+$("#f-btl").addEventListener("input", () => { const n = Math.floor(+$("#f-btl").value); if (n >= 1) setQty(n, true); });
 $("#f-tarikh").addEventListener("change", preview);
 
 function openSheet(r, mode) {
@@ -400,7 +402,7 @@ $("#pasteBtn").addEventListener("click", () => {
   $("#f-negeri").value = st;
   const m = alamat.match(/\b\d{5}\s+([^,]+),\s*[^,]+$/); $("#f-bandar").value = m ? m[1].trim() : "";
   $("#f-alamat").value = alamat;
-  const q = +(pakej.match(/(\d)\s*botol/i) || [])[1] || 1; setQty(q, false);
+  const q = +(pakej.match(/(\d+)\s*botol/i) || [])[1] || 1; setQty(q, false);
   if (jum) $("#f-harga").value = jum;
   if (/fpx|kad|billplz|online/i.test(bayar) && !/transfer/i.test(bayar)) $("#f-bayar").value = "FPX / Kad"; else if (/transfer|duitnow/i.test(bayar)) $("#f-bayar").value = "Online Transfer"; else if (/cod/i.test(bayar)) $("#f-bayar").value = "COD";
   $("#pasteBox").open = false;

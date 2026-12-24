@@ -187,6 +187,15 @@ thead th:nth-child(3){background:var(--petal);color:var(--petal-ink)}
 .pay label{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;align-items:center;cursor:pointer;font-size:.92rem}
 .pay input{width:auto}
 .pay .pay-fpx{grid-column:1/-1}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.setrow b{display:block;font-size:.92rem}
+.setrow small{color:var(--muted);font-size:.82rem}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--blush);color:var(--ink);font-family:inherit;font-weight:700;font-size:1.3rem;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:30px;text-align:center;font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.settip{margin:0;font-size:.85rem;color:var(--good)}
+.settip button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0}
 .summary{background:var(--blush);border-radius:14px;padding:16px;display:grid;gap:6px;font-variant-numeric:tabular-nums}
 .summary div{display:flex;justify-content:space-between;gap:10px}
 .summary .total{font-weight:800;font-size:1.15rem;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
@@ -666,6 +675,10 @@ footer{text-align:center;font-size:.8rem;color:var(--muted);padding-block:30px 1
       </div>
       <h3>Pakej &amp; bayaran</h3>
       <div class="field"><label for="f-pkg">Pakej</label><select id="f-pkg" name="pkg"></select></div>
+      <div class="setrow"><span id="set-l"><b>Bilangan set</b><small id="set-info"></small></span>
+        <span class="step" role="group" aria-labelledby="set-l"><button type="button" id="set-min" aria-label="Kurang satu set">−</button><output id="set-n">1</output><button type="button" id="set-plus" aria-label="Tambah satu set">+</button></span></div>
+      <p class="settip" id="set-tip" hidden></p>
+      <p class="settip" id="set-max" hidden>Nak lebih 5 set? WhatsApp 011-2314 6141, kami uruskan.</p>
       <div class="pay" role="radiogroup" aria-label="Cara bayaran">
         <label class="pay-fpx" hidden><input type="radio" name="pay" id="pay-fpx" value="ONLINE"> FPX online banking / kad (bayar terus, paling cepat)</label>
         <label><input type="radio" name="pay" id="pay-cod" value="COD" checked> COD (bayar bila barang sampai)</label>
@@ -835,17 +848,30 @@ CONFIG.packages.forEach(p => {
   const o = document.createElement("option"); o.value = p.id; o.textContent = `${p.kind}: ${p.qty} botol, ${rm(p.price)}`; sel.appendChild(o);
 });
 const isEast = () => /Sabah|Sarawak|Labuan/.test($("#f-state").value);
+const MAX_SET = 5; let setN = 1; // sama dengan MAX_SET dalam lib/order.mjs
+/* Petua: bilangan botol sama tapi pakej lain lebih murah (cth. 1 botol x 2 set RM70, pakej 2 botol RM55) */
+function lebihMurah(p, n) {
+  const btl = p.qty * n, now = p.price * n;
+  return CONFIG.packages.filter(x => btl % x.qty === 0 && x.price * btl / x.qty < now)
+    .map(x => ({ x, n: btl / x.qty, harga: x.price * btl / x.qty })).sort((a, b) => a.harga - b.harga)[0];
+}
 function calc() {
   const p = CONFIG.packages.find(x => x.id === selected);
   const ship = isEast() ? CONFIG.shipping.sabahSarawak : (p.qty >= CONFIG.freeShipFrom ? 0 : CONFIG.shipping.semenanjung);
-  return { p, ship, total: p.price + ship };
+  const n = setN, sub = p.price * n;
+  return { p, n, btl: p.qty * n, sub, ship, total: sub + ship };
 }
 function render() {
   grid.querySelectorAll(".pkg").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === selected));
   sel.value = selected;
-  const { p, ship, total } = calc();
-  $("#s-item").textContent = `${p.kind} (${p.qty} botol)`;
-  $("#s-sub").textContent = rm(p.price);
+  const { p, n, btl, sub, ship, total } = calc();
+  $("#s-item").textContent = `${p.kind} (${n > 1 ? `${p.qty} botol × ${n} set` : `${p.qty} botol`})`;
+  $("#s-sub").textContent = rm(sub);
+  $("#set-n").textContent = n;
+  $("#set-min").disabled = n <= 1; $("#set-plus").disabled = n >= MAX_SET; $("#set-max").hidden = n < MAX_SET;
+  $("#set-info").textContent = n > 1 ? `${p.qty} botol × ${n} set = ${btl} botol` : `1 set = ${p.qty} botol`;
+  const murah = lebihMurah(p, n); $("#set-tip").hidden = !murah;
+  if (murah) $("#set-tip").innerHTML = `Untuk ${btl} botol, pakej ${murah.x.qty} botol${murah.n > 1 ? " × " + murah.n + " set" : ""} lebih murah: ${rm(murah.harga)}. <button type="button" id="set-swap">Tukar</button>`;
   $("#s-ship-l").textContent = "Penghantaran J&T" + ($("#f-state").value ? (isEast() ? " (Sabah/Sarawak)" : " (Semenanjung)") : "");
   $("#s-ship").textContent = ship ? rm(ship) : "PERCUMA";
   $("#s-east").hidden = !isEast();
@@ -853,6 +879,12 @@ function render() {
 }
 function pick(id) { selected = id; render(); }
 sel.addEventListener("change", e => pick(e.target.value));
+$("#set-min").addEventListener("click", () => { setN = Math.max(1, setN - 1); render(); });
+$("#set-plus").addEventListener("click", () => { setN = Math.min(MAX_SET, setN + 1); render(); });
+$("#set-tip").addEventListener("click", e => {
+  if (e.target.id !== "set-swap") return;
+  const { p, n } = calc(), m = lebihMurah(p, n); if (m) { selected = m.x.id; setN = m.n; render(); }
+});
 $("#f-state").addEventListener("change", render);
 render();
 
@@ -861,9 +893,9 @@ $("#orderForm").addEventListener("focusin", () => {
 });
 /* hantar order ke server (Telegram + nombor order) -> halaman /pesanan/ (FPX / COD).
    Jika server gagal, papar mesej WhatsApp sebagai sandaran. */
-async function sendOrder(qty, bayar, source) {
+async function sendOrder(qty, set, bayar, source) {
   const v = id => (document.getElementById(id)?.value || "").trim();
-  const body = { qty, negeri: v("f-state"), nama: v("f-name"), tel: v("f-phone"), alamat: v("f-addr"), poskod: v("f-post"), bandar: v("f-city"), bayar, sumber: source, website: v("f-website") };
+  const body = { qty, set, negeri: v("f-state"), nama: v("f-name"), tel: v("f-phone"), alamat: v("f-addr"), poskod: v("f-post"), bandar: v("f-city"), bayar, sumber: source, website: v("f-website") };
   const online = bayar === "ONLINE";
   const r = await fetch(online ? "/api/create-bill" : "/api/order-notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({}));
@@ -881,11 +913,11 @@ $("#orderForm").addEventListener("submit", async e => {
   err.hidden = true;
   const v0 = id => document.getElementById(id).value.trim();
   window.fireaMatch && fireaMatch({ nama: v0("f-name"), tel: v0("f-phone"), bandar: v0("f-city"), negeri: v0("f-state"), poskod: v0("f-post") });
-  const { p, ship, total } = calc();
-  const ev = { value: total, currency: "MYR", content_name: p.kind, num_items: p.qty };
+  const { p, n, btl, sub, ship, total } = calc();
+  const ev = { value: total, currency: "MYR", content_name: p.kind, num_items: btl };
   const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Menghantar pesanan…";
   try {
-    const d = await sendOrder(p.qty, f.pay.value, "sales");
+    const d = await sendOrder(p.qty, n, f.pay.value, "sales");
     if (d.url) { location.href = d.url; return; } // Billplz: Lead + Purchase dihantar bila bayaran disahkan
     if (!d.pendua) { track("Lead", { ...ev, value: d.jumlah }); if (d.bayar === "COD") track("Purchase", { ...ev, value: d.jumlah }); }
     location.href = "/pesanan/?id=" + encodeURIComponent(d.orderId) + "#" + d.token;
@@ -897,7 +929,7 @@ $("#orderForm").addEventListener("submit", async e => {
   const v = id => document.getElementById(id).value.trim();
   const msg = [
     "*ORDER FIREA CELESTE MUSK*",
-    `Pakej: ${p.kind} (${p.qty} botol) ${rm(p.price)}`,
+    `Pakej: ${p.kind} (${btl} botol)${n > 1 ? ` = ${p.qty} botol x ${n} set` : ""} ${rm(sub)}`,
     `Postage: ${ship ? rm(ship) : "PERCUMA"}`,
     `Jumlah: *${rm(total)}*`,
     `Bayaran: ${f.pay.value === "ONLINE" ? "FPX / Kad" : "COD"}`,

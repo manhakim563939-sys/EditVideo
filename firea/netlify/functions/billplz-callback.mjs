@@ -2,7 +2,7 @@
 // Sahkan X Signature, kemudian hantar order yang DIBAYAR ke group Telegram.
 import { notify, escHtml } from "../../lib/telegram.mjs";
 import { settings, verify, billplz, parseDesc } from "../../lib/billplz.mjs";
-import { sumberLabel } from "../../lib/order.mjs";
+import { sumberLabel, pakejText } from "../../lib/order.mjs";
 
 const sent = new Set(); // Billplz boleh panggil lebih sekali untuk bil yang sama
 export default async (req) => {
@@ -27,7 +27,7 @@ export default async (req) => {
     `💰 <b>Order ONLINE · DIBAYAR RM${escHtml(rm)}</b>${settings().sandbox ? " (UJIAN SANDBOX)" : ""}`,
     d.id ? `ID Order: <code>${escHtml(d.id)}</code>` : `ID Bil: <code>${escHtml(p.id)}</code>`,
     "",
-    d.qty ? `Pakej: Firea (${d.qty} botol)` : `Pakej: ${escHtml(bill.description || "-")}`,
+    d.qty ? `Pakej: ${pakejText(d)}` : `Pakej: ${escHtml(bill.description || "-")}`,
     ...(d.diskaun ? [`Voucher: ${escHtml(d.voucher)} (-RM${d.diskaun})`] : []),
     `Jumlah: *RM${escHtml(rm)}*`,
     `Bayaran: FPX / Kad (Billplz) - SUDAH DIBAYAR`,

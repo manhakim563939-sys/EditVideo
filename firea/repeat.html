@@ -47,6 +47,15 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
 .pay{display:grid;gap:8px;margin-top:6px}
 .pay label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;cursor:pointer;font-weight:600}
 .pay input{accent-color:var(--rose);width:18px;height:18px}
+.setrow{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.setrow b{display:block;font-size:.92rem}
+.setrow small{color:var(--muted);font-size:.82rem}
+.step{display:flex;align-items:center;gap:6px;flex:none}
+.step button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:1.3rem;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:30px;text-align:center;font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.settip{margin:8px 0 0;font-size:.85rem;color:var(--good)}
+.settip button{border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 0}
 .sum{background:var(--blush);border-radius:12px;padding:12px 14px;margin-top:14px;display:grid;gap:4px;font-size:15px}
 .sum div{display:flex;justify-content:space-between;gap:10px}
 .sum .disk{color:var(--good);font-weight:700}
@@ -69,6 +78,10 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
   <form class="card" id="orderForm" novalidate>
     <h2>1. Pilih pakej</h2>
     <div class="pkgs" id="pkgs"></div>
+    <div class="setrow"><span id="set-l"><b>Bilangan set</b><small id="set-info"></small></span>
+        <span class="step" role="group" aria-labelledby="set-l"><button type="button" id="set-min" aria-label="Kurang satu set">−</button><output id="set-n">1</output><button type="button" id="set-plus" aria-label="Tambah satu set">+</button></span></div>
+      <p class="settip" id="set-tip" hidden></p>
+      <p class="settip" id="set-max" hidden>Nak lebih 5 set? WhatsApp 011-2314 6141, kami uruskan.</p>
 
     <h2 style="margin-top:20px">2. Kod voucher</h2>
     <div class="kod">
@@ -127,20 +140,40 @@ const DISK = () => VOUCHERS[kod()] || {};
 const qty = () => Number((document.querySelector('input[name="pkg"]:checked') || {}).value || 3);
 const pos = () => /Sabah|Sarawak|Labuan/.test($("f-state").value) ? EAST : 0;
 const disk = q => kodSah() ? DISK()[q] : 0;
+const MAX_SET = 5; let setN = 1; // sama dengan MAX_SET dalam lib/order.mjs
+/* Petua: bilangan botol sama tapi pakej lain lebih murah (cth. 1 botol x 2 set RM70, pakej 2 botol RM55) */
+function lebihMurah(p, n) {
+  const btl = p.qty * n, now = (p.price - disk(p.qty)) * n;
+  return PKGS.filter(x => btl % x.qty === 0 && (x.price - disk(x.qty)) * btl / x.qty < now)
+    .map(x => ({ x, n: btl / x.qty, harga: (x.price - disk(x.qty)) * btl / x.qty })).sort((a, b) => a.harga - b.harga)[0];
+}
+
 
 $("pkgs").innerHTML = PKGS.map(p => `<label class="pkg">${p.tag ? `<span class="tag">${p.tag}</span>` : ""}<input type="radio" name="pkg" value="${p.qty}"${p.qty === 3 ? " checked" : ""}><span class="nm">${p.name}<small>${p.note}</small></span><span class="pr" id="pr${p.qty}"></span></label>`).join("");
 
 function render() {
-  const ok = kodSah(), k = $("f-kod").value.trim(), q = qty(), p = PKGS.find(x => x.qty === q);
+  const ok = kodSah(), k = $("f-kod").value.trim(), q = qty(), p = PKGS.find(x => x.qty === q), n = setN, btl = q * n;
   PKGS.forEach(x => { $("pr" + x.qty).innerHTML = ok ? `<s>RM${x.price}</s>RM${x.price - DISK()[x.qty]}` : `RM${x.price}`; });
   const m = $("kodMsg"); m.hidden = !k;
   m.className = "kodmsg " + (ok ? "ok" : "bad");
-  m.textContent = ok ? `Voucher diterima! Jimat RM${disk(q)} untuk pakej ini.` : "Kod tak sah. Semak semula kod pada flyer atau kad.";
-  $("s-item").textContent = `Firea Celeste Musk × ${q} botol`; $("s-price").textContent = "RM" + p.price;
-  $("s-disk-row").hidden = !ok; $("s-disk-l").textContent = `Voucher ${kod()}`; $("s-disk").textContent = "-RM" + disk(q);
+  m.textContent = ok ? `Voucher diterima! Jimat RM${disk(q) * n} untuk order ini.` : "Kod tak sah. Semak semula kod pada flyer atau kad.";
+  $("s-item").textContent = n > 1 ? `Firea ${q} botol × ${n} set` : `Firea Celeste Musk × ${q} botol`; $("s-price").textContent = "RM" + p.price * n;
+  $("s-disk-row").hidden = !ok; $("s-disk-l").textContent = `Voucher ${kod()}`; $("s-disk").textContent = "-RM" + disk(q) * n;
   $("s-pos").textContent = pos() ? "RM" + pos() : "PERCUMA";
-  $("s-total").textContent = "RM" + (p.price - disk(q) + pos());
+  $("s-total").textContent = "RM" + ((p.price - disk(q)) * n + pos());
+  $("set-n").textContent = n;
+  $("set-min").disabled = n <= 1; $("set-plus").disabled = n >= MAX_SET; $("set-max").hidden = n < MAX_SET;
+  $("set-info").textContent = n > 1 ? `${q} botol × ${n} set = ${btl} botol` : `1 set = ${q} botol`;
+  const murah = lebihMurah(p, n); $("set-tip").hidden = !murah;
+  if (murah) $("set-tip").innerHTML = `Untuk ${btl} botol, pakej ${murah.x.qty} botol${murah.n > 1 ? " × " + murah.n + " set" : ""} lebih murah: RM${murah.harga}. <button type="button" id="set-swap">Tukar</button>`;
 }
+$("set-min").addEventListener("click", () => { setN = Math.max(1, setN - 1); render(); });
+$("set-plus").addEventListener("click", () => { setN = Math.min(MAX_SET, setN + 1); render(); });
+$("set-tip").addEventListener("click", e => {
+  if (e.target.id !== "set-swap") return;
+  const m = lebihMurah(PKGS.find(x => x.qty === qty()), setN);
+  if (m) { document.querySelector(`input[name="pkg"][value="${m.x.qty}"]`).checked = true; setN = m.n; render(); }
+});
 $("orderForm").addEventListener("change", render);
 $("f-kod").addEventListener("input", render);
 
@@ -171,8 +204,8 @@ $("orderForm").addEventListener("submit", async e => {
   if (v("f-kod") && !kodSah()) { err.textContent = "Kod voucher tak sah. Betulkan atau kosongkan ruangan kod."; err.hidden = false; $("f-kod").focus(); return; }
   err.hidden = true;
   window.fireaMatch && fireaMatch({ nama: v("f-name"), tel: v("f-phone"), bandar: v("f-city"), negeri: v("f-state"), poskod: v("f-post") });
-  const q = qty(), bayar = document.querySelector('input[name="pay"]:checked').value, online = bayar === "ONLINE";
-  const body = { qty: q, negeri: v("f-state"), nama: v("f-name"), tel: v("f-phone"), alamat: v("f-addr"), poskod: v("f-post"), bandar: v("f-city"), bayar, sumber: "repeat", kod: kodSah() ? kod() : "", website: v("f-website") };
+  const q = qty(), n = setN, bayar = document.querySelector('input[name="pay"]:checked').value, online = bayar === "ONLINE";
+  const body = { qty: q, set: n, negeri: v("f-state"), nama: v("f-name"), tel: v("f-phone"), alamat: v("f-addr"), poskod: v("f-post"), bandar: v("f-city"), bayar, sumber: "repeat", kod: kodSah() ? kod() : "", website: v("f-website") };
   const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = "Menghantar…";
   try {
     const r = await fetch(online ? "/api/create-bill" : "/api/order-notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -180,13 +213,13 @@ $("orderForm").addEventListener("submit", async e => {
     if (!r.ok || !d.orderId) throw new Error(d.error || (online ? "Bayaran online tak dapat dibuka. Sila cuba lagi atau pilih COD." : "Tak dapat hantar pesanan sekarang."));
     store.set("firea-order-" + d.orderId, JSON.stringify({ ...body, ...d, at: Date.now() })); store.set("firea-last-order", d.orderId);
     if (d.url) { location.href = d.url; return; }
-    if (!d.pendua) { const ev = { currency: "MYR", value: d.jumlah, num_items: q }; track("Lead", ev); track("Purchase", ev); }
+    if (!d.pendua) { const ev = { currency: "MYR", value: d.jumlah, num_items: q * n }; track("Lead", ev); track("Purchase", ev); }
     location.href = "/pesanan/?id=" + encodeURIComponent(d.orderId) + "#" + d.token;
   } catch (x) {
     btn.disabled = false; btn.innerHTML = label;
     err.textContent = x.message; err.hidden = false;
     const p = PKGS.find(y => y.qty === q);
-    const msg = ["*REPEAT ORDER FIREA*", `Pakej: Firea (${q} botol) RM${p.price}`, ...(kodSah() ? [`Voucher: ${kod()} (-RM${disk(q)})`] : []), `Postage: ${pos() ? "RM" + pos() : "PERCUMA"}`, `Jumlah: *RM${p.price - disk(q) + pos()}*`, "Bayaran: COD", "", `Nama: ${v("f-name")}`, `Tel: ${v("f-phone")}`, `Alamat: ${v("f-addr")}, ${v("f-post")} ${v("f-city")}, ${v("f-state")}`].join("\n");
+    const msg = ["*REPEAT ORDER FIREA*", `Pakej: Firea (${q * n} botol)${n > 1 ? ` = ${q} botol x ${n} set` : ""} RM${p.price * n}`, ...(kodSah() ? [`Voucher: ${kod()} (-RM${disk(q) * n})`] : []), `Postage: ${pos() ? "RM" + pos() : "PERCUMA"}`, `Jumlah: *RM${(p.price - disk(q)) * n + pos()}*`, "Bayaran: COD", "", `Nama: ${v("f-name")}`, `Tel: ${v("f-phone")}`, `Alamat: ${v("f-addr")}, ${v("f-post")} ${v("f-city")}, ${v("f-state")}`].join("\n");
     $("waFallback").href = "https://wa.me/601123146141?text=" + encodeURIComponent(msg); $("waFallback").hidden = false;
   }
 });

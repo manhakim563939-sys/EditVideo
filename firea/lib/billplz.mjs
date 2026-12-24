@@ -50,9 +50,10 @@ export async function billplz(path, { method = "GET", body } = {}) {
 
 // Penerangan bil menyimpan bilangan botol dan ID order supaya callback boleh bina notifikasi.
 export const describe = (qty, id, sumber, q = {}) =>
-  `Firea Celeste Musk (${qty} botol) · ${id} · ${sumber}` + (q.diskaun ? ` · voucher ${q.voucher} -RM${q.diskaun}` : "");
+  `Firea Celeste Musk (${qty} botol) · ${id} · ${sumber}` + (q.set > 1 ? ` · ${q.pakej} botol x ${q.set} set` : "") + (q.diskaun ? ` · voucher ${q.voucher} -RM${q.diskaun}` : "");
 export function parseDesc(d) {
-  const m = String(d || "").match(/\((\d) botol\) · (FIR-[A-Z0-9-]+)(?: · ([a-z]+))?/);
+  const m = String(d || "").match(/\((\d+) botol\) · (FIR-[A-Z0-9-]+)(?: · ([a-z]+))?/);
+  const n = String(d || "").match(/(\d) botol x (\d+) set/);
   const v = String(d || "").match(/voucher (\S+) -RM(\d+)/);
-  return { qty: m ? Number(m[1]) : 0, id: m ? m[2] : "", sumber: m && m[3] || "", voucher: v ? v[1] : "", diskaun: v ? Number(v[2]) : 0 };
+  return { qty: m ? Number(m[1]) : 0, pakej: n ? Number(n[1]) : 0, set: n ? Number(n[2]) : 1, id: m ? m[2] : "", sumber: m && m[3] || "", voucher: v ? v[1] : "", diskaun: v ? Number(v[2]) : 0 };
 }
