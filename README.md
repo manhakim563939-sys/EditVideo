@@ -77,6 +77,6 @@ Enjin sama, tetapan dalam `skits/krt.py` dan `skits/krt.html`. Suara asal lewat 
 
 ## `output/pinjam_barang_dramatik.mp4`
 
-Skit "pinjam barang" (44s): buku hutang Janna naik sampai RM47.50, yang free cuma deodoran.
+Skit "pinjam barang" (43s): buku hutang Janna naik sampai RM47.50, yang free cuma deodoran.
 Enjin sama, tetapan dalam `skits/pjm.py` dan `skits/pjm.html`. Suara asal lewat 0.2 saat di awal hingga 0.64 saat
-di akhir, dibetulkan ikut klip. Bahagian senyap di 36.4-36.9 dan hujung klip (38.4 ke atas) dipotong.
+di akhir, dibetulkan ikut klip. Bahagian senyap di 34.5-34.7 dan 36.4-36.9 serta hujung klip (38.4 ke atas) dipotong.
