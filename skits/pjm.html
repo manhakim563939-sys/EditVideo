@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#buku{left:36px;top:84px;width:440px;padding:12px 24px 16px;border-radius:20px;border:6px solid #fff;color:#fff;background:#a61e2b;text-align:left}
+#buku p{font-size:36px;line-height:48px;white-space:nowrap}#rm{font-size:92px;line-height:102px;white-space:nowrap}#it{display:flex;gap:16px;height:62px}#it span{font-size:52px;line-height:62px}
+#res{left:120px;top:210px;width:840px;padding:44px 54px 40px;background:#fffef8;color:#1b1b1b;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#res h1{font-family:Marker;font-weight:400;font-size:66px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:18px;white-space:nowrap}
+#res p{font-size:64px;line-height:1.5;display:flex;justify-content:space-between;white-space:nowrap}
+#res #tt{border-top:7px dashed #1b1b1b;margin-top:14px;padding-top:10px;font-size:78px}#res #dd{color:#2b8a3e}
+#ok{left:90px;top:1190px;width:900px;text-align:center;white-space:nowrap;font-size:86px;line-height:1.6;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="buku" class="h"><p>📒 HUTANG JANNA</p><div id="rm">RM0.00</div><div id="it"><span id="i0">🖊️</span><span id="i1">🔌</span><span id="i2">☂️</span><span id="i3">🥤</span></div></div>
+  <div id="res" class="h"><h1>Resit Hutang Janna</h1><p id="r0"><span>🖊️ PEN</span><span>RM2.00</span></p><p id="r1"><span>🔌 CHARGER</span><span>RM25.50</span></p><p id="r2"><span>☂️ PAYUNG</span><span>RM15.00</span></p><p id="r3"><span>🥤 AIR</span><span>RM5.00</span></p><p id="dd"><span>🧴 DEODORAN</span><span>FREE ✨</span></p><p id="tt"><span>JUMLAH</span><span>RM47.50</span></p></div>
+  <div id="ok" class="h">BILA NAK BAYAR?! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("SAT, AKU CATAT 📝",V(2.55),O(3.70),{y:1430,size:140,from:up});
+word("PEN: LARI DARI RUMAH 🧳",O(6.58),O(7.34),{y:1430,size:102,from:up,color:"#fff"});
+word("CHARGER: MERANTAU 🚌",O(9.44),O(10.40),{y:1440,size:110,from:up,color:"#fff"});
+word("PAYUNG: TERBANG 🌪️",O(11.68),O(12.32),{y:1440,size:122,from:up,color:"#fff"});
+word("RM42.50 TU KECIL?! 😳",V(14.45),O(15.58)-.05,{y:1430,size:112,from:up});
+word("AIR PUN GHAIB 👻",V(20.95),O(21.70),{y:1430,size:145,from:up});
+word("DAH SELAMAT DIMINUM 😌",G.minum+.08,G.slam,{y:1440,size:106,from:big});
+word("RM47.50!! 💸",V(28.65),G.stare,{y:1430,size:180,from:big});
+word("*TELAN AIR LIUR* 😶",G.stare+.1,O(29.90)-.05,{y:1440,size:118,from:small,color:"#fff"});
+word("FREE!! ✨",V(33.80),G.take+.25,{y:1540,size:170,from:big});
+word("DEMI HIDUNG AKU 👃",V(35.72),O(36.38),{y:1440,size:126,from:up});
+word("SERIK DAH 🙅",V(38.05),E-.02,{y:1440,size:165,from:up});
+// running debt: [output time, amount after it]; amounts add up to the RM47.50 on Alia's list
+const K=[[V(7.05),2],[V(9.90),27.5],[V(13.30),42.5],[V(18.95),47.5]];
+show("#buku",O(5.45),O(27.2)+0,{x:-560},.25,"power3.out");
+tl.set("#buku",{visibility:"hidden"},G.minum);tl.set("#buku",{visibility:"visible"},G.slam);
+tl.set("#i0,#i1,#i2,#i3",{opacity:0},0);
+K.forEach(([t],i)=>{tl.fromTo("#i"+i,{scale:3,opacity:0},{scale:1,opacity:1,duration:.22,ease:"power3.in"},t);tl.fromTo("#buku",{scale:1.14},{scale:1,duration:.3,ease:"back.out(3)"},t)});
+show("#rays",V(33.80),O(34.50),{scale:.3,opacity:0},.35);
+show("#res",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r0","#r1","#r2","#r3","#dd","#tt"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.16},E+[.35,.6,.85,1.1,1.35,1.7][i]));
+tl.set("#ok",{visibility:"visible"},E+2.4);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-5,duration:.15,ease:"power3.in"},E+2.4);
+const cl=t=>Math.max(0,Math.min(1,t)),rays=$("#rays");
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.8*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+start(T=>{
+  let m=0;for(const [t,x] of K)if(T>=t)m+=(x-m)*cl((T-t)/.35);$("#rm").textContent="RM"+m.toFixed(2);
+  const q=at(530,1180,T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=1.5;rays.style.opacity=.6;
+  sparkles(T,V(33.80),O(34.50),q[0],q[1],380,14);
+  sparkles(T,G.minum,G.slam,540,800,560,12);
+  // the smell comes off Janna's shoulder in the foreground
+  if(T>=V(35.72)&&T<O(36.38)){const a=cl((T-V(35.72))/.2);haze(T,130,1000,a,3,420)}
+});
+</script>
+</body>
+</html>
