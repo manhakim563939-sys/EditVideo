@@ -87,4 +87,4 @@ Bunyi meme `m_*` dalam `SFX` diambil dari dua klip TikTok yang diberi pengguna; 
 Skit "perbentangan bos" (38.5s): slide cantik, tapi markah bos jatuh bila Janna angkat tangan.
 Enjin sama, tetapan dalam `skits/bos.py` dan `skits/bos.html`. Sari kata asal di atas, jadi `ROWS` bermula dari baris 166.
 Suara asal lewat 0.22 saat di awal hingga 0.66 saat di akhir, dibetulkan ikut klip.
-Bunyi meme `m_*` daripada klip yang diberi pengguna; failnya tidak disimpan di sini.
+Satu zoom bagi kebanyakan babak. Semua bunyi lawak (`m_*`) dipotong daripada dua klip rujukan pengguna; failnya tidak disimpan di sini.
