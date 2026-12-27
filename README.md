@@ -112,3 +112,8 @@ Potongan suara dan bibir sama dengan `doktor_01_dramatik.mp4`; tetapan dalam `sk
 
 Skit "gelap, letrik terputus" (46.1s): meter lampu, kucing gigit wayar, mod kucing dengan radar, hidung 8K, "Emotional Damage", Kuasa Wangi 9000, padanan bau, dan hantu yang nak deodoran.
 Suara digerakkan 0.15 hingga 0.42s lebih awal ikut klip supaya padan dengan bibir. Ayat "aik, bau wangi" tiada suara dalam video asal, jadi ia dibawa oleh kapsyen dan bunyi. Tetapan dalam `skits/glp.py` dan `skits/glp.html`.
+
+## `output/rekod_dulu_lawak.mp4`
+
+Skit "rekod dulu baru makan" (36.0s): meter suhu burger jatuh dari 90°C ke -62°C, Polis Content, burger sampai ke langit, "Ketiak: The Movie", tahun 2085, pengesan tipu, dan kucing yang makan burger tu.
+Suara dalam video asal makin lambat daripada bibir (0.20s di awal, 0.57s di hujung), jadi setiap klip digerakkan ikut kadar itu. Tetapan dalam `skits/rkd.py` dan `skits/rkd.html`.

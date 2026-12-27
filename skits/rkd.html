@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:400px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#c92a2a}
+#mar p{font-size:36px;line-height:48px;white-space:nowrap}#mk{font-size:88px;line-height:102px;white-space:nowrap}
+.bar{height:26px;border-radius:13px;background:rgba(0,0,0,.4);overflow:hidden}.bar i{display:block;height:26px;background:#fff}
+#hud{left:0;top:0;width:1080px;height:1920px;color:#fff}#hud b{position:absolute;font-weight:400;white-space:nowrap;text-shadow:0 0 14px #000;font-size:64px}
+#hud i{position:absolute;width:110px;height:110px;border:9px solid #fff}
+#alt{right:36px;top:84px;width:460px;padding:12px 24px 14px;border-radius:20px;border:6px solid #fff;color:#fff;background:#1864ab;text-align:right;white-space:nowrap}#alt p{font-size:36px;line-height:48px}#al{font-size:88px;line-height:102px}
+.lab{padding:6px 30px;font-size:62px;line-height:92px;white-space:nowrap;color:#fff;border-radius:18px}
+#box{border:10px solid #ff3b30;border-radius:18px;width:320px;height:320px}
+#lie{left:90px;top:84px;width:900px;padding:18px 34px 30px;background:rgba(0,0,0,.76);border:7px solid #fff;border-radius:22px;color:#fff;font-size:60px;line-height:86px}#lie p{display:flex;justify-content:space-between;white-space:nowrap}#lie i{background:#ff3b30}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:56px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:76px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#car #r1{color:#2b8a3e}#car #r2{color:#d81e2c}
+#ok{left:60px;top:1100px;width:960px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>🍔 SUHU BURGER</p><div id="mk">90°C</div><div class="bar"><i id="mb"></i></div></div>
+  <div id="hud" class="h"><i style="left:50px;top:350px;border-right:0;border-bottom:0"></i><i style="right:50px;top:350px;border-left:0;border-bottom:0"></i><i style="left:50px;bottom:90px;border-right:0;border-top:0"></i><i style="right:50px;bottom:90px;border-left:0;border-top:0"></i><b id="tk" style="right:90px;top:120px"></b></div>
+  <div id="alt" class="h"><p>📐 TINGGI BURGER</p><div id="al">1 M</div></div>
+  <div id="box" class="h"></div><div id="bl" class="lab h" style="background:#c92a2a">KETIAK 99% ⚠️</div>
+  <div id="qa" class="lab h" style="left:560px;top:1080px;background:#2f9e44">🅰️ BURGER</div><div id="qb" class="lab h" style="left:200px;top:640px;background:#1864ab">🅱️ DEODORAN</div>
+  <div id="lie" class="h"><p><span>🤥 PENGESAN TIPU</span><span id="ln">0%</span></p><div class="bar"><i id="lb"></i></div></div>
+  <div id="car" class="h"><h1>Laporan Content</h1><p id="r1"><span>📸 GAMBAR</span><span>1,204</span></p><p id="r2"><span>🍔 GIGITAN</span><span>0 ❌</span></p><p id="r3"><span>❤️ LIKE</span><span>3 😭</span></p></div>
+  <div id="ok" class="h">KUCING JE YANG KENYANG! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("LAPAR TAHAP NAGA 🐉",.25,G.buka-.02,{y:1500,size:120,from:big});
+word("AKHIRNYAAA... 🤤",G.buka+.05,G.c1-.02,{y:1500,size:135,from:up,color:"#fff"});
+word("JANGAN!!! ✋",G.c1+.05,O(4.06),{y:1500,size:165,from:big,color:"#ff5a3c",shake:1});
+word("CONTENT DULU! 📱",O(4.12),G.polis-.02,{y:1500,size:130,from:big});
+word("POLIS CONTENT 🚨",G.polis+.08,G.fon-.02,{y:1500,size:132,from:big});
+word("CARI ANGLE... 📸",G.fon+.05,G.c2-.02,{y:1540,size:130,from:up,color:"#fff"});
+word("ANGKAT TINGGI SIKIT ☝️",O(7.95),O(10.00)-.03,{y:1500,size:104,from:big});
+word("TINGGI LAGI! 👆",G.c3+.05,G.c4-.03,{y:1500,size:135,from:big});
+word("LAGI! LAGI! LAGI!!",O(11.90),G.langit-.03,{y:1500,size:130,from:big,shake:1});
+word("KAPAL TERBANG TERKEJUT ✈️",G.langit+.1,G.tengok-.02,{y:1540,size:92,from:big});
+word("EH... KEJAP 🤨",O(13.60),O(14.70)-.02,{y:1540,size:140,from:up,color:"#fff"});
+word("CUT!!! 🎬",G.renung+.5,O(17.06),{y:1540,size:190,from:big,color:"#ff5a3c",shake:1});
+word("KETIAK MASUK FRAME!",O(17.12),G.wayang-.02,{y:1540,size:112,from:big});
+word("KETIAK: THE MOVIE 🍿",G.wayang+.08,G.c6-.02,{y:1500,size:112,from:big,color:"#c8f04a"});
+word("DAH SEJUK NI... 😞",O(19.12),G.ais-.02,{y:1500,size:128,from:up,color:"#fff"});
+word("BURGER KUTUB UTARA 🐧",G.ais+.08,G.c7-.02,{y:1500,size:104,from:big,color:"#9be7ff"});
+word("PERUT: GRRRRR 🦁",O(20.20),O(21.16),{y:1500,size:128,from:big,shake:1});
+word("BILA BOLEH MAKAN?! 😭",O(21.24),G.rangka-.02,{y:1500,size:106,from:big});
+word("TAHUN 2085... 💀",G.rangka+.08,G.c8-.02,{y:1500,size:135,from:big,color:"#fff"});
+word("PAKAI NI DULU 🧴",O(22.76),G.pilih-.02,{y:1540,size:128,from:big});
+word("PILIH SATU!! ⏰",G.pilih+.05,G.pilih+1.58,{y:1540,size:150,from:big});
+word("TAK ADIL WEH 😭",G.pilih+1.62,G.c9-.02,{y:1540,size:135,from:big});
+word("LAST KE-47 😌",O(25.50),O(27.06),{y:1540,size:150,from:big});
+word("AKU JANJI!! 🤞",O(27.14),G.kucing-.03,{y:1540,size:150,from:big});
+word("TERIMA KASIH TUNGGU 😋",G.kucing+.15,E,{y:1500,size:102,from:big});
+// how the burger cools: [output time, degrees]
+const K=[[0,90],[G.c1,88],[G.polis,70],[G.fon,65],[G.c2,42],[G.c4,30],[G.tengok,18],[G.c5,8],[G.c6,2],[G.ais,0],[G.ais+.4,-40],[G.rangka,-62]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=cl((T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return -62};
+show("#mar",G.buka,O(22.24),{x:-560},.25,"power3.out");
+[[G.langit,G.tengok],[G.wayang,G.c6],[O(19.10),G.ais]].forEach(([a,b])=>{tl.set("#mar",{visibility:"hidden"},a);tl.set("#mar",{visibility:"visible"},b)});
+tl.fromTo("#mar",{scale:1.25},{scale:1,duration:.3,ease:"back.out(3)"},G.ais+.4);
+show("#hud",G.fon,G.c2);
+show("#alt",G.c3,G.tengok,{x:560},.2,"power3.out");tl.set("#alt",{top:1230},G.langit);
+show("#box",O(13.95),O(14.70)-.02,{scale:1.8,opacity:0},.15,"power3.out");show("#bl",O(14.15),O(14.70)-.02,{scale:.3,opacity:0},.15);
+show("#qa",G.pilih+.12,G.c9,{scale:.2,opacity:0},.2);show("#qb",G.pilih+.4,G.c9,{scale:.2,opacity:0},.2);
+show("#lie",O(25.60),G.kucing-.02,{y:-500},.25,"power3.out");
+show("#rays",G.buka,G.c1,{scale:.3,opacity:0},.3);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const rays=$("#rays"),box=$("#box"),bl=$("#bl");
+start(T=>{
+  const v=val(T);$("#mk").textContent=Math.round(v)+"°C"+(v<=0?" 🥶":v>60?" 🔥":"");$("#mb").style.width=cl((v+62)/152)*100+"%";$("#mar").style.background=v>50?"#c92a2a":v>10?"#d9780a":"#1c7ed6";
+  $("#tk").textContent="🔴 TAKE "+Math.round(1+46*cl((T-G.fon)/(G.c2-G.fon-.15)));
+  // white shutter blink on every take
+  if(T>=G.fon&&T<G.c2){const u=(T-G.fon-.02)%.3;if(u<.07){cx.fillStyle="rgba(255,255,255,.22)";cx.fillRect(0,0,1080,1920)}}
+  const a=T<G.c4?1+cl((T-G.c3)/.7)*14:15+Math.pow(cl((T-G.c4)/(G.langit-G.c4)),2)*813;$("#al").textContent=T>=G.langit?"10,000 M ✈️":Math.round(a)+" M";$("#al").style.fontSize=T>=G.langit?"72px":"88px";
+  rays.style.left="540px";rays.style.top="960px";rays.style.rotate=T*30+"deg";rays.style.scale=1.7;rays.style.opacity=.42;
+  if(T>=O(13.7)&&T<O(14.70)){const p=at(190,1270,T);haze(T,p[0],p[1],cl((T-O(13.7))/.2),3,420)}
+  const p=at(190,1180,T);box.style.left=Math.max(14,p[0]-160)+"px";box.style.top=p[1]-160+"px";bl.style.left="30px";bl.style.top=p[1]+180+"px";
+  sparkles(T,G.buka+.1,G.c1,540,960,480,14);
+  // the snow starts once the burger is frozen
+  if(T>=G.ais&&T<G.c7){cx.fillStyle="rgba(255,255,255,.9)";for(let i=0;i<70;i++){const y=(rnd(i)*1920+T*(260+300*rnd(i+2)))%1920,x=1080*rnd(i+5)+40*Math.sin(T*3+i);cx.beginPath();cx.arc(x,y,5+9*rnd(i+8),0,7);cx.fill()}}
+  // the quiz jumps between both answers and never settles
+  if(T>=G.pilih&&T<G.c9){const s=Math.floor((T-G.pilih)/.2)%2;$("#qa").style.outline=s?"10px solid #ffe14d":"none";$("#qb").style.outline=s?"none":"10px solid #ffe14d"}
+  const l=T<O(27.14)?12+50*cl((T-O(25.8))/1.2)+4*Math.sin(T*23):62+938*cl((T-O(27.14))/.8);$("#ln").textContent=Math.round(l)+"%";$("#lb").style.width=Math.min(100,l)+"%";
+});
+</script>
+</body>
+</html>
