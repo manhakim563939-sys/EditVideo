@@ -28,7 +28,7 @@
 <script>
 const G=P.seg;
 word("BOS GARANG MODE ON 😤",O(5.32),O(5.90),{y:1440,size:116,from:big,color:"#fff"});
-word("MULA... 🎬",O(6.98),O(7.55),{y:1440,size:160,from:up});
+word("MULA... 🎬",O(7.38),O(8.00),{y:1440,size:160,from:up});
 word("CEPAT SIKIT!! ⏰",O(10.70),O(11.22)-.03,{y:1440,size:150,from:big});
 word("TANGAN DIANGKAT... 😨",O(14.55),O(15.30),{y:1440,size:122,from:up});
 word("POKOK PUN PENGSAN 🥀",G.bau+.1,G.c9,{y:1440,size:122,from:big,color:"#fff"});
@@ -46,7 +46,7 @@ word("PERBENTANGAN LULUS 👏",G.tepuk+.1,E,{y:1450,size:112,from:big});
 // boss's score: [output time, value]
 const K=[[O(10.7),100],[O(11.2),80],[O(14.6),80],[O(15.3),30],[G.bau+.5,30],[G.bau+.85,0],[O(24.4),0],[O(25.3),-100],[O(25.45),-999],[V(29.20),-999],[V(29.20)+.7,100]];
 const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 100};
-show("#mar",O(10.22)+.1,G.tepuk,{x:-560},.25,"power3.out");
+show("#mar",O(10.24)+.1,G.tepuk,{x:-560},.25,"power3.out");
 tl.set("#mar",{visibility:"hidden"},O(27.50));tl.set("#mar",{visibility:"visible"},O(28.05));tl.set("#mar",{visibility:"hidden"},O(30.74));tl.set("#mar",{visibility:"visible"},O(31.50));
 [O(11.2),G.bau+.85,O(25.3),V(29.20)+.7].forEach(t=>tl.fromTo("#mar",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
 show("#rays",O(28.70),O(29.98),{scale:.3,opacity:0},.35);
