@@ -88,3 +88,10 @@ Skit "perbentangan bos" (37.4s): slide cantik, tapi markah bos jatuh bila Janna 
 Enjin sama, tetapan dalam `skits/bos.py` dan `skits/bos.html`. Sari kata asal di atas, jadi `ROWS` bermula dari baris 166.
 Suara asal lewat 0.22 saat di awal hingga 0.66 saat di akhir, dibetulkan ikut klip.
 Satu zoom bagi kebanyakan babak. Semua bunyi lawak (`m_*`) dipotong daripada dua klip rujukan pengguna; failnya tidak disimpan di sini.
+
+## `output/interview_kerja_dramatik.mp4`
+
+Skit "interview kerja" (44.1s): calon hampir sempurna, sampai Janna tunjuk cara angkat trofi.
+Enjin sama, tetapan dalam `skits/itv.py` dan `skits/itv.html`. `ROWS` boleh jadi fungsi masa: di sini potongan atas dibuka semula semasa trofi diangkat, sebab tiada sari kata pada saat itu.
+Suara asal lewat 0.21 saat di awal hingga 0.48 saat di akhir, dibetulkan ikut klip (babak kertas GAGAL dianggarkan, mulut terlindung).
+Bunyi lawak (`m_*`) dipotong daripada klip rujukan pengguna; failnya tidak disimpan di sini.

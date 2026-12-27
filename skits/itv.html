@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:440px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#mar p{font-size:34px;line-height:48px;white-space:nowrap}#mk{font-size:92px;line-height:102px;white-space:nowrap}
+#bar{height:22px;border-radius:11px;background:rgba(0,0,0,.35);overflow:hidden}#bar i{display:block;height:22px;background:#fff}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:52px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:80px;line-height:1.6;display:flex;justify-content:space-between;white-space:nowrap}#car #r3{color:#2b8a3e}
+#ok{left:70px;top:1100px;width:940px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+#cap{left:130px;top:1040px;width:700px;text-align:center;white-space:nowrap;font-size:170px;line-height:1.25;color:#e01b2b;border:16px solid #e01b2b;border-radius:28px;background:rgba(255,255,255,.93)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>💼 PELUANG DITERIMA</p><div id="mk">50%</div><div id="bar"><i></i></div></div>
+  <div id="cap" class="h">GAGAL</div>
+  <div id="car" class="h"><h1>Slip Keputusan Interview</h1><p id="r1"><span>💪 RAJIN & JUJUR</span><span>✅</span></p><p id="r2"><span>🤝 KERJA TEAM</span><span>✅</span></p><p id="r3"><span>🧴 DEODORAN</span><span>✅</span></p></div>
+  <div id="ok" class="h">BARU LULUS INTERVIEW! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("INTERVIEW BERMULA 💼",.25,O(2.10),{y:1440,size:118,from:up,color:"#fff"});
+word("RAJIN ✅",V(4.28),V(5.16),{y:1440,size:155,from:small});
+word("JUJUR ✅",V(5.22),V(5.76),{y:1440,size:155,from:small});
+word("TEAM PLAYER ✅",V(6.62),O(7.06)-.03,{y:1440,size:140,from:small});
+word("KELEMAHAN? 🤨",O(7.82),O(9.20)-.04,{y:1440,size:145,from:big,color:"#fff"});
+word("TERLALU SEMPURNA 💅",O(10.80),O(12.10)-.04,{y:1440,size:122,from:up});
+word("SOALAN MAUT... 💀",O(12.45),V(13.90),{y:1440,size:135,from:big,color:"#ff5a3c"});
+word("ANUGERAH CEMERLANG 🏆",V(16.30),O(16.92),{y:1440,size:108,from:up});
+word("APA AWAK BUAT?! 👀",O(16.98),O(18.34)-.04,{y:1440,size:125,from:big});
+word("SENYUM... 😁",O(20.05),O(20.95),{y:1440,size:155,from:small});
+word("TINGGI-TINGGI!! 🏆",V(22.20),O(23.56)-.03,{y:1440,size:132,from:big});
+word("PEKERJA TERBAIK 👑",G.pentas+.06,O(24.30)-.02,{y:1440,size:125,from:big});
+word("ATAS MEJA TERUS 😭",O(24.32),G.hid,{y:1180,size:125,from:big,color:"#fff"});
+word("SATU DEWAN TUTUP HIDUNG 🤢",G.hid+.06,G.c7-.02,{y:1440,size:94,from:big,color:"#c8f04a"});
+word("SALAH APA?? 😭",O(28.14),O(29.12)-.02,{y:1440,size:145,from:up,color:"#fff"});
+word("FLASHBACK... 📼",O(31.60),O(32.80)-.02,{y:1440,size:145,from:small,color:"#fff"});
+word("BAU SAMPAI SEKARANG ☣️",O(34.26),O(35.20)-.02,{y:1440,size:106,from:big,color:"#c8f04a"});
+word("PENYELAMAT ✨",O(35.80),O(36.50)-.03,{y:1480,size:150,from:big});
+word("MINGGU DEPAN 📅",V(37.60),V(38.44),{y:1440,size:135,from:up});
+word("PAKAI INI DULU! 🧴",O(39.02),O(39.86)-.03,{y:1330,size:128,from:big});
+word("HARI PERTAMA KERJA 🎉",G.kerja+.08,E,{y:1440,size:112,from:big});
+// chance of getting the job: [output time, value]
+const K=[[V(4.28),50],[V(4.28)+.3,65],[V(5.22),65],[V(5.22)+.3,80],[V(6.62),80],[V(6.62)+.3,95],[O(10.80),95],[O(11.2),99],[V(26.80),99],[V(27.15),-999],[O(35.80),-999],[O(35.80)+.5,60],[V(37.20),60],[V(37.60),100]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 100};
+show("#mar",O(3.18)+.1,G.kerja,{x:-560},.25,"power3.out");
+[[O(18.34),G.c7],[O(31.55),O(32.80)]].forEach(([a,b])=>{tl.set("#mar",{visibility:"hidden"},a);tl.set("#mar",{visibility:"visible"},b)});
+[V(4.28)+.3,V(5.22)+.3,V(6.62)+.3,O(11.2),V(27.15),O(35.80)+.5,V(37.60)].forEach(t=>tl.fromTo("#mar",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
+tl.set("#cap",{visibility:"visible"},V(26.86));tl.fromTo("#cap",{scale:2.8,opacity:0,rotation:-24},{scale:1,opacity:1,rotation:-7,duration:.14,ease:"power3.in"},V(26.86)-.04);tl.set("#cap",{visibility:"hidden"},O(27.36)-.01);
+show("#rays",O(35.72),O(36.50)-.02,{scale:.3,opacity:0},.3);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const cl=t=>Math.max(0,Math.min(1,t)),rays=$("#rays"),mar=$("#mar");
+start(T=>{
+  const v=val(T);$("#mk").textContent=Math.round(v)+"%";$("#bar i").style.width=Math.max(0,v)+"%";mar.style.background=v>85?"#2f9e44":v>45?"#e8a400":"#c92a2a";
+  if(T>=G.meja&&T<G.hid)haze(T,375,800,cl((T-G.meja)/.25),3,330);
+  if(T>=G.hid&&T<G.c7)haze(T,540,900,.8,9,620);
+  if(T>=O(34.26)&&T<O(35.20))haze(T,860,1250,cl((T-O(34.26))/.25),3,520);
+  const q=at(820,1200,T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=1.6;rays.style.opacity=.55;
+  sparkles(T,O(35.80),O(36.50)-.02,q[0],q[1],400,14);
+  const s=at(620,560,T);sparkles(T,O(20.05),O(20.95),s[0],s[1],420,10);
+  sparkles(T,G.pentas,O(24.30)-.02,300,300,380,12);sparkles(T,G.kerja,E,540,800,560,14);
+});
+</script>
+</body>
+</html>

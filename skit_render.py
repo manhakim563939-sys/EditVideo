@@ -83,7 +83,7 @@ def window(T):
         old = np.array([p[1] * (1 + p[4] * (t0 - p[0])), p[2], p[3]], float)
         now = old + (now - old) * ez((O(t) - O(t0)) / SNAP)
     z, cx, cy = now
-    top, bot = S.ROWS
+    top, bot = S.ROWS(t) if callable(S.ROWS) else S.ROWS
     z = max(z, H / (bot - top))
     return z, min(max(cx - W / z / 2, 0), W - W / z), min(max(cy - H / z / 2, top), bot - H / z)
 
