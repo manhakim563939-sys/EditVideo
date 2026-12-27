@@ -95,3 +95,10 @@ Skit "interview kerja" (44.1s): calon hampir sempurna, sampai Janna tunjuk cara 
 Enjin sama, tetapan dalam `skits/itv.py` dan `skits/itv.html`. `ROWS` boleh jadi fungsi masa: di sini potongan atas dibuka semula semasa trofi diangkat, sebab tiada sari kata pada saat itu.
 Suara asal lewat 0.21 saat di awal hingga 0.48 saat di akhir, dibetulkan ikut klip (babak kertas GAGAL dianggarkan, mulut terlindung).
 Bunyi lawak (`m_*`) dipotong daripada klip rujukan pengguna; failnya tidak disimpan di sini.
+
+## `output/doktor_01_dramatik.mp4`
+
+Skit "doktor 01" (33.4s): kawan-kawan Janna semua jauh, doktor jumpa puncanya bila dia angkat tangan.
+Enjin sama, tetapan dalam `skits/dok.py` dan `skits/dok.html`. `ROWS` dibuka penuh pada 18.32-18.80 sebab kamera dekat dengan muka dan tiada sari kata.
+Suara asal lewat 0.20 saat di awal hingga 0.49 saat di akhir, dibetulkan ikut klip (beberapa klip pendek dianggar ikut arah aliran).
+Bunyi lawak (`m_*`) dipotong daripada klip rujukan pengguna; failnya tidak disimpan di sini.

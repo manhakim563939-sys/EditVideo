@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:440px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#mar p{font-size:36px;line-height:48px;white-space:nowrap}#mk{font-size:88px;line-height:102px;white-space:nowrap}
+#bar{height:22px;border-radius:11px;background:rgba(0,0,0,.35);overflow:hidden}#bar i{display:block;height:22px;background:#fff}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:56px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:76px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#car #r1{color:#2b8a3e}#car #r3{color:#d81e2c}
+#ok{left:70px;top:1100px;width:940px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>📏 JARAK KAWAN</p><div id="mk">5 M</div><div id="bar"><i></i></div></div>
+  <div id="car" class="h"><h1>Preskripsi Doktor</h1><p id="r1"><span>🧴 2 KALI SEHARI</span><span>✅</span></p><p id="r2"><span>🚿 LEPAS MANDI</span><span>✅</span></p><p id="r3"><span>😋 DIMAKAN</span><span>❌</span></p></div>
+  <div id="ok" class="h">KAWAN DAH RAPAT BALIK! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("KLINIK DOKTOR ALIA 🩺",.15,O(1.24),{y:1440,size:112,from:up,color:"#fff"});
+word("SAKIT APA? 🤔",O(1.30),O(2.36),{y:1440,size:150,from:big});
+word("SEMUA JAUH... 💔",O(4.56),O(5.62)-.03,{y:1440,size:140,from:up,color:"#fff"});
+word("JAUH MACAM MANA? 🤨",O(6.06),O(7.06)-.04,{y:1440,size:118,from:big});
+word("DUDUK 🪑",V(7.66),O(7.76),{y:1440,size:155,from:small});
+word("DEPA CABUT!! 🏃",O(7.82),O(8.60)-.03,{y:1440,size:135,from:big});
+word("DUDUK JAUH-JAUH 😢",O(9.52),O(10.88)-.04,{y:1440,size:122,from:up});
+word("AAAA... 😮",O(12.14),G.c7-.03,{y:1440,size:165,from:big});
+word("ANGKAT TANGAN! 🙋",O(13.86),O(14.80)-.02,{y:1440,size:128,from:big});
+word("POWER UP!! ⚡",O(14.96),O(15.78),{y:1440,size:150,from:big,color:"#fff"});
+word("ALAMAK... ☢️",G.sisi+.05,G.bau-.02,{y:1150,size:150,from:big,color:"#c8f04a",shake:1});
+word("*SNIFF*",O(16.24),O(16.80),{y:1440,size:145,from:up,color:"#fff"});
+word("BAU APA NI?! 🤢",O(16.90),G.hazmat-.02,{y:1440,size:140,from:big,color:"#c8f04a",shake:1});
+word("KOD KECEMASAN! 🚨",G.hazmat+.05,G.tulis-.02,{y:1440,size:125,from:big,color:"#ff5a3c",shake:1});
+word("TULIS CEPAT... ✍️",G.tulis+.03,G.c8-.02,{y:1440,size:135,from:up,color:"#fff"});
+word("DAH TAHU DAH! 💡",O(19.78),O(21.00)-.04,{y:1440,size:135,from:big});
+word("TERUK KE? 😰",O(21.96),O(22.40)-.02,{y:1440,size:150,from:up,color:"#fff"});
+word("UBATNYA ✨",O(22.80),O(23.90),{y:1440,size:165,from:big});
+word("2X SEHARI 🕐",V(24.70),V(25.60),{y:1440,size:145,from:small});
+word("LEPAS MANDI 🚿",V(25.68),O(26.46)-.03,{y:1440,size:140,from:small});
+word("NAK MAKAN?? 😳",O(26.86),O(27.88)-.03,{y:1560,size:140,from:big});
+word("SAPU KAT KETIAK! 😭",O(28.46),O(29.12)-.02,{y:1540,size:118,from:big});
+word("KAWAN DATANG BALIK 🥰",G.peluk+.08,E,{y:1480,size:108,from:big});
+// how far the friends stay: [output time, metres]
+const K=[[O(4.5),5],[O(5.0),50],[O(7.8),50],[O(8.2),100],[O(9.5),100],[O(9.9),500],[G.sisi,500],[G.sisi+.6,999000],[O(25.46),999000],[O(25.46)+.7,0]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 0};
+show("#mar",O(3.90),G.peluk,{x:-560},.25,"power3.out");
+[[O(14.80),G.sisi+.02],[O(8.60),O(9.47)],[G.bau,O(23.90)]].forEach(([a,b])=>{tl.set("#mar",{visibility:"hidden"},a);tl.set("#mar",{visibility:"visible"},b)});
+[O(5.0),O(8.2),O(9.9),G.sisi+.6,O(25.46)+.7].forEach(t=>tl.fromTo("#mar",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
+show("#rays",O(22.76),O(23.72),{scale:.3,opacity:0},.3);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const cl=t=>Math.max(0,Math.min(1,t)),rays=$("#rays"),mar=$("#mar");
+start(T=>{
+  const v=val(T);$("#mk").textContent=v>=1000?Math.round(v/1000)+" KM":Math.round(v)+" M";$("#bar i").style.width=Math.max(4,Math.min(100,v/5))+"%";mar.style.background=v<20?"#2f9e44":v<200?"#e8a400":"#c92a2a";
+  if(T>=O(15.45)&&T<G.sisi){const p=at(290,1110,T);haze(T,p[0],p[1],cl((T-O(15.45))/.2),3,300)}
+  if(T>=G.sisi&&T<G.bau){const p=at(420,1080,T);haze(T,p[0],p[1],1,4,420)}
+  if(T>=G.bau&&T<G.hazmat)haze(T,880,1250,cl((T-G.bau)/.3),3,560);
+  const t=T-O(22.72),B=[[0,330,590],[.18,225,680],[.38,215,1040],[.88,240,1000]];let q=[240,1000];for(let i=1;i<4;i++)if(t<B[i][0]){const u=cl((t-B[i-1][0])/(B[i][0]-B[i-1][0]));q=[1,2].map(k=>B[i-1][k]+u*(B[i][k]-B[i-1][k]));break}q=at(q[0],q[1],T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=1.6;rays.style.opacity=.5;
+  sparkles(T,O(22.80),O(23.72),q[0],q[1],380,14);
+  sparkles(T,G.peluk,E,540,800,560,14);
+});
+</script>
+</body>
+</html>
