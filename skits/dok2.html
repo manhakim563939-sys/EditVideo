@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:440px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#mar p{font-size:36px;line-height:48px;white-space:nowrap}#mk{font-size:88px;line-height:102px;white-space:nowrap}
+#bar{height:22px;border-radius:11px;background:rgba(0,0,0,.35);overflow:hidden}#bar i{display:block;height:22px;background:#fff}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:56px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:76px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#car #r1{color:#2b8a3e}#car #r3{color:#d81e2c}
+#ok{left:70px;top:1100px;width:940px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+#scan{width:300px;height:240px;border:9px solid #35e06a;border-radius:18px;transform-origin:0 0}
+#scan b{position:absolute;left:0;right:0;height:8px;background:currentColor;box-shadow:0 0 26px 6px currentColor}
+#lab{padding:4px 26px;font-size:58px;line-height:84px;white-space:nowrap;color:#fff;border-radius:16px}
+#lalat{font-size:150px;line-height:150px;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px #fff)}
+#saul{left:0;top:1180px;width:1080px;text-align:center;color:#ffe14d;text-shadow:0 8px 0 #000,0 0 30px #000}#saul i{display:block;font-family:Marker;font-style:normal;font-size:112px;line-height:130px}#saul b{display:block;font-size:210px;line-height:230px;font-weight:400;color:#fff}
+#dx{left:110px;top:1230px;width:860px;padding:26px 40px 30px;background:#fffef8;color:#1b1b1b;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.6);text-align:center;white-space:nowrap}#dx p{font-size:52px;line-height:70px}#dx b{display:block;font-weight:400;font-size:98px;line-height:134px;color:#d81e2c}
+#loot{left:170px;top:1500px;width:740px;padding:12px 0 18px;text-align:center;white-space:nowrap;border:8px solid #ffd84a;border-radius:24px;background:linear-gradient(#5a1fa8,#2b0b5e);color:#fff;box-shadow:0 0 60px #b06bff}#loot p{font-size:46px;line-height:62px;color:#ffd84a}#loot b{display:block;font-weight:400;font-size:104px;line-height:120px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>📏 JARAK KAWAN</p><div id="mk">5 M</div><div id="bar"><i></i></div></div>
+  <div id="scan" class="h"><b></b></div><div id="lab" class="h"></div><div id="lalat" class="h">🪰</div>
+  <div id="saul" class="h"><i>Better Call</i><b>DEODORAN</b></div>
+  <div id="dx" class="h"><p>🩺 DIAGNOSIS DOKTOR</p><b>KETIAK NUKLEAR ☢️</b><p>Kawan yang tinggal: 0 orang</p></div>
+  <div id="loot" class="h"><p>⭐ ITEM LEGENDARY ⭐</p><b>+999 WANGI</b></div>
+  <div id="car" class="h"><h1>Preskripsi Doktor</h1><p id="r1"><span>🧴 2 KALI SEHARI</span><span>✅</span></p><p id="r2"><span>🚿 LEPAS MANDI</span><span>✅</span></p><p id="r3"><span>😋 DIMAKAN</span><span>❌</span></p></div>
+  <div id="ok" class="h">PESAKIT SETERUSNYA!! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("KLINIK DOKTOR ALIA 🩺",.15,O(1.24),{y:1440,size:112,from:up,color:"#fff"});
+word("SAKIT APA? 🤔",O(1.30),O(2.36),{y:1440,size:150,from:big});
+word("SEMUA JAUH... 💔",O(4.56),O(5.62)-.03,{y:1440,size:140,from:up,color:"#fff"});
+word("JAUH MACAM MANA? 🤨",O(6.06),O(7.06)-.04,{y:1440,size:118,from:big});
+word("DUDUK 🪑",V(7.66),O(7.76),{y:1440,size:155,from:small});
+word("DEPA CABUT!! 🏃",O(7.82),O(8.60)-.03,{y:1440,size:135,from:big});
+word("PINDAH KE BULAN 🌝",O(10.02),O(10.88)-.04,{y:1440,size:118,from:big});
+word("AAAA... 😮",O(12.14),G.c7-.03,{y:1560,size:155,from:big});
+word("KETIAK PULA! 🙋",O(13.86),O(14.80)-.02,{y:1440,size:135,from:big});
+word("AY-AY-AY-AYYY!! 🗿",G.angkat+.05,G.sisi-.02,{y:1440,size:128,from:big,shake:1});
+word("LALAT PUN K.O 💀",G.sisi+.82,G.bau-.02,{y:1230,size:128,from:big,color:"#c8f04a"});
+word("*SNIFF SNIFF*",O(16.24),O(16.84),{y:1440,size:130,from:up,color:"#fff"});
+word("BAU APA NI?! 🤢",O(16.90),G.beku-.02,{y:1440,size:140,from:big,color:"#c8f04a",shake:1});
+word("5 MINIT KEMUDIAN... 🚨",G.hazmat+.05,G.tulis-.02,{y:1440,size:112,from:big,color:"#fff"});
+word("TULIS CEPAT... ✍️",G.tulis+.03,G.c8-.02,{y:1440,size:135,from:up,color:"#fff"});
+word("TERUK KE? 😰",O(21.96),O(22.40)-.02,{y:1440,size:150,from:up,color:"#fff"});
+word("2X SEHARI 🕐",V(24.70),V(25.60),{y:1440,size:145,from:small});
+word("LEPAS MANDI 🚿",V(25.68),O(26.46)-.03,{y:1440,size:140,from:small});
+word("NAK MAKAN?? 😳",O(26.60),O(26.96),{y:1560,size:140,from:big});
+word("MENU HARI INI 🍽️",O(27.02),V(27.94),{y:1440,size:135,from:big});
+word("BUKAN MAKAN!! ❌",V(27.98),O(28.40),{y:1540,size:135,from:big,color:"#ff5a3c",shake:1});
+word("SAPU KAT KETIAK! 😭",O(28.46),O(29.12)-.02,{y:1540,size:118,from:big});
+word("KAWAN ON THE WAY 🏃",G.serbu+.06,G.peluk-.02,{y:1440,size:112,from:big});
+word("RAPAT BALIK 🥰",G.peluk+.08,G.twist,{y:1480,size:140,from:big});
+word("EH?!",G.twist+.05,G.twist+.55,{y:1400,size:260,from:big,color:"#fff",shake:1});
+word("BAU SIAPA PULA?! 😨",G.twist+.6,E,{y:1600,size:116,from:big,color:"#c8f04a",shake:1});
+// how far the friends stay: [output time, metres]
+const K=[[O(4.5),5],[O(5.0),50],[O(7.8),50],[O(8.2),100],[O(9.98),100],[O(10.4),384400000],[O(25.46),384400000],[O(25.46)+.7,0]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 0};
+show("#mar",O(3.90),O(26.98),{x:-560},.25,"power3.out");
+[[O(14.80),G.sisi+.02],[O(8.60),O(9.47)],[G.bau,O(23.90)]].forEach(([a,b])=>{tl.set("#mar",{visibility:"hidden"},a);tl.set("#mar",{visibility:"visible"},b)});
+[O(5.0),O(8.2),O(10.4),G.sisi+.3,O(25.46)+.7].forEach(t=>tl.fromTo("#mar",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
+show("#saul",G.beku+.25,G.hazmat,{scale:2.2,opacity:0},.18,"power3.in");
+show("#dx",O(19.80),O(21.00)-.03,{y:700,rot:-2},.25);tl.fromTo("#dx b",{scale:2,opacity:0},{scale:1,opacity:1,duration:.15,ease:"power3.in"},O(19.80)+.3);
+show("#loot",O(22.92),O(23.90),{scale:.2,opacity:0},.25);
+show("#rays",O(22.76),O(23.72),{scale:.3,opacity:0},.3);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const cl=t=>Math.max(0,Math.min(1,t)),rays=$("#rays"),mar=$("#mar");
+start(T=>{
+  const v=val(T);$("#mk").textContent=T>=G.sisi+.3&&T<O(25.46)?"∞ KM 🌌":v>=1000?Math.round(v/1000).toLocaleString("en")+" KM":Math.round(v)+" M";$("#mk").style.fontSize=v>=1e6&&!(T>=G.sisi+.3&&T<O(25.46))?"70px":"88px";$("#bar i").style.width=Math.max(4,Math.min(100,v/5))+"%";mar.style.background=v<20?"#2f9e44":v<200?"#e8a400":"#c92a2a";
+  if(T>=O(15.45)&&T<G.sisi){const p=at(290,1110,T);haze(T,p[0],p[1],cl((T-O(15.45))/.2),3,300)}
+  // body scanner: mouth passes, armpit does not
+  const m1=T>=O(12.20)&&T<G.c7-.03,m2=T>=G.sisi+.05&&T<G.bau-.02,S=$("#scan"),L=$("#lab"),FL=$("#lalat");
+  S.style.visibility=L.style.visibility=m1||m2?"visible":"hidden";
+  if(m1||m2){const t0=m1?O(12.20):G.sisi+.05,u=T-t0,done=u>(m1?.42:.35),p=m1?at(540,930,T):at(430,1010,T),w=m1?250:360,h=m1?170:320,col=m1?"#35e06a":done?"#ff3b30":"#35e06a";
+    S.style.width=w+"px";S.style.height=h+"px";S.style.left=p[0]-w/2+"px";S.style.top=p[1]-h/2+"px";S.style.borderColor=S.style.color=col;S.firstChild.style.top=(.5-.5*Math.cos(u*9))*(h-26)+"px";
+    L.textContent=done?(m1?"MULUT: LULUS ✅":"KETIAK: BAHAYA ☢️"):"SCANNING...";L.style.background=done?(m1?"#2f9e44":"#c92a2a"):"rgba(0,0,0,.7)";
+    L.style.left=Math.max(30,Math.min(m1?480:440,p[0]-w/2))+"px";L.style.top=p[1]+h/2+18+"px"}
+  // the fly heads for the armpit and drops dead
+  const fu=T-G.sisi;FL.style.visibility=fu>=.08&&fu<1.42&&T<G.bau?"visible":"hidden";
+  if(fu>=0&&fu<1.5){const p=at(430,1000,T);let x,y,r;if(fu<.78){const u=fu/.78;x=1120+(p[0]-1080)*u+30*Math.sin(fu*31);y=520+(p[1]-560)*u+46*Math.sin(fu*23);r=-20+20*Math.sin(fu*40)}else{const d=fu-.78;x=p[0]+40+90*d;y=Math.min(1560,p[1]-40+4200*d*d);r=180+Math.min(d,.4)*400}
+    FL.style.left=x-60+"px";FL.style.top=y-60+"px";FL.style.rotate=r+"deg"}
+  if(T>=G.twist+.5)haze(T,560,900,cl((T-G.twist-.5)/.2),6,560);
+  // flat line while Janna asks how bad it is
+  if(T>=O(21.36)+.05&&T<O(22.40)-.02){const X=1080*cl((T-O(21.36)-.05)/.7);cx.save();cx.strokeStyle="#35e06a";cx.shadowColor="#35e06a";cx.shadowBlur=24;cx.lineWidth=11;cx.lineJoin="round";cx.beginPath();cx.moveTo(0,1700);
+    for(const [x,y] of [[150,0],[180,-60],[215,0],[250,40],[285,-230],[325,110],[355,0],[1080,0]]){if(x<=X)cx.lineTo(x,1700+y);else{cx.lineTo(X,1700);break}}cx.stroke();cx.restore()}
+  if(T>=G.sisi&&T<G.bau){const p=at(420,1080,T);haze(T,p[0],p[1],1,4,420)}
+  if(T>=G.bau&&T<G.hazmat)haze(T,880,1250,cl((T-G.bau)/.3),3,560);
+  const t=T-O(22.72),B=[[0,330,590],[.18,225,680],[.38,215,1040],[.88,240,1000]];let q=[240,1000];for(let i=1;i<4;i++)if(t<B[i][0]){const u=cl((t-B[i-1][0])/(B[i][0]-B[i-1][0]));q=[1,2].map(k=>B[i-1][k]+u*(B[i][k]-B[i-1][k]));break}q=at(q[0],q[1],T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=1.6;rays.style.opacity=.5;
+  sparkles(T,O(22.80),O(23.72),q[0],q[1],380,14);
+  sparkles(T,G.peluk,G.twist,540,800,560,14);
+});
+</script>
+</body>
+</html>

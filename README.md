@@ -102,3 +102,8 @@ Skit "doktor 01" (33.4s): kawan-kawan Janna semua jauh, doktor jumpa puncanya bi
 Enjin sama, tetapan dalam `skits/dok.py` dan `skits/dok.html`. `ROWS` dibuka penuh pada 18.32-18.80 sebab kamera dekat dengan muka dan tiada sari kata.
 Suara asal lewat 0.20 saat di awal hingga 0.49 saat di akhir, dibetulkan ikut klip (beberapa klip pendek dianggar ikut arah aliran).
 Bunyi lawak (`m_*`) dipotong daripada klip rujukan pengguna; failnya tidak disimpan di sini.
+
+## `output/doktor_01_lawak.mp4`
+
+Versi lebih lawak bagi "doktor 01" (39.3s): kawan pindah ke bulan, scanner badan, lalat K.O, freeze "Better Call Deodoran", kad item legendary, dan kejutan masa peluk.
+Potongan suara dan bibir sama dengan `doktor_01_dramatik.mp4`; tetapan dalam `skits/dok2.py` dan `skits/dok2.html`.
