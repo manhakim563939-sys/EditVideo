@@ -81,3 +81,10 @@ Skit "pinjam barang" (43s): buku hutang Janna naik sampai RM47.50, yang free cum
 Enjin sama, tetapan dalam `skits/pjm.py` dan `skits/pjm.html`. Suara asal lewat 0.2 saat di awal hingga 0.64 saat
 di akhir, dibetulkan ikut klip. Bahagian senyap di 34.5-34.7 dan 36.4-36.9 serta hujung klip (38.4 ke atas) dipotong.
 Bunyi meme `m_*` dalam `SFX` diambil dari dua klip TikTok yang diberi pengguna; failnya tidak disimpan di sini.
+
+## `output/perbentangan_bos_dramatik.mp4`
+
+Skit "perbentangan bos" (38.5s): slide cantik, tapi markah bos jatuh bila Janna angkat tangan.
+Enjin sama, tetapan dalam `skits/bos.py` dan `skits/bos.html`. Sari kata asal di atas, jadi `ROWS` bermula dari baris 166.
+Suara asal lewat 0.22 saat di awal hingga 0.66 saat di akhir, dibetulkan ikut klip.
+Bunyi meme `m_*` daripada klip yang diberi pengguna; failnya tidak disimpan di sini.

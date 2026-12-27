@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:440px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#mar p{font-size:36px;line-height:48px;white-space:nowrap}#mk{font-size:92px;line-height:102px;white-space:nowrap}
+#bar{height:22px;border-radius:11px;background:rgba(0,0,0,.35);overflow:hidden}#bar i{display:block;height:22px;background:#fff}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:52px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:80px;line-height:1.6;display:flex;justify-content:space-between;white-space:nowrap}#car #r3{color:#2b8a3e}
+#ok{left:70px;top:1100px;width:940px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>📊 MARKAH BOS</p><div id="mk">100%</div><div id="bar"><i></i></div></div>
+  <div id="car" class="h"><h1>Checklist Sebelum Bentang</h1><p id="r1"><span>📑 SLIDE CANTIK</span><span>✅</span></p><p id="r2"><span>🎤 SUARA YAKIN</span><span>✅</span></p><p id="r3"><span>🧴 DEODORAN</span><span>✅</span></p></div>
+  <div id="ok" class="h">BARU BOLEH ANGKAT TANGAN! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg;
+word("BOS GARANG MODE ON 😤",O(5.32),O(5.90),{y:1440,size:116,from:big,color:"#fff"});
+word("MULA... 🎬",O(6.98),O(7.55),{y:1440,size:160,from:up});
+word("CEPAT SIKIT!! ⏰",O(10.70),O(11.22)-.03,{y:1440,size:150,from:big});
+word("TANGAN DIANGKAT... 😨",O(14.55),O(15.30),{y:1440,size:122,from:up});
+word("POKOK PUN PENGSAN 🥀",G.bau+.1,G.c9,{y:1440,size:122,from:big,color:"#fff"});
+word("CUT! CUT! CUT! 🛑",O(16.50),O(17.34)-.05,{y:1440,size:145,from:big,color:"#ff5a3c",shake:1});
+word("SLIDE TAK SALAH ✅",V(22.10),O(22.84),{y:1440,size:135,from:up});
+word("KETIAK HANG TU!! ☢️",O(23.66),O(24.24)-.02,{y:1440,size:132,from:big,color:"#ff5a3c"});
+word("*SNIFF SNIFF* 👃",O(24.40),G.beku-.03,{y:1440,size:145,from:up,color:"#fff"});
+word("OH... AKU RUPANYA 😶",G.beku+.15,O(27.05),{y:1440,size:122,from:small});
+word("PENYELAMAT ✨",V(29.20),O(29.98)-.04,{y:1450,size:155,from:big});
+word("TINGGI MANA PUN BOLEH! 🚀",O(30.82),O(31.50),{y:1450,size:98,from:up});
+word("SEBAB DAH WANGI 😌",O(31.62),O(32.50)-.04,{y:1450,size:130,from:up});
+word("PERBENTANGAN LULUS 👏",G.tepuk+.1,E,{y:1450,size:112,from:big});
+// boss's score: [output time, value]
+const K=[[O(10.7),100],[O(11.2),80],[O(14.6),80],[O(15.3),30],[G.bau+.5,30],[G.bau+.85,0],[O(24.4),0],[O(25.3),-100],[V(29.20),-100],[V(29.20)+.7,100]];
+const val=T=>{for(let i=1;i<K.length;i++)if(T<K[i][0]){const u=Math.max(0,(T-K[i-1][0])/(K[i][0]-K[i-1][0]));return K[i-1][1]+u*(K[i][1]-K[i-1][1])}return 100};
+show("#mar",O(10.22)+.1,G.tepuk,{x:-560},.25,"power3.out");
+tl.set("#mar",{visibility:"hidden"},O(27.50));tl.set("#mar",{visibility:"visible"},O(28.05));tl.set("#mar",{visibility:"hidden"},O(30.74));tl.set("#mar",{visibility:"visible"},O(31.50));
+[O(11.2),G.bau+.85,O(25.3),V(29.20)+.7].forEach(t=>tl.fromTo("#mar",{scale:1.18},{scale:1,duration:.3,ease:"back.out(3)"},t));
+show("#rays",O(28.70),O(29.98),{scale:.3,opacity:0},.35);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const cl=t=>Math.max(0,Math.min(1,t)),rays=$("#rays"),mar=$("#mar");
+start(T=>{
+  const v=val(T);$("#mk").textContent=Math.round(v)+"%";$("#bar i").style.width=Math.max(0,v)+"%";mar.style.background=v>85?"#2f9e44":v>50?"#e8a400":"#c92a2a";
+  if(T>=O(14.45)&&T<G.bau){const p=at(460,1130,T);haze(T,p[0],p[1],cl((T-O(14.45))/.3),3,330)}
+  if(T>=O(23.60)&&T<O(24.24)){const p=at(790,1010,T);haze(T,p[0],p[1],cl((T-O(23.60))/.2),2,260)}
+  if(T>=O(24.24)&&T<O(27.05)){const p=at(320,1090,T);haze(T,p[0],p[1],cl((O(27.05)-T)/.3),3,360)}
+  // deodorant bottle drifts up while it is handed over
+  const u=cl((T-O(28.70))/1.2),q=at(765-15*u,930-250*u,T);rays.style.left=q[0]+"px";rays.style.top=q[1]+"px";rays.style.rotate=T*25+"deg";rays.style.scale=1.6;rays.style.opacity=.55;
+  sparkles(T,V(29.20),O(29.98),q[0],q[1],380,14);sparkles(T,G.tepuk,E,540,800,560,14);
+});
+</script>
+</body>
+</html>
