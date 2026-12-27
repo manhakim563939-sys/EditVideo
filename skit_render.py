@@ -132,6 +132,11 @@ def look(f, kind, k, T):
         return tint(f, k, .30, 1.18, (.88, .97, 1.08))
     if kind == "night":
         return tint(f, k, .45, 1.0, (.42, .52, .86))
+    if kind == "bright":             # lifts a scene shot in near darkness, the same from its first frame
+        return (255 * (f / 255.) ** .58).astype(np.uint8)
+    if kind == "nvg":                # night vision goggles
+        g = 255 * (cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) / 255.) ** .48 * (.93 + .07 * np.sin(YY * 1.05 + T * 30))
+        return np.clip(np.stack([g * .30, g * 1.08, g * .38], -1) * VIG, 0, 255).astype(np.uint8)
     if kind == "heat":               # orange grade with rippling air
         amp = 7 * k
         m = cv2.remap(f, XX + amp * np.sin(YY / 38 + T * 9), YY + amp * .5 * np.sin(YY / 25 - T * 7),

@@ -107,3 +107,8 @@ Bunyi lawak (`m_*`) dipotong daripada klip rujukan pengguna; failnya tidak disim
 
 Versi lebih lawak bagi "doktor 01" (39.3s): kawan pindah ke bulan, scanner badan, lalat K.O, freeze "Better Call Deodoran", kad item legendary, dan kejutan masa peluk.
 Potongan suara dan bibir sama dengan `doktor_01_dramatik.mp4`; tetapan dalam `skits/dok2.py` dan `skits/dok2.html`.
+
+## `output/gelap_lawak.mp4`
+
+Skit "gelap, letrik terputus" (46.1s): meter lampu, kucing gigit wayar, mod kucing dengan radar, hidung 8K, "Emotional Damage", Kuasa Wangi 9000, padanan bau, dan hantu yang nak deodoran.
+Suara digerakkan 0.15 hingga 0.42s lebih awal ikut klip supaya padan dengan bibir. Ayat "aik, bau wangi" tiada suara dalam video asal, jadi ia dibawa oleh kapsyen dan bunyi. Tetapan dalam `skits/glp.py` dan `skits/glp.html`.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mar{left:36px;top:84px;width:440px;padding:12px 24px 18px;border-radius:20px;border:6px solid #fff;color:#fff;background:#2f9e44}
+#mar p{font-size:36px;line-height:48px;white-space:nowrap}#mk{font-size:88px;line-height:102px;white-space:nowrap}
+.bar{height:26px;border-radius:13px;background:rgba(0,0,0,.4);overflow:hidden}.bar i{display:block;height:26px;background:#fff}
+#hud{left:0;top:0;width:1080px;height:1920px;color:#b6ffc0;font-size:46px}#hud b{position:absolute;font-weight:400;white-space:nowrap;text-shadow:0 0 14px #000}
+#hud i{position:absolute;width:110px;height:110px;border:9px solid #b6ffc0}
+.lab{padding:6px 30px;font-size:62px;line-height:92px;white-space:nowrap;color:#fff;border-radius:18px}
+#hid{width:240px;height:220px;border:9px solid #35e06a;border-radius:18px}
+#hp{left:90px;top:70px;width:900px;padding:18px 34px 30px;background:rgba(0,0,0,.72);border:7px solid #fff;border-radius:22px;color:#fff;font-size:60px;line-height:86px}#hp p{display:flex;justify-content:space-between;white-space:nowrap}
+#hp i{background:#ff3b30}
+#id{left:120px;top:1330px;width:840px;padding:20px 44px 26px;background:#fffef8;color:#1b1b1b;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.6);white-space:nowrap}#id p{font-size:76px;line-height:112px;display:flex;justify-content:space-between}#id h2{font-weight:400;font-size:50px;line-height:66px;text-align:center}
+#peek{left:1080px;top:560px;font-size:380px;line-height:420px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+#car{left:100px;top:330px;width:880px;padding:44px 54px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:56px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:76px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#car #r2{color:#2b8a3e}#car #r3{color:#d81e2c}
+#ok{left:60px;top:1100px;width:960px;text-align:center;white-space:nowrap;font-size:74px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="rays" class="rays h"></div>
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mar" class="h"><p>💡 LAMPU</p><div id="mk">100%</div><div class="bar"><i id="mb"></i></div></div>
+  <div id="hud" class="h"><i style="left:50px;top:90px;border-right:0;border-bottom:0"></i><i style="right:50px;top:90px;border-left:0;border-bottom:0"></i><i style="left:50px;bottom:90px;border-right:0;border-top:0"></i><i style="right:50px;bottom:90px;border-left:0;border-top:0"></i><b style="left:90px;top:130px;font-size:60px">🔴 MOD KUCING</b><b id="jr" style="right:100px;top:130px;font-size:60px"></b></div>
+  <div id="hid" class="h"></div><div id="hl" class="lab h" style="left:300px;top:1130px;background:#2f9e44">HIDUNG 8K ULTRA HD 👃</div>
+  <div id="hp" class="h"><p><span>💔 HATI JANNA</span><span id="hn">100%</span></p><div class="bar"><i id="hb"></i></div></div>
+  <div id="sig" class="lab h" style="left:200px;top:1340px;background:#c92a2a">📡 BAU JANNA: TIADA ❌</div>
+  <div id="id" class="h"><h2>🔍 PADANAN BAU</h2><p id="i1"><span>JANNA</span><span>0% ❌</span></p><p id="i2"><span>HANTU</span><span>99% 👻</span></p></div>
+  <div id="peek" class="h">👻</div>
+  <div id="car" class="h"><h1>Laporan Kejadian</h1><p id="r1"><span>💡 LAMPU</span><span>PADAM ❌</span></p><p id="r2"><span>🧴 JANNA</span><span>WANGI ✅</span></p><p id="r3"><span>😱 ALIA</span><span>HILANG 🏃</span></p></div>
+  <div id="ok" class="h">WANGI SANGAT PUN SALAH! 😂</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("MEETING PENTING 📝",.2,O(2.30),{y:1500,size:118,from:up,color:"#fff"});
+word("EH?! 😨",G.eh+.04,G.kucing-.02,{y:900,size:230,from:big,shake:1});
+word("PUNCA SEBENAR 🐱⚡",G.kucing+.1,G.c2-.02,{y:1500,size:112,from:big});
+word("TAK NAMPAK APA! 🙈",O(5.94),O(7.40),{y:1500,size:122,from:big});
+word("JANGAN GERAK! ✋",O(7.60),O(8.80),{y:1500,size:135,from:big});
+word("JUMPAAA!! 🎯",O(10.74),O(11.38),{y:1500,size:155,from:big});
+word("MACAM MANA JUMPA? 🤔",O(12.54),O(13.54),{y:1500,size:110,from:big});
+word("DIA NI NINJA KE?! 🥷",O(13.64),O(14.40),{y:1500,size:118,from:big});
+word("LAMPU TAK ADA...",O(16.02),O(17.36),{y:1500,size:128,from:up,color:"#fff"});
+word("HIDUNG ADA!! 😂",O(17.46),O(18.38),{y:1500,size:140,from:big});
+word("SAMPAI HATI... 🥺",O(19.30),O(20.58),{y:1500,size:130,from:up,color:"#fff"});
+word("EMOTIONAL DAMAGE",G.hati+.12,G.beg-.02,{y:1470,size:128,from:big,color:"#ff5a3c",shake:1});
+word("MISI: JADI WANGI 😤",G.beg+.05,O(23.58),{y:1500,size:118,from:big});
+word("SAPU LAJU-LAJU 🧴",O(23.64),O(25.20),{y:1500,size:122,from:big});
+word("KUASA WANGI 9000!!",G.kuasa+.08,G.c7-.03,{y:1560,size:126,from:big,shake:1});
+word("HANG KAT MANA?! 😭",O(28.04),O(28.90),{y:1500,size:118,from:big});
+word("DEPAN HANG!! 🙋",O(29.24),O(30.46),{y:1500,size:135,from:big});
+word("30 CM JE NI!! 🤦",O(30.54),O(31.40)-.02,{y:1500,size:135,from:big});
+word("*SNIFF SNIFF*",O(31.86),O(32.84),{y:1500,size:130,from:up,color:"#fff"});
+word("AIK, BAU WANGI?! 🌸",O(33.48),O(34.36)-.02,{y:1500,size:118,from:big,color:"#ffb3d9"});
+word("WANGINYAAA... 🌸",G.bunga+.06,G.c10-.02,{y:1500,size:130,from:big,color:"#ffb3d9"});
+word("WANGI KAN...? 😈",O(34.80),O(35.90),{y:1500,size:130,from:up,color:"#fff"});
+word("HANTUUU!!! 👻",O(36.42),O(37.58),{y:1460,size:165,from:big,color:"#ff5a3c",shake:1});
+word("HANTU DEODORAN?!",G.hantu+.06,G.lari-.02,{y:1500,size:130,from:big});
+word("PECUT 200 KM/J 💨",G.lari+.05,O(40.70),{y:1500,size:120,from:big});
+word("TUNGGU! NAK SIKIT! 🧴",G.intai+.42,E,{y:1500,size:108,from:big,color:"#fff"});
+show("#mar",.5,G.kucing,{x:-560},.25,"power3.out");tl.fromTo("#mar",{scale:1.25},{scale:1,duration:.3,ease:"back.out(3)"},O(2.5));
+show("#hud",G.cari,O(10.20));
+show("#hl",O(17.62),O(18.38),{scale:.3,opacity:0},.2);
+show("#hp",O(18.86),G.beg-.02,{y:-500},.25,"power3.out");
+show("#sig",O(26.96),O(28.90),{x:-900},.25,"power3.out");tl.fromTo("#sig",{opacity:1},{opacity:.35,duration:.22,repeat:5,yoyo:true},O(27.3));
+show("#id",O(32.66),O(33.44),{y:600},.2);["#i1","#i2"].forEach((q,i)=>tl.fromTo(q,{opacity:0},{opacity:1,duration:.05},O(32.66)+.2+.22*i));
+show("#rays",G.kuasa,G.c7-.03,{scale:.3,opacity:0},.3);
+tl.set("#peek",{visibility:"visible"},G.intai+.1);tl.fromTo("#peek",{x:0,rotation:0},{x:-400,rotation:-14,duration:.3,ease:"back.out(1.6)"},G.intai+.25);tl.set("#peek",{visibility:"hidden"},E);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+function haze(T,x,y,a,n=3,h=330){for(let i=0;i<n;i++){const X=x+(i-(n-1)/2)*80;cx.strokeStyle=`rgba(165,235,50,${.85*a})`;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();
+  for(let k=0;k<=22;k++){const v=k/22;const px=X+24*Math.sin(v*9+T*9+i),py=y-v*h;k?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke()}}
+const rays=$("#rays"),hid=$("#hid");
+start(T=>{
+  // the lamp meter flickers and dies
+  const u=(T-O(2.36))/.45,v=u<0?100:u<1?Math.round(100*(1-u)*(Math.sin(u*40)>0?1:.4)):0;$("#mk").textContent=v+"%";$("#mb").style.width=v+"%";$("#mar").style.background=v>50?"#2f9e44":"#c92a2a";
+  // radar while Alia walks
+  if(T>=G.cari&&T<G.jumpa){const p=(T-G.cari)/(G.jumpa-G.cari),X=270,Y=1500,R=190,A=T*5;$("#jr").textContent="JANNA "+Math.max(1,Math.round(12-11.5*p))+" M";
+    cx.save();cx.fillStyle="rgba(0,40,10,.72)";cx.strokeStyle="#6dff8a";cx.lineWidth=7;cx.beginPath();cx.arc(X,Y,R,0,7);cx.fill();cx.stroke();cx.lineWidth=3;for(const k of [.33,.66]){cx.beginPath();cx.arc(X,Y,R*k,0,7);cx.stroke()}
+    for(let i=0;i<14;i++){cx.globalAlpha=.32*(1-i/14);cx.fillStyle="#6dff8a";cx.beginPath();cx.moveTo(X,Y);cx.arc(X,Y,R,A-(i+1)*.08,A-i*.08);cx.fill()}
+    cx.globalAlpha=Math.sin(T*22)>-.4?1:.3;cx.fillStyle="#ff3b30";cx.beginPath();cx.arc(X+120*(1-p)+12,Y-120*(1-p)-12,20,0,7);cx.fill();cx.restore()}
+  // the nose that needs no light
+  const n=T>=O(17.46)&&T<O(18.38);hid.style.visibility=n?"visible":"hidden";
+  if(n){const p=at(570,690,T);hid.style.left=p[0]-120+"px";hid.style.top=p[1]-110+"px"}
+  if(T>=O(17.6)&&T<G.c6)haze(T,900,1080,cl((T-O(17.6))/.2),3,420);
+  const h=T<G.hati?100-55*cl((T-O(19.3))/.9):45-44*cl((T-G.hati)/.3);$("#hn").textContent=Math.round(h)+"%";$("#hb").style.width=h+"%";
+  if(T>=G.kuasa&&T<G.c7){rays.style.left="540px";rays.style.top="1000px";rays.style.rotate=T*40+"deg";rays.style.scale=1.8;rays.style.opacity=.42;
+    cx.save();cx.lineCap="round";for(let i=0;i<46;i++){const w=(T*1.9+rnd(i))%1,s=i%2?1:-1,x=540+s*(300+220*rnd(i+3)),y=1800-1500*w;cx.strokeStyle=`rgba(255,${190+60*rnd(i)|0},70,${.85*Math.sin(w*Math.PI)})`;cx.lineWidth=10+14*rnd(i+7);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-s*26,y-130-90*rnd(i+1));cx.stroke()}cx.restore()}
+  sparkles(T,O(23.70),O(25.20),540,820,420,12);
+  // petals follow the nice smell
+  const a=O(33.46),b=G.c10;if(T>=a&&T<b){cx.save();cx.textAlign="center";for(let i=0;i<22;i++){const w=((T-a)*.8+rnd(i))%1;cx.save();cx.globalAlpha=Math.sin(w*Math.PI);cx.translate(1080-1080*((rnd(i+4)+w*.7)%1),250+1150*((rnd(i+9)+w*.3)%1));cx.rotate(T*2+i);cx.font=60+50*rnd(i+2)+"px sans-serif";cx.fillText("🌸",0,0);cx.restore()}cx.restore()}
+  if(T>=G.lari&&T<O(40.4)){cx.save();cx.strokeStyle="rgba(255,255,255,.6)";cx.lineCap="round";for(let i=0;i<16;i++){const x=1200-((T*2600+rnd(i)*1500)%1500),y=300+1200*rnd(i+5);cx.lineWidth=5+7*rnd(i);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+200+160*rnd(i+1),y);cx.stroke()}cx.restore()}
+});
+</script>
+</body>
+</html>
