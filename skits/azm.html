@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#sen{left:40px;top:60px;width:660px;padding:16px 30px 22px;border-radius:26px;background:#fffdf2;color:#1b1b1b;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+#sen h2{font-weight:400;font-size:62px;line-height:84px;border-bottom:5px dashed #1b1b1b;margin-bottom:8px;white-space:nowrap}#sen p{font-size:56px;line-height:80px;white-space:nowrap;opacity:.28}
+#thn{left:560px;top:60px;width:480px;padding:6px 20px 14px;border-radius:26px;border:7px solid #fff;background:#10131c;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#thn p{font-size:44px;line-height:60px;color:#9db4ff}#thn b{display:block;font-weight:400;font-size:140px;line-height:160px;color:#ffe14d;white-space:nowrap}
+.th{left:60px;width:960px;height:104px;padding:0 34px;border-radius:22px;background:rgba(255,255,255,.97);color:#111;font-size:62px;line-height:104px;display:flex;justify-content:space-between;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.th i{font-style:normal;color:#d81e2c}
+.kad{left:110px;top:1180px;width:860px;padding:16px 36px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kad p{font-size:52px;line-height:72px;color:#555;white-space:nowrap}.kad b{display:block;font-weight:400;font-size:124px;line-height:150px;white-space:nowrap}
+#hadir{top:1130px;text-align:left}#hadir p{display:flex;justify-content:space-between;font-size:70px;line-height:104px;color:#111}#hadir i{font-style:normal;color:#d81e2c}
+#bukti{left:120px;top:80px;width:840px;padding:10px 30px 16px;text-align:center;border-radius:22px;border:7px solid #fff;background:#d81e2c;font-size:86px;line-height:118px;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#quest{left:60px;top:1150px;width:960px;padding:20px 30px 26px;border-radius:32px;border:8px solid #ffd84a;background:rgba(20,16,44,.95);text-align:center;box-shadow:0 0 60px rgba(255,216,74,.55)}
+#quest p{font-size:54px;line-height:74px;color:#ffd84a;white-space:nowrap}#quest b{display:block;font-weight:400;font-size:86px;line-height:122px;white-space:nowrap}
+#aras{left:60px;top:1190px;width:960px;padding:20px 36px 30px;border-radius:30px;background:rgba(16,19,28,.95);border:6px solid #fff;font-size:56px;line-height:76px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#aras div{display:flex;justify-content:space-between;white-space:nowrap}#bar{position:relative;height:56px;border-radius:28px;margin-top:10px;background:linear-gradient(90deg,#d81e2c,#ffb02e 50%,#2fc46b)}
+#jr{position:absolute;left:0;top:-14px;width:26px;height:84px;border-radius:13px;background:#fff;border:6px solid #111}
+#lulus{left:90px;top:1170px;width:900px;text-align:center;white-space:nowrap;font-size:170px;line-height:1.35;color:#138a3d;border:16px solid #138a3d;border-radius:30px;background:rgba(255,255,255,.96)}
+#slip{left:70px;top:230px;width:940px;padding:36px 46px 40px;background:#fffdf5;color:#1b1b1b;border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#slip h1{font-weight:400;font-size:84px;line-height:112px;text-align:center;border-bottom:6px solid #1b1b1b;padding-bottom:12px;margin-bottom:16px;white-space:nowrap}
+#slip p{font-size:72px;line-height:1.7;display:flex;justify-content:space-between;white-space:nowrap}#slip i{font-style:normal;color:#d81e2c}#slip .g i,#slip .g{color:#138a3d}
+#noti{left:60px;top:50px;width:960px;padding:20px 34px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;font-size:66px;line-height:92px;white-space:nowrap;display:flex;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.6)}#noti i{font-style:normal;color:#138a3d}
+#ok{left:60px;top:1130px;width:960px;text-align:center;white-space:nowrap;font-size:88px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="sen" class="h"><h2>📝 AZAM 2027</h2><p id="a1">1. TURUN 10 KILO</p><p id="a2">2. MENABUNG</p><p id="a3">3. BANGUN AWAL, GYM</p></div>
+  <div id="thn" class="h"><p>⏪ UNDUR MASA</p><b id="ty">2026</b></div>
+  <div id="y1" class="th h" style="top:1070px"><span>AZAM 2025</span><i>SAMA ♻️</i></div>
+  <div id="y2" class="th h" style="top:1190px"><span>AZAM 2024</span><i>SAMA ♻️</i></div>
+  <div id="y3" class="th h" style="top:1310px"><span>AZAM 2023</span><i>SAMA ♻️</i></div>
+  <div id="jam" class="kad h"><p>⏰ ALARM 5:00 PAGI</p><b id="sn">SNOOZE ×0</b></div>
+  <div id="bukti" class="h">🚨 BAHAN BUKTI A 🚨</div>
+  <div id="hadir" class="kad h"><p id="h1"><span>🏋️ HARI KE GYM</span><i>1 / 365</i></p><p id="h2"><span>📸 SELFIE GYM</span><i>48 KEPING</i></p></div>
+  <div id="gagal" class="kad h"><p>KEPUTUSAN AZAM</p><b style="color:#d81e2c">0 / 3 💔</b></div>
+  <div id="quest" class="h"><p>🔓 AZAM NO. 4 DIBUKA</p><b>WANGI SEPANJANG HARI</b></div>
+  <div id="aras" class="h"><div><span>SUSAH 😱</span><span>SENANG 😎</span></div><div id="bar"><div id="jr"></div></div></div>
+  <div id="masa" class="kad h"><p>TEMPOH CAPAI AZAM</p><b style="color:#138a3d">1 SAAT ⏱️</b></div>
+  <div id="lulus" class="h">LULUS! 🎓</div>
+  <div id="slip" class="h"><h1>📄 KEPUTUSAN AZAM 2027</h1><p><span>TURUN 10 KILO</span><i id="s1">F</i></p><p><span>MENABUNG</span><i id="s2">F</i></p><p><span>BANGUN AWAL, GYM</span><i id="s3">F</i></p><p class="g"><span>WANGI</span><i id="s4">A+ ✅</i></p></div>
+  <div id="noti" class="h"><span>🔔 AZAM 2028?</span><i>SAMA JE ♻️</i></div>
+  <div id="ok" class="h">1/4 PUN KIRA LULUS 🎓</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("AZAM TAHUN DEPAN! 🎆",.12,V(1.46),{y:1500,size:122,from:big});
+word("TURUN 10 KILO! 🔥",V(2.50),G.h1-.02,{y:1500,size:150,from:big});
+word("EH? 🤨",G.h1+.02,V(4.40),{y:1500,size:200,from:big});
+word("SAMA MACAM TAHUN LEPAS?",V(4.44),G.fotostat-.02,{y:1500,size:108,from:up,color:"#fff"});
+word("AZAM FOTOSTAT 📠",G.fotostat+.1,G.c3-.28,{y:1560,size:140,from:big});
+word("NAK MENABUNG! 💰",V(6.60),G.ayam-.02,{y:1500,size:140,from:big});
+word("TABUNG AYAM: LAPAR 🐔",G.ayam+.1,G.cari-.02,{y:1560,size:116,from:big});
+word("SAMA JE AZAM HANG! 🫵",V(11.95),G.gua-.02,{y:1500,size:116,from:big});
+word("ZAMAN BATU PUN SAMA 🗿",G.gua+.1,G.c5-.3,{y:1500,size:112,from:big});
+word("BANGUN AWAL, PI GYM! 💪",V(14.62),V(15.90),{y:1500,size:108,from:big});
+word("HANG INGAT DAK NI? 😏",V(17.78),V(18.50),{y:1500,size:116,from:big});
+word("DAFTAR BULAN SATU... 📅",V(18.62),V(19.62),{y:1500,size:108,from:up,color:"#fff"});
+word("AMBIL GAMBAR JE! 🤳",V(19.98),V(20.90),{y:1500,size:128,from:big});
+word("LEPAS TU TAK PI DAH 👻",V(20.94),G.gym-.02,{y:1500,size:112,from:big});
+word("TREADMILL RINDU HANG 💔",G.gym+.1,G.c7-.02,{y:1500,size:108,from:big});
+word("AKU NI GAGAL KE? 😭",V(23.20),G.taip-.02,{y:1500,size:124,from:up,color:"#fff"});
+word("SEKEJAP, AKU TULIS... ✍️",G.taip+.05,G.c8-.28,{y:1500,size:104,from:up,color:"#fff"});
+word("APA KATA... ☝️",V(26.10),V(26.90),{y:1500,size:150,from:big});
+word("WANGI! 🌸",V(27.70),G.c9-.18,{y:1500,size:190,from:big});
+word("SENANG KE NAK BUAT? 🤔",V(29.36),G.ca-.16,{y:1500,size:112,from:up,color:"#fff"});
+word("PALING SENANG! 😎",V(31.40),G.cb-.02,{y:1500,size:140,from:big});
+word("CAPAI HARI NI JUGA! ✨",V(33.80),G.cc-.2,{y:1500,size:116,from:big});
+word("TAHNIAH! 👏",V(35.46),V(36.00),{y:1500,size:180,from:big});
+word("SATU AZAM DAH LULUS",V(36.04),G.cd-.02,{y:1500,size:122,from:big});
+word("YESSS!!! 🎉",V(37.92),E-.03,{y:1500,size:200,from:big,shake:1});
+const tick=(q,t)=>tl.fromTo(q,{opacity:.28,scale:1.25},{opacity:1,scale:1,duration:.22,ease:"back.out(2)"},t);
+show("#sen",.3,G.h1-.02,{x:-760},.25);tl.set(["#a2","#a3"],{autoAlpha:0},0).set("#a1",{autoAlpha:0},0).set("#a1",{autoAlpha:1},V(2.50));tick("#a1",V(2.50));
+tl.set("#sen",{visibility:"visible"},G.c3+.02).set("#sen",{visibility:"hidden"},G.ayam-.02).set("#a2",{autoAlpha:1},V(7.20));tick("#a2",V(7.20));
+tl.set("#sen",{visibility:"visible",scale:.7,transformOrigin:"0 0"},G.c5+.02).set("#sen",{visibility:"hidden"},G.kad-.02).set("#a3",{autoAlpha:1},V(14.62));tick("#a3",V(14.62));
+show("#thn",G.cari+.02,G.gua-.02,{y:-400},.2);
+[["#y1",8.84],["#y2",9.68],["#y3",10.72]].forEach(([q,t])=>show(q,V(t),V(11.93),{x:1000},.18,"power3.out"));
+show("#jam",V(14.62),G.kad-.02,{y:500,opacity:0},.2);
+show("#bukti",G.kad+.04,G.c6-.02,{scale:2,opacity:0},.15);
+show("#hadir",V(18.62),G.gym-.02,{y:500,opacity:0},.2);tl.set("#h2",{autoAlpha:0},0).set("#h2",{autoAlpha:1},V(19.98));tl.fromTo("#h2",{x:-300},{x:0,duration:.2,ease:"back.out(2)"},V(19.98));
+show("#gagal",V(23.72),G.taip-.02,{scale:2.2,opacity:0},.16,"power3.in");
+show("#quest",V(26.96),G.c9-.02,{scale:.3,opacity:0},.25);
+show("#aras",G.ca+.04,G.cb-.02,{y:500,opacity:0},.2);tl.fromTo("#jr",{left:0},{left:850,duration:.45,ease:"back.out(1.6)"},V(31.42));
+show("#masa",V(34.2),G.cc-.02,{scale:2.2,opacity:0},.16,"power3.in");
+show("#lulus",V(36.90),E-.03,{scale:2.8,opacity:0,rotation:-18,rot:-5},.15,"power3.in");
+show("#slip",E+.02,null,{y:-1500},.4,"back.out(1.1)");
+[["#s1",.55],["#s2",.95],["#s3",1.35],["#s4",1.85]].forEach(([q,t])=>{tl.set(q,{autoAlpha:0},0).set(q,{autoAlpha:1},E+t);tl.fromTo(q,{scale:3},{scale:1,duration:.14,ease:"power3.in"},E+t)});
+show("#noti",E+2.85,null,{y:-400},.2);
+tl.set("#ok",{visibility:"visible"},E+4.0);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+4.0);
+const CC=["#ffe14d","#ff5d7a","#57e389","#5db7ff","#ffffff"];
+function conf(T,t0,t1){if(T<t0||T>=t1)return;for(let i=0;i<70;i++){const t=T-t0,s=i%2?1:-1,x=540-s*560+s*(300+700*rnd(i))*t*(1-.22*t),y=1500-(1100+900*rnd(i+3))*t+820*t*t;if(y>1950||x<-40||x>1120)continue;
+  cx.save();cx.translate(x,y);cx.rotate(t*6+i);cx.fillStyle=CC[i%5];cx.fillRect(-15,-9,30,18*Math.abs(Math.cos(t*8+i))+4);cx.restore()}}
+start(T=>{
+  const y1=V(8.84),y2=V(9.68),y3=V(10.72),y4=V(11.95),y5=V(12.75);
+  let y=2026;if(T>=y1)y=2025;if(T>=y2)y=2024;if(T>=y3)y=2023;if(T>=y4)y=Math.round(2023*(1-Math.pow(cl((T-y4)/(y5-y4)),.7)));$("#ty").textContent=y>0?y:"1 SM";
+  $("#sn").textContent="SNOOZE ×"+Math.round(47*Math.pow(cl((T-V(14.8))/1.1),2));
+  rain(T,G.c7,G.taip);
+  if(T>=G.cb+.1&&T<G.cc-.02){const k=[[33.10,1040,680],[33.40,751,740],[33.60,593,800],[34.0,508,850],[34.40,636,920],[34.80,618,920],[35.0,565,920]],s=O(33.10)>T?33.10:Math.min(35,33.10+T-O(33.10));let i=0;while(i<k.length-2&&k[i+1][0]<s)i++;
+    const u=cl((s-k[i][0])/(k[i+1][0]-k[i][0])),p=at(k[i][1]+(k[i+1][1]-k[i][1])*u,k[i][2]+(k[i+1][2]-k[i][2])*u,T);sparkles(T,G.cb,G.cc,p[0],p[1],270,12)}
+  conf(T,V(36.90),E);
+});
+</script>
+</body>
+</html>

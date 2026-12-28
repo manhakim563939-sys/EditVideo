@@ -132,6 +132,10 @@ Audio akhir diturunkan 0.7 dB selepas render supaya tidak pecah. Suara digerakka
 
 ## `output/gaji_masuk_lawak.mp4`
 
-Skit "gaji masuk" (37.1s): gaji jadi perlawanan bola lawan bil (5-0), jam randik "umur gaji" berhenti tepat pada 30 saat, dompet dalam kenangan, dan resit yang bakinya habis kena caj SMS.
+Skit "gaji masuk" (37.4s): gaji jadi perlawanan bola lawan bil (5-0), jam randik "umur gaji" berhenti tepat pada 30 saat, dompet dalam kenangan, dan resit yang bakinya habis kena caj SMS.
 Botol dalam rakaman diganti dengan Firea (`skits/gaj_swap.py`): kedudukan ditanda pada beberapa bingkai, disambung dengan penjejakan gerakan, dan jari kekal di depan botol.
 Suara digerakkan 0.28 hingga 0.37s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 0.8 dB selepas render supaya tidak pecah. Tetapan dalam `skits/gaj.py` dan `skits/gaj.html`.
+
+Skit "azam tahun baru" (44.5s): senarai azam jadi fotostat, tabung ayam yang lapar, mesin masa undur sampai lukisan gua zaman batu, treadmill yang merindu, dan slip keputusan F, F, F, A+.
+Botol dalam rakaman diganti dengan Firea dalam tiga syot (`skits/azm_swap.py`) sebelum suntingan dibuat.
+Suara digerakkan 0.24 hingga 0.30s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 0.8 dB selepas render. Tetapan dalam `skits/azm.py` dan `skits/azm.html`.
