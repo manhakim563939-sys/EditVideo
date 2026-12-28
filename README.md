@@ -129,3 +129,9 @@ Suara digerakkan 0.30 hingga 0.62s lebih awal ikut klip supaya padan dengan bibi
 Skit "peraturan taman" (52.9s): papan peraturan, sidang tergempar haiwan, kejadian semalam pukul 5, poster DIKEHENDAKI, dan peraturan baru yang larang hidung besar.
 Botol putih dalam rakaman diganti dengan Firea terus dalam tangan: `skits/tmn_swap.py` jejak gerakan botol dan tampal `skits/firea.png`, dengan jari Janna kekal di depan.
 Audio akhir diturunkan 0.7 dB selepas render supaya tidak pecah. Suara digerakkan 0.28 hingga 0.46s lebih awal ikut klip supaya padan dengan bibir. Tetapan dalam `skits/tmn.py` dan `skits/tmn.html`; gambar poster ialah `skits/tmn_janna.jpg`.
+
+## `output/gaji_masuk_lawak.mp4`
+
+Skit "gaji masuk" (37.1s): gaji jadi perlawanan bola lawan bil (5-0), jam randik "umur gaji" berhenti tepat pada 30 saat, dompet dalam kenangan, dan resit yang bakinya habis kena caj SMS.
+Botol dalam rakaman diganti dengan Firea (`skits/gaj_swap.py`): kedudukan ditanda pada beberapa bingkai, disambung dengan penjejakan gerakan, dan jari kekal di depan botol.
+Suara digerakkan 0.28 hingga 0.37s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 0.8 dB selepas render supaya tidak pecah. Tetapan dalam `skits/gaj.py` dan `skits/gaj.html`.

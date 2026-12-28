@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#jam{left:190px;top:70px;width:700px;padding:10px 20px 18px;border-radius:26px;border:7px solid #fff;background:#10131c;text-align:center;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+#jam p{font-size:44px;line-height:60px}#jam b{display:block;font-weight:400;font-size:150px;line-height:170px;color:#ff4d4d;letter-spacing:4px}
+#umur{right:30px;top:40px;width:330px;padding:8px 14px 12px;border-radius:20px;border:6px solid #fff;background:#10131c;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+#umur p{font-size:36px;line-height:48px}#umur b{display:block;font-weight:400;font-size:86px;line-height:98px;color:#57e389}
+#bank{left:60px;top:1240px;width:960px;padding:22px 36px 28px;border-radius:34px;background:rgba(255,255,255,.97);color:#111;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+#bank p{font-size:44px;line-height:60px;color:#555}#bank b{display:block;font-weight:400;font-size:112px;line-height:140px;color:#138a3d;white-space:nowrap}
+#skor{left:60px;top:1130px;width:960px;height:130px;border-radius:20px;border:6px solid #fff;overflow:hidden;background:#10131c;display:flex;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#skor div{flex:1;font-size:66px;line-height:118px;text-align:center;white-space:nowrap}#skor #sk{flex:.8;background:#fff;color:#111;font-size:80px}#skor .l{background:#d81e2c}#skor .r{background:#138a3d}
+.tol{left:60px;top:1285px;width:960px;padding:12px 32px 16px;border-radius:24px;background:rgba(255,255,255,.97);color:#111;font-size:62px;line-height:86px;display:flex;justify-content:space-between;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.tol i{font-style:normal;color:#d81e2c}
+#baki{left:170px;top:1190px;width:740px;padding:14px 30px 22px;border-radius:30px;background:#fff;color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#baki p{font-size:48px;line-height:66px;color:#555}#baki b{display:block;font-weight:400;font-size:170px;line-height:200px;color:#d81e2c}
+#stok{left:120px;top:70px;width:840px;padding:8px 30px 14px;text-align:center;border-radius:22px;border:7px solid #fff;background:#d81e2c;font-size:74px;line-height:104px;white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+#car{left:110px;top:240px;width:860px;padding:40px 50px 60px;background:#fffdf5;color:#1b1b1b;box-shadow:0 40px 90px rgba(0,0,0,.6);clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,90% 97%,85% 100%,80% 97%,75% 100%,70% 97%,65% 100%,60% 97%,55% 100%,50% 97%,45% 100%,40% 97%,35% 100%,30% 97%,25% 100%,20% 97%,15% 100%,10% 97%,5% 100%,0 97%)}
+#car h1{font-weight:400;font-size:92px;line-height:120px;text-align:center;border-bottom:6px dashed #1b1b1b;padding-bottom:12px;margin-bottom:18px;white-space:nowrap}
+#car p{font-size:70px;line-height:1.62;display:flex;justify-content:space-between;white-space:nowrap}#car .m{color:#d81e2c}#car .g{color:#138a3d}
+#sms{left:60px;top:70px;width:960px;padding:20px 34px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;font-size:66px;line-height:92px;white-space:nowrap;display:flex;justify-content:space-between;box-shadow:0 20px 50px rgba(0,0,0,.6)}#sms i{font-style:normal;color:#d81e2c}
+#ok{left:60px;top:1110px;width:960px;text-align:center;white-space:nowrap;font-size:84px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="jam" class="h"><p>25 HB, TUNGGU GAJI 🙏</p><b id="jt">11:59:57</b></div>
+  <div id="bank" class="h"><p>🏦 BANK • sekarang</p><b>GAJI +RM2,800 💰</b></div>
+  <div id="skor" class="h"><div class="l">BIL 🧾</div><div id="sk">0 - 0</div><div class="r">GAJI 💵</div></div>
+  <div id="t1" class="tol h"><span>🏠 SEWA RUMAH</span><i>−RM900</i></div>
+  <div id="t2" class="tol h"><span>🚗 KERETA</span><i>−RM750</i></div>
+  <div id="t3" class="tol h"><span>📱 BIL TELEFON</span><i>−RM128</i></div>
+  <div id="t4" class="tol h"><span>🛒 PINJAMAN</span><i>−RM960</i></div>
+  <div id="t5" class="tol h"><span>📺 LANGGANAN</span><i>−RM58.80</i></div>
+  <div id="baki" class="h"><p>BAKI AKAUN</p><b>RM3.20</b></div>
+  <div id="stok" class="h">🚨 STOK KECEMASAN 🚨</div>
+  <div id="umur" class="h"><p>⏱️ UMUR GAJI</p><b id="ut">00:00</b></div>
+  <div id="car" class="h"><h1>🧾 RESIT GAJI</h1><p id="r1"><span>GAJI</span><span>RM2,800.00</span></p><p id="r2" class="m"><span>BIL</span><span>−RM2,796.80</span></p><p id="r3"><span>BAKI</span><span id="bk">RM3.20</span></p><p id="r4" class="g"><span>BAU</span><span>WANGI ✅</span></p></div>
+  <div id="sms" class="h"><span>📱 CAJ SMS BANK</span><i>−RM3.20</i></div>
+  <div id="ok" class="h">MISKIN TAPI WANGI 🧴</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t)),p2=n=>String(Math.floor(n)).padStart(2,"0");
+word("LAGI SATU MINIT... ⏳",.1,G.tukar,{y:1500,size:116,from:up,color:"#fff"});
+word("YES!!! 🎉",V(2.48),G.c3-.02,{y:1500,size:200,from:big,shake:1});
+word("GAJI MASUK!! 🤑",V(4.12),V(4.78),{y:1530,size:145,from:big});
+word("AKU KAYA!! 👑",V(4.80),G.raja-.02,{y:1500,size:160,from:big});
+word("JUTAWAN 30 SAAT 😎",G.raja+.1,G.bagi-.02,{y:1500,size:122,from:big});
+word("KICK OFF! ⚽",G.bagi+.02,V(7.44),{y:1500,size:165,from:big});
+word("GOL! SEWA RUMAH! ⚽",V(7.70),V(8.70),{y:1500,size:116,from:big});
+word("GOL! KERETA! ⚽",V(8.90),V(10.04),{y:1500,size:140,from:big});
+word("GOL! BIL TELEFON! ⚽",V(10.15),V(11.45),{y:1500,size:112,from:big});
+word("GOOOOL! PINJAMAN! ⚽",V(12.10),G.bola-.02,{y:1500,size:108,from:big,shake:1});
+word("GAJI KENA KEJAR! 🏃💨",G.bola+.1,G.c6-.02,{y:1500,size:112,from:big});
+word("ALAMAK... 😰",V(13.98),G.c7-.02,{y:1500,size:160,from:big});
+word("SAT, ADA LAGI! 🫵",V(14.62),V(15.46),{y:1500,size:132,from:big});
+word("HANG LUPA BAYAR! 😂",V(16.60),V(18.42),{y:1500,size:118,from:big});
+word("APA?!! 😱",V(18.44),V(19.40),{y:1500,size:190,from:big,shake:1});
+word("TINGGAL TIGA RINGGIT?! 💀",V(20.24),V(21.78),{y:1500,size:96,from:big});
+word("GAJI HIDUP 30 SAAT 🪦",V(21.80),G.dompet-.02,{y:1500,size:112,from:big});
+word("DALAM KENANGAN: GAJI 🥀",G.dompet+.1,G.ca-.02,{y:1500,size:100,from:up,color:"#fff"});
+word("TINGGAL NI JE LAST 😭",G.ca+.04,V(25.10),{y:1500,size:112,from:big});
+word("NASIB BAIK ADA STOK! 🧴",V(25.16),G.cc-.02,{y:1500,size:104,from:big});
+word("HANG MISKIN TAK PE... 🤝",G.cc+.02,V(28.00),{y:1500,size:104,from:up,color:"#fff"});
+word("JANGAN BAU BUSUK! 🤢",V(28.36),E-.03,{y:1500,size:112,from:big});
+show("#jam",0,G.c2-.02);
+show("#bank",V(3.30),G.c4-.02,{y:-500,opacity:0},.2);
+const S0=V(4.14),S1=V(23.10);
+show("#umur",S0,G.cb-.02,{x:400},.2);
+show("#skor",G.bagi+.04,G.bola-.02,{y:500,opacity:0},.2);
+tl.set("#skor",{visibility:"visible"},V(15.40)).set("#skor",{visibility:"hidden"},G.c8-.02);
+const gol=[V(7.70)+.45,V(8.90)+.45,V(10.15)+.45,V(12.10)+.45,V(16.90)];
+[["#t1",V(7.70),V(8.86)],["#t2",V(8.90),V(10.1)],["#t3",V(10.15),V(11.55)],["#t4",V(11.60),G.bola-.02],["#t5",V(15.46),G.c8-.02]].forEach(([q,a,b])=>show(q,a,b,{x:1000},.16,"power3.out"));
+gol.forEach(t=>tl.fromTo("#sk",{scale:1.7},{scale:1,duration:.25,ease:"back.out(2)",immediateRender:false},t));
+show("#baki",V(19.44),G.c9-.02,{scale:2.4,opacity:0},.16,"power3.in");
+show("#stok",G.cb+.05,G.cc-.02,{y:-300},.2);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3","#r4"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1,1.5][i]));
+show("#sms",E+2.35,E+3.35,{y:-400},.2);tl.fromTo("#bk",{scale:1.35},{scale:1,duration:.25,immediateRender:false},E+2.75);
+tl.set("#ok",{visibility:"visible"},E+3.4);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+3.4);
+function emo(c,x,y,s,q=0,a=1){cx.save();cx.globalAlpha=a;cx.translate(x,y);cx.rotate(q);cx.font=s+"px sans-serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(c,0,0);cx.restore()}
+start(T=>{
+  $("#jt").textContent=T>=G.tukar?"00:00:00":"11:59:"+p2(57+Math.min(2,T/(G.tukar/3)));$("#jt").style.color=T>=G.tukar?"#57e389":"#ff4d4d";
+  const u=30*cl((T-S0)/(S1-S0));$("#ut").textContent="00:"+p2(u+.001);$("#ut").style.color=u>=30?"#ff4d4d":u>18?"#ffb02e":"#57e389";
+  let n=0;gol.forEach(t=>n+=T>=t);$("#sk").textContent=n+" - 0";
+  if(T>=G.c2+.3&&T<G.raja)for(let i=0;i<26;i++){const v=700+500*rnd(i),t=T-G.c2-.3,y=-150-900*rnd(i+4)+v*t;if(y>1950)continue;const x=1080*rnd(i+9)+50*Math.sin(t*3+i);if(T<G.c3?x>230&&x<900&&y>120&&y<1050:x>430&&y>60&&y<1130)continue;emo(i%4?"💵":"🪙",x,y,90+50*rnd(i+2),Math.sin(t*4+i)*.6)}
+  gol.forEach((t0,j)=>{const t=T-t0;if(j<4&&t>=0&&t<.55)emo("💸",540+(j%2?-1:1)*(120+900*t),1190-700*t,150,.4*Math.sin(t*20),1-t)});
+  if(T>=G.cb+.05&&T<G.cc-.02){const p=T<O(25.7)?at(1000,1250,T):at(740,800,T);sparkles(T,G.cb,G.cc,p[0],p[1],300,12)}
+  if(T>=G.cc&&T<E){const p=at(O(28.5)>T?800:640,1000,T);sparkles(T,G.cc,E,p[0],p[1],230,9)}
+  $("#bk").textContent=T>=E+2.75?"RM0.00 💀":"RM3.20";$("#bk").style.color=T>=E+2.75?"#d81e2c":"#1b1b1b";
+});
+</script>
+</body>
+</html>
