@@ -117,3 +117,9 @@ Suara digerakkan 0.15 hingga 0.42s lebih awal ikut klip supaya padan dengan bibi
 
 Skit "rekod dulu baru makan" (36.0s): meter suhu burger jatuh dari 90°C ke -62°C, Polis Content, burger sampai ke langit, "Ketiak: The Movie", tahun 2085, pengesan tipu, dan kucing yang makan burger tu.
 Suara dalam video asal makin lambat daripada bibir (0.20s di awal, 0.57s di hujung), jadi setiap klip digerakkan ikut kadar itu. Tetapan dalam `skits/rkd.py` dan `skits/rkd.html`.
+
+## `output/nyamuk_lawak.mp4`
+
+Skit "nyamuk pun menyerah" (50.0s): darah VVIP dalam muzium, nyamuk masuk wad, zon larangan terbang, Kuasa Wangi, skuad nyamuk, dan Sijil Manusia Biasa.
+Babak Janna pakai Firea tiada dalam rakaman, jadi ia dibina daripada tangan tanpa muka, watak kartun dan gambar botol sebenar (`skits/firea.png`).
+Suara digerakkan 0.30 hingga 0.62s lebih awal ikut klip supaya padan dengan bibir. Tetapan dalam `skits/nym.py` dan `skits/nym.html`.

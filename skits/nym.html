@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#cnt{left:36px;top:84px;width:430px;padding:12px 24px 14px;border-radius:20px;border:6px solid #fff;color:#fff;background:#c92a2a}
+#cnt p{font-size:36px;line-height:48px;white-space:nowrap}#cn{font-size:88px;line-height:102px;white-space:nowrap}
+#zon{padding:6px 30px;font-size:58px;line-height:88px;white-space:nowrap;color:#fff;border-radius:18px;background:#1864ab;right:24px;top:1290px}
+#hero{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 46%,#fff 0,#ffd9ea 26%,#ef8dbb 60%,#a83670 100%)}
+#btl{left:330px;top:300px;width:420px;filter:drop-shadow(0 40px 50px rgba(90,10,50,.45))}
+#wg{left:120px;top:1400px;width:840px;padding:16px 34px 28px;background:#7a1f4f;border:7px solid #fff;border-radius:22px;color:#fff;font-size:62px;line-height:88px}#wg p{display:flex;justify-content:space-between;white-space:nowrap}
+.bar{height:28px;border-radius:14px;background:rgba(0,0,0,.35);overflow:hidden}.bar i{display:block;height:28px;background:#ffe14d}
+#car{left:90px;top:330px;width:900px;padding:44px 50px 46px;background:#fffef8;color:#1b1b1b;border-radius:14px;border:14px double #c79a2b;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#car h1{font-family:Marker;font-weight:400;font-size:54px;text-align:center;border-bottom:7px dashed #1b1b1b;padding-bottom:18px;margin-bottom:22px;white-space:nowrap}
+#car p{font-size:72px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#car #r2{color:#2b8a3e}#car #r3{color:#d81e2c}
+#ok{left:60px;top:1110px;width:960px;text-align:center;white-space:nowrap;font-size:78px;line-height:1.7;color:#d81e2c;border:14px solid #d81e2c;border-radius:24px;background:rgba(255,255,255,.96)}
+#nota{left:0;top:1420px;width:1080px;text-align:center;font-size:46px;line-height:60px;color:#fff;text-shadow:0 3px 10px #000}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="hero" class="h"></div>
+  <div id="rays" class="rays h"></div>
+  <img id="btl" class="h" src="assets/firea.png" />
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="cnt" class="h"><p>🦟 NYAMUK DATANG</p><div id="cn">0</div></div>
+  <div id="zon" class="h">⛔ ZON LARANGAN TERBANG</div>
+  <div id="wg" class="h"><p><span>✨ TAHAP WANGI</span><span id="wn">0%</span></p><div class="bar"><i id="wb"></i></div></div>
+  <div id="car" class="h"><h1>Sijil Manusia Biasa</h1><p id="r1"><span>🩸 DARAH</span><span>KELAS BIASA</span></p><p id="r2"><span>🧴 WANGI</span><span>100% ✅</span></p><p id="r3"><span>🦟 GIGITAN</span><span>1000 🔴</span></p></div>
+  <div id="ok" class="h">TAHNIAH, JANNA!! 😂</div>
+  <div id="nota" class="h">*Firea deodoran, bukan ubat nyamuk</div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("PAP! 💥",O(.30),O(1.28),{y:1500,size:190,from:big});
+word("ADUH!! 😖",O(1.84),G.c1-.02,{y:1500,size:170,from:big,shake:1});
+word("BANYAKNYA NYAMUK! 🦟",G.c1+.35,G.c2-.02,{y:1500,size:112,from:big});
+word("HANG TAK KENA?? 🤨",G.c2+.05,G.c3-.02,{y:1500,size:120,from:big});
+word("SIKIT PUN TAK 😌",G.c3+.05,G.c4-.02,{y:1500,size:135,from:up,color:"#fff"});
+word("DARAH KELAS TINGGI 👑",O(8.62),G.vvip-.02,{y:1500,size:112,from:big});
+word("NYAMUK TAK MAMPU 😭",G.vvip+.1,G.hidu-.02,{y:1690,size:115,from:big});
+word("*UHUK UHUK*",O(10.72),O(11.40),{y:1500,size:145,from:big,color:"#c8f04a",shake:1});
+word("DIA PENGSAN!! 😱",O(13.72),G.icu-.02,{y:1500,size:135,from:big});
+word("KRITIKAL... 🚑",G.icu+.08,G.c6-.02,{y:1500,size:145,from:big,color:"#fff"});
+word("PENAT JE TU 😌",O(15.98),G.serang-.02,{y:1500,size:140,from:big});
+word("DUDUK JAUH 😫",G.serang+.05,G.rapat-.02,{y:1500,size:140,from:big});
+word("GESER SIKIT... 👉",G.rapat+.05,G.rapat+.78,{y:1500,size:128,from:up,color:"#fff"});
+word("TERUS HILANG?! 😳",G.rapat+.85,G.c7-.02,{y:1500,size:128,from:big});
+word("HANG NI PASAL APA? 🙄",O(22.40),G.c8-.02,{y:1500,size:112,from:big});
+word("JAUH = BANYAK 🦟",O(25.30),O(26.66),{y:1500,size:125,from:big});
+word("DEKAT = HILANG 🤔",O(27.55),O(29.48),{y:1500,size:122,from:big});
+word("KENAPA?? 🧐",O(29.54),G.c9-.02,{y:1500,size:170,from:big});
+word("HA... AKU FAHAM ☝️",G.c9+.05,O(31.80),{y:1500,size:122,from:big});
+word("SAT, PAKAI DULU! 🏃",O(31.86),G.beg-.02,{y:1500,size:118,from:big});
+word("SENJATA RAHSIA 😏",G.beg+.15,G.wira-.02,{y:1500,size:128,from:big});
+word("MODE WANGI: ON! ✨",G.wira+.15,G.botol-.02,{y:1500,size:125,from:big,color:"#ff9ad1"});
+word("NYAMUK SEKAMPUNG!! 🚨",G.skuad+.08,G.c10-.02,{y:1500,size:106,from:big});
+word("ADOI! ADOI! 😵",G.c10+.05,O(33.62),{y:1500,size:150,from:big,shake:1});
+word("KENAPA AKU PULAK?! 😭",O(33.70),O(35.90),{y:1500,size:110,from:big});
+word("TAHNIAH! 🎉",G.c11+.02,O(36.92),{y:1500,size:165,from:big});
+word("JADI MANUSIA BIASA 🤝",O(36.98),E-.03,{y:1500,size:108,from:big});
+show("#cnt",G.serang+.03,G.c7,{x:-560},.2,"power3.out");
+tl.set("#cnt",{visibility:"visible"},O(25.20)).set("#cnt",{visibility:"hidden"},G.c9);
+tl.set("#cnt",{visibility:"visible"},G.c10).set("#cnt",{visibility:"hidden"},G.c11);
+show("#zon",G.rapat+.7,G.c7-.02,{scale:.2,opacity:0},.2);
+show("#hero",G.botol,G.skuad);
+tl.set("#rays",{visibility:"visible"},G.botol).set("#rays",{visibility:"hidden"},G.skuad);
+show("#btl",G.botol,G.skuad,{y:900,scale:.4,opacity:0,rot:0},.32);
+show("#wg",G.botol+.3,G.skuad,{y:500},.22);
+show("#car",E+.02,null,{y:-1500},.42,"back.out(1.1)");
+["#r1","#r2","#r3"].forEach((q,i)=>tl.fromTo(q,{opacity:0,x:-300},{opacity:1,x:0,duration:.2},E+[.4,.75,1.1][i]));
+tl.set("#ok",{visibility:"visible"},E+1.9);tl.fromTo("#ok",{scale:2.6,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:-4,duration:.15,ease:"power3.in"},E+1.9);
+tl.set("#nota",{visibility:"visible"},E+.6);
+const rays=$("#rays"),btl=$("#btl"),cnt=$("#cnt"),cn=$("#cn");
+function mosq(x,y,s,q=0,f=1){const k=s/100;cx.save();cx.translate(x,y);cx.rotate(q);cx.scale(k*f,k);cx.lineCap="round";cx.lineJoin="round";
+  const w=.35*Math.sin(tl.time()*60+x);cx.strokeStyle="#1d1512";cx.lineWidth=4;
+  for(const g of [-.55+w,-1.15-w]){cx.save();cx.rotate(g);cx.fillStyle="rgba(225,245,255,.88)";cx.beginPath();cx.ellipse(34,0,36,13,0,0,7);cx.fill();cx.stroke();cx.restore()}
+  cx.lineWidth=5;for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(-6+13*i,8);cx.lineTo(-14+20*i,28);cx.lineTo(-8+22*i,46);cx.stroke()}
+  cx.lineWidth=5;cx.fillStyle="#d8342c";cx.beginPath();cx.ellipse(32,14,34,13,.32,0,7);cx.fill();cx.stroke();cx.fillStyle="#6b4a3a";cx.beginPath();cx.arc(0,0,17,0,7);cx.fill();cx.stroke();
+  cx.beginPath();cx.arc(-24,4,16,0,7);cx.fill();cx.stroke();cx.lineWidth=6;cx.beginPath();cx.moveTo(-36,12);cx.lineTo(-62,32);cx.stroke();
+  cx.lineWidth=3;for(const e of [-31,-17]){cx.fillStyle="#fff";cx.beginPath();cx.arc(e,-6,10,0,7);cx.fill();cx.stroke();cx.fillStyle="#111";cx.beginPath();cx.arc(e-3,-4,4.5,0,7);cx.fill()}cx.restore()}
+// n mosquitoes circling a source point; u=1 blows them all out of the frame
+function swarm(T,px,py,R,n,u=0){const p=at(px,py,T);for(let i=0;i<n;i++){const v=2.2+2*rnd(i+4),q=rnd(i)*6.283+T*v*(i%2?1:-1),k=R*(1+.45*rnd(i+9)+.07*Math.sin(T*9+i))*(1+u*4);
+  mosq(p[0]+k*Math.cos(q),p[1]+k*Math.sin(q)+14*Math.sin(T*21+i),72+40*rnd(i+3),.25*Math.sin(T*17+i),Math.cos(q)>0?1:-1)}}
+start(T=>{
+  if(T<G.c2)swarm(T,T<G.pipi?700:T<G.c1?860:480,T<G.pipi?400:650,T<G.pipi?430:T<G.c1?430:360,T<G.c1?6:9);
+  // one mosquito approaches Janna, coughs and drops
+  if(T>=G.hidu&&T<G.kutip){const t=T-G.hidu,a=cl(t/.85),f=cl((t-1.2)/.35),x=60+300*a,y=420+260*a+40*Math.sin(t*14)*(1-f)+f*f*1300;
+    if(t>.6&&t<1.25){cx.fillStyle="rgba(150,230,60,.55)";for(let i=0;i<9;i++){cx.beginPath();cx.arc(x+90+60*Math.cos(i*2.1+T*5),y+50*Math.sin(i*1.7+T*4),22+14*rnd(i),0,7);cx.fill()}}
+    mosq(x+(t>.85&&t<1.25?10*Math.sin(t*70):0),y,210,f*7,-1)}
+  if(T>=G.kutip&&T<O(12.12)){const p=at(690,1590,T);mosq(p[0],p[1],120,3.1)}
+  // Alia alone: a crowd. Next to Janna: the crowd is blown away by a shield
+  if(T>=G.serang+.03&&T<G.rapat)swarm(T,560,700,360,14);
+  if(T>=G.rapat&&T<G.rapat+1.0)swarm(T,480,700,360,14,Math.pow(cl((T-G.rapat-.62)/.36),2));
+  if(T>=G.rapat+.6&&T<G.c7){const u=cl((T-G.rapat-.6)/.3),p=at(810,800,T);cx.save();cx.strokeStyle="#6fd0ff";cx.lineWidth=12;cx.shadowColor="#6fd0ff";cx.shadowBlur=40;cx.fillStyle="rgba(110,208,255,.13)";
+    cx.beginPath();cx.arc(p[0],p[1],620*u+12*Math.sin(T*9),0,7);cx.fill();cx.stroke();cx.restore()}
+  if(T>=O(25.20)&&T<O(27.55)+.4){const u=Math.pow(cl((T-O(27.55))/.4),2);swarm(T,380,720,340,10,u)}
+  const c=T<G.c7?(T<G.rapat+.62?Math.round(47*cl((T-G.serang)/.9)):0):T<G.c9?(T<O(27.60)?47:0):Math.round(47+953*cl((T-G.c10)/2.4));
+  cn.textContent=c+" EKOR"+(c?"":" ✅");cnt.style.background=c?"#c92a2a":"#2f9e44";
+  if(T>=G.c10&&T<G.c11)swarm(T,530,640,370,22);
+  if(T>=G.botol&&T<G.skuad){const t=T-G.botol,u=cl((t-.35)/1.4);rays.style.left="540px";rays.style.top="840px";rays.style.rotate=T*30+"deg";rays.style.scale=1.6;rays.style.opacity=.5;
+    btl.style.rotate=(t<.45?0:(t<1.7?13*Math.sin((t-.45)*10.4):0))+"deg";btl.style.translate="0 "+(t<.45||t>1.7?0:70*Math.sin((t-.45)*20.8))+"px";
+    $("#wn").textContent=Math.round(u*100)+"%";$("#wb").style.width=u*100+"%";sparkles(T,G.botol,G.skuad,540,820,560,22)}
+  sparkles(T,G.beg+.3,G.wira,560,620,420,12);
+  if(T>=E+2.4){const t=T-E-2.4;mosq(1180-520*cl(t/1.1),1050+60*Math.sin(t*9),150,.2*Math.sin(t*20))}
+});
+</script>
+</body>
+</html>
