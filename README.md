@@ -150,6 +150,6 @@ Suara digerakkan 0.20 hingga 0.50s lebih awal ikut klip supaya padan dengan bibi
 
 ## Laporan kualiti udara (`skits/lku.py`, `skits/lku.html`)
 
-`output/laporan_kualiti_udara_lawak.mp4` (59.5 s). Siaran langsung TV HIDUNG: meter bau rendah dekat pokok, meletup 999+ dekat saksi.
+`output/laporan_kualiti_udara_lawak.mp4` (60.0 s, versi kedua: kapsyen 40 jadi 9, gambar gaya foto, babak rawatan suspek). Siaran langsung TV HIDUNG: meter bau rendah dekat pokok, meletup 999+ dekat saksi.
 Subtitle asal (bawah) dipotong keluar, jeda dipendekkan, dan suara diawalkan ikut bacaan SyncNet setiap klip (0.10–0.32 s).
 Meter, angka dan komen live semuanya rekaan untuk lawak. Bunyi meme (`m_*`) tiada lesen dan tidak disimpan dalam repo.
