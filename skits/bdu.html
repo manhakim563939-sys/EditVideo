@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+
+#bat{left:60px;top:56px;width:960px;padding:14px 32px 24px;border-radius:30px;background:rgba(16,19,28,.94);border:6px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#bat p{display:flex;justify-content:space-between;font-size:64px;line-height:88px;white-space:nowrap}
+#cel{position:relative;height:60px;border-radius:16px;background:#39404f;overflow:hidden}#isi{position:absolute;left:0;top:0;height:60px;width:100%;background:#2fc46b}
+.pg{left:120px;top:1190px;width:840px;text-align:center;white-space:nowrap;font-size:118px;line-height:1.5;color:#d81e2c;border:14px solid #d81e2c;border-radius:26px;background:rgba(255,255,255,.96)}
+.kad{left:110px;top:1160px;width:860px;padding:16px 36px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kad p{font-size:58px;line-height:80px;color:#555;white-space:nowrap}.kad b{display:block;font-weight:400;font-size:112px;line-height:140px;white-space:nowrap}
+#jar{left:60px;top:56px;width:960px;padding:14px 34px 20px;border-radius:30px;background:rgba(16,19,28,.94);border:6px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+#jar p{display:flex;justify-content:space-between;font-size:64px;line-height:92px;white-space:nowrap}
+.bub{left:50px;width:980px;padding:22px 30px 34px;border-radius:70px;border:10px solid #111;background:#fff;color:#111;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.bub:before{content:"";position:absolute;left:470px;top:-74px;border:38px solid transparent;border-top:0;border-bottom:74px solid #111}
+.bub:after{content:"";position:absolute;left:482px;top:-48px;border:26px solid transparent;border-top:0;border-bottom:52px solid #fff}
+.bub b{display:block;font-weight:400;font-size:190px;line-height:220px;color:#d81e2c;white-space:nowrap}.bub i{display:block;font-style:normal;font-size:112px;line-height:140px;white-space:nowrap}
+#nam{left:60px;top:70px;padding:4px 40px 8px;border-radius:24px;background:#d9466e;font-size:84px;line-height:110px;white-space:nowrap;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#res{left:46px;top:1120px;width:790px;padding:16px 34px 22px;border-radius:26px;background:#fffdf2;color:#1b1b1b;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+#res p{display:flex;justify-content:space-between;font-size:74px;line-height:104px;white-space:nowrap}#res s{color:#999;text-decoration-color:#d81e2c;text-decoration-thickness:10px}#res i{font-style:normal;color:#d81e2c}
+#slip{left:60px;top:200px;width:960px;padding:34px 44px 34px;background:#fffdf5;color:#1b1b1b;border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+#slip h1{font-weight:400;font-size:96px;line-height:126px;text-align:center;border-bottom:6px solid #1b1b1b;padding-bottom:10px;margin-bottom:14px;white-space:nowrap}
+#slip p{font-size:76px;line-height:1.65;display:flex;justify-content:space-between;white-space:nowrap}#slip i{font-style:normal;color:#d81e2c}#slip .g{color:#138a3d}
+#slip small{display:block;margin-top:14px;font-size:44px;line-height:60px;color:#777;text-align:center;white-space:nowrap}
+#p2{top:1400px}#p5{top:520px}
+#bt{position:absolute;left:400px;top:990px;height:330px;width:auto;filter:drop-shadow(0 0 40px rgba(255,216,74,.9))}
+#noti{left:50px;top:1360px;width:980px;padding:18px 34px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#noti p{font-size:60px;line-height:84px;color:#138a3d;white-space:nowrap}#noti b{display:block;font-weight:400;font-size:88px;line-height:120px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="bat" class="h"><p><span>🔋 NYAWA ALIA</span><span id="pct">40%</span></p><div id="cel"><div id="isi"></div></div></div>
+  <div id="p1" class="pg h">PENGSAN KE-1 😵</div><div id="p2" class="pg h">PENGSAN KE-2 😵</div><div id="p3" class="pg h">PENGSAN KE-3 😵</div><div id="p4" class="pg h">PENGSAN KE-4 💀</div><div id="p5" class="pg h">PENGSAN KE-5 💀</div>
+  <div id="jur" class="kad h"><p>📞 TALIAN BANTUAN</p><b>KAWAN JURURAWAT</b></div>
+  <div id="cm" class="kad h"><p>📏 JARAK DARI PESAKIT</p><b style="color:#d81e2c">3 CM 😬</b></div>
+  <div id="set" class="kad h"><p>🏅 KAWAN PALING SETIA</p><b id="pun" style="color:#d81e2c;font-size:96px">JUGA PUNCA PENGSAN</b></div>
+  <div id="jar" class="h"><p><span>👣 JARAK JANNA</span><span id="lk">0 LANGKAH</span></p><p><span>💨 UDARA ALIA</span><span id="ud">BAHAYA 🤢</span></p></div>
+  <div id="nam" class="h">JANNA 🤩</div>
+  <div id="b1" class="bub h" style="top:1230px"><b>AJAIB!!! 😱</b><i id="b1i">HANG DAH SEDAR!</i></div>
+  <div id="b2" class="bub h" style="top:1290px"><b style="font-size:140px;line-height:176px">ALHAMDULILLAH!</b><i>MAI AKU PELUK! 🤗</i></div>
+  <div id="res" class="h"><p><span>🧴 UBAT</span><span>FIREA</span></p><p><span>PESAKIT</span><span><s>ALIA</s> <i id="rj">JANNA</i></span></p></div>
+  <div id="slip" class="h"><h1>📋 LAPORAN PENGSAN</h1><p id="s1"><span>JUMLAH</span><i>5 KALI</i></p><p id="s2"><span>PUNCA</span><span id="s2a">CUACA PANAS ☀️</span></p><p id="s3"><span>PUNCA SEBENAR</span><i>JANNA 🫵</i></p><p id="s4" class="g"><span>LANGKAH SELAMAT</span><span>FIREA ✅</span></p><small>*Firea deodoran, bukan ubat pengsan</small></div>
+  <img id="bt" class="h" src="assets/firea.png" alt="" />
+  <div id="noti" class="h"><p>📞 KAWAN JURURAWAT PULAK:</p><b id="nb">PENGSAN IKUT TELEFON 💀</b></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("PANASNYA HARI NI! 🥵",V(.92),V(2.30),{y:1500,size:120,from:big});
+word("ALIA TUMBANG! 😵",O(2.45),G.a1-.02,{y:1500,size:140,from:big});
+word("AAA... 🫠",V(4.30),G.c2-.34,{y:1500,size:170,from:up,color:"#fff"});
+word("ALIA! HANG OKEY TAK NI?!",V(5.66),V(7.08),{y:1500,size:102,from:big});
+word("OKSIGEN! OKSIGEN! 💨",V(7.12),G.lari-.02,{y:1500,size:120,from:big});
+word("OKSIGEN PUN LARI 🏃",G.lari+.1,G.w1-.02,{y:1540,size:126,from:big});
+word("EH, DAH SEDAR! 😃",O(8.60),O(9.68),{y:1500,size:136,from:big});
+word("BAU APA TU...? 🤢",O(9.78),O(10.60),{y:1500,size:136,from:up,color:"#fff"});
+word("EH DIA DAH SEDAR NI!",V(11.86),V(13.36),{y:1500,size:120,from:big});
+word("KENA KIPAS LAGI KUAT! 💪",V(13.42),G.kipas-.02,{y:1500,size:104,from:big});
+word("TAHAP KIPAS: TAUFAN 🌪️",G.kipas+.1,G.w2-.02,{y:1540,size:110,from:big,shake:1});
+word("KETIAK KUASA TURBO 💥",O(16.42),G.d1-.02,{y:1500,size:114,from:big});
+word("TALIAN KECEMASAN ☎️",G.d1+.06,G.c4-.02,{y:1500,size:122,from:big});
+word("HELO! 😰",V(19.36),V(19.76),{y:1500,size:170,from:big});
+word("BOLEH TOLONG AKU DAK?",V(19.80),V(20.84),{y:1500,size:112,from:up,color:"#fff"});
+word("KAWAN AKU NI PENGSAN 😵",V(20.92),V(22.84),{y:1500,size:104,from:big});
+word("LEPAS TU DIA SEDAR 😃",V(22.88),V(24.16),{y:1500,size:112,from:big});
+word("PAS TU PENGSAN BALIK! 😵",V(24.32),V(25.78),{y:1500,size:102,from:big});
+word("NAK BUAT MACAM MANA?! 😭",V(25.84),G.c5-.02,{y:1500,size:102,from:big});
+word("HANG DUDUK DEKAT MANA? 🤔",V(26.94),G.c6-.18,{y:1500,size:98,from:up,color:"#fff"});
+word("DEKAT SANGAT NI! 🤏",V(28.64),V(29.52),{y:1500,size:126,from:big});
+word("TAK MAHU TINGGAL DIA",V(29.58),V(30.76),{y:1500,size:120,from:up,color:"#fff"});
+word("SORANG-SORANG 🥺",V(30.80),G.c7-.12,{y:1500,size:136,from:big});
+word("CUBA UNDUR 2-3 LANGKAH 👣",V(32.12),G.u1-.02,{y:1500,size:98,from:up,color:"#fff"});
+[["SATU 👣",34.05,34.53],["DUA 👣",34.55,34.98],["TIGA! 👣",35.0,35.2]].forEach(([s,a,b])=>word(s,O(a),b>35.1?G.s1-.02:O(b),{y:1500,size:170,from:big}));
+word("TERUS SEGAR! ✨",G.s1+.45,G.ajaib-.02,{y:1500,size:150,from:big});
+word("JANNA DEKAT BALIK... 🚨",G.u2+.04,G.w3-.02,{y:1500,size:106,from:big});
+word("JANGAN MAI DEKAT! 🫸",G.w3+.04,O(38.58),{y:1500,size:118,from:big,shake:1});
+word("NI UBAT AKU... 🫴",V(39.82),V(40.96),{y:1500,size:136,from:up,color:"#fff"});
+word("TAPI AKU RASA...",V(41.02),V(41.86),{y:1500,size:136,from:up,color:"#fff"});
+word("HANG YANG KENA PAKAI! 🫵",V(41.90),G.c9-.02,{y:1500,size:102,from:big});
+word("OOO... AKU RUPANYA 😳",O(44.0),E-.03,{y:1500,size:112,from:big});
+show("#bat",.25,G.c2-.36,{y:-400},.25);[["w1","c3",.02],["w2","d1",.02],["s1","ajaib",.02],["w3","c8",.02]].forEach(([a,b,q])=>tl.set("#bat",{visibility:"visible"},G[a]+.02).set("#bat",{visibility:"hidden"},G[b]-q));
+const pg=(q,a,b)=>show(q,a,b,{scale:2.6,opacity:0,rotation:-18,rot:-4},.15,"power3.in");
+pg("#p1",O(4.40),G.c2-.36);pg("#p2",O(10.64),G.c3-.02);pg("#p3",O(15.33),O(15.95));pg("#p4",O(16.33),G.d1-.02);pg("#p5",O(38.64),G.c8-.12);
+show("#jur",G.c5+.04,G.c6-.18,{y:500,opacity:0},.2);tl.set("#jur",{visibility:"visible"},G.c7+.02).set("#jur",{visibility:"hidden"},G.u1-.02);
+show("#cm",V(29.10),V(30.70),{y:500,opacity:0},.2);
+show("#set",V(30.80),G.c7-.12,{y:500,opacity:0},.2);tl.set("#pun",{autoAlpha:0},0).set("#pun",{autoAlpha:1},V(31.32));tl.fromTo("#pun",{scale:2.4},{scale:1,duration:.15,ease:"power3.in"},V(31.32));
+show("#jar",G.u1+.04,G.s1-.02,{y:-400},.2);tl.set("#jar",{visibility:"visible"},G.u2+.02).set("#jar",{visibility:"hidden"},G.w3-.02);
+show("#nam",G.ajaib+.12,G.u2-.02,{x:-600},.2);
+show("#b1",G.ajaib+.25,G.peluk-.04,{scale:.2,opacity:0},.22);tl.set("#b1i",{autoAlpha:0},0).set("#b1i",{autoAlpha:1},G.ajaib+1.0);tl.fromTo("#b1i",{scale:.3},{scale:1,duration:.18,ease:"back.out(2)"},G.ajaib+1.0);
+show("#b2",G.peluk+.15,G.u2-.04,{scale:.2,opacity:0},.2);
+show("#res",V(41.10),G.c9-.02,{x:-900},.2);tl.set("#rj",{autoAlpha:0},0).set("#rj",{autoAlpha:1},V(42.10));tl.fromTo("#rj",{scale:3},{scale:1,duration:.14,ease:"power3.in"},V(42.10));
+show("#slip",E+.02,null,{y:-1500},.4,"back.out(1.1)");
+[["#s1",.55],["#s2",1.0],["#s3",1.75],["#s4",2.35]].forEach(([q,t])=>{tl.set(q,{autoAlpha:0},0).set(q,{autoAlpha:1},E+t);tl.fromTo(q,{x:-200},{x:0,duration:.18,ease:"back.out(2)"},E+t)});
+tl.set("#s2a",{textDecoration:"line-through",color:"#999"},E+1.75);
+show("#bt",E+2.35,null,{scale:.2,opacity:0},.25);
+show("#noti",E+3.3,null,{y:700},.2);tl.set("#nb",{autoAlpha:0},0).set("#nb",{autoAlpha:1},E+4.25);tl.fromTo("#nb",{scale:2.4},{scale:1,duration:.15,ease:"power3.in"},E+4.25);
+// battery: [output time, percent]
+const K=[[0,38],[V(1.4),24],[O(2.4),12],[O(3.6),2],[O(4.4),0],[G.w1,0],[O(8.6),8],[O(9.5),71],[O(9.8),71],[O(10.64),0],[G.w2,34],[O(15.1),40],[O(15.35),0],[O(15.7),0],[O(15.95),46],[O(16.15),46],[O(16.35),0],[G.s1,1],[G.s1+.2,1],[G.s1+1.0,100],[G.ajaib,100],[G.w3,58],[O(38.64),0],[E+9,0]];
+function graf(T){const a=V(20.92),b=G.c5-.02;if(T<a||T>=b)return;cx.save();cx.fillStyle="rgba(255,255,255,.97)";cx.beginPath();cx.roundRect(60,1090,960,390,30);cx.fill();
+  cx.fillStyle="#111";cx.font="58px Bangers, 'Noto Color Emoji'";cx.textBaseline="middle";cx.fillText("📈 GRAF ALIA HARI NI",100,1138);cx.font="46px Bangers, 'Noto Color Emoji'";cx.fillStyle="#138a3d";cx.fillText("SEDAR",100,1240);cx.fillStyle="#d81e2c";cx.fillText("PENGSAN",100,1420);
+  cx.strokeStyle="#ddd";cx.lineWidth=4;[1240,1420].forEach(y=>{cx.beginPath();cx.moveTo(280,y);cx.lineTo(980,y);cx.stroke()});
+  const k=[[20.92,280,1240],[22.05,410,1240],[22.45,470,1420],[23.50,600,1420],[23.85,650,1240],[24.75,760,1240],[25.15,815,1420],[25.80,890,1420]];
+  cx.strokeStyle="#d81e2c";cx.lineWidth=14;cx.lineJoin=cx.lineCap="round";cx.beginPath();cx.moveTo(k[0][1],k[0][2]);let p=k[0];
+  for(let i=1;i<k.length;i++){const t0=V(k[i-1][0]),t1=V(k[i][0]),u=cl((T-t0)/(t1-t0));if(u<=0)break;p=[0,k[i-1][1]+(k[i][1]-k[i-1][1])*u,k[i-1][2]+(k[i][2]-k[i-1][2])*u];cx.lineTo(p[1],p[2])}
+  cx.stroke();cx.font="80px 'Noto Color Emoji'";cx.textAlign="center";cx.fillText(p[2]>1330?"😵":"😃",p[1]+20,p[2]);if(T>V(25.84)){cx.font="130px Bangers";cx.fillStyle="#111";cx.fillText("?",970,1330)}cx.restore()}
+start(T=>{
+  let i=0;while(i<K.length-2&&K[i+1][0]<=T)i++;const v=K[i][1]+(K[i+1][1]-K[i][1])*cl((T-K[i][0])/(K[i+1][0]-K[i][0])),q=Math.round(v);
+  $("#pct").textContent=q+"%";const b=$("#isi");b.style.width=Math.max(v,0)+"%";b.style.background=v<25?"#e4303d":v<60?"#ffb02e":"#2fc46b";
+  const n=T<G.s1?[34.05,34.55,35.0].filter(t=>T>=O(t)).length:3-[36.75,37.15,37.55].filter(t=>T>=O(t)).length;
+  $("#lk").textContent=n+" LANGKAH";const u=$("#ud");u.textContent=["BAHAYA 🤢","BUSUK 😖","BOLEH LAH 😐","SEGAR 🌸"][n];u.style.color=["#ff5d6a","#ffb02e","#ffe14d","#57e389"][n];
+  graf(T);
+  sparkles(T,G.s1+.2,G.ajaib,...at(400,1000,T),330,12);sparkles(T,V(39.9),V(41.05),...at(1000,1050,T),220,9);
+});
+</script>
+</body>
+</html>

@@ -141,3 +141,9 @@ Botol dalam rakaman diganti dengan Firea dalam tiga syot (`skits/azm_swap.py`) s
 Suara digerakkan 0.24 hingga 0.30s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 0.8 dB selepas render. Tetapan dalam `skits/azm.py` dan `skits/azm.html`.
 
 Rakaman mentah "kualiti udara taman" (`output/taman_udara_suara_betul.mp4`): suara sahaja dibetulkan. Audio asal lewat 0.08s di awal dan bertambah pada setiap sambungan klip hingga 0.74s di hujung; setiap klip digerakkan ikut nilainya sendiri. Gambar tidak diubah.
+
+## `output/bagi_dia_udara_lawak.mp4`
+
+Skit "bagi dia udara" (54.0s): nyawa Alia jadi bateri yang jatuh setiap kali Janna dekat, oksigen lari bawa beg, kipas tahap taufan, graf sedar/pengsan masa telefon, dan laporan pengsan di hujung.
+Babak Janna kagum tidak sempat dirakam. Dua gambar kartun dengan belon kata ("AJAIB! HANG DAH SEDAR!", "MAI AKU PELUK!") dan kad jarak 3 ke 0 langkah menyambung cerita antara Alia segar dan Janna dekat balik.
+Suara digerakkan 0.20 hingga 0.50s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 1.3 dB selepas render. Tetapan dalam `skits/bdu.py` dan `skits/bdu.html`.
