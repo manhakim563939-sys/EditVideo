@@ -139,3 +139,5 @@ Suara digerakkan 0.28 hingga 0.37s lebih awal ikut klip supaya padan dengan bibi
 Skit "azam tahun baru" (44.5s): senarai azam jadi fotostat, tabung ayam yang lapar, mesin masa undur sampai lukisan gua zaman batu, treadmill yang merindu, dan slip keputusan F, F, F, A+.
 Botol dalam rakaman diganti dengan Firea dalam tiga syot (`skits/azm_swap.py`) sebelum suntingan dibuat.
 Suara digerakkan 0.24 hingga 0.30s lebih awal ikut klip supaya padan dengan bibir. Audio akhir diturunkan 0.8 dB selepas render. Tetapan dalam `skits/azm.py` dan `skits/azm.html`.
+
+Rakaman mentah "kualiti udara taman" (`output/taman_udara_suara_betul.mp4`): suara sahaja dibetulkan. Audio asal lewat 0.08s di awal dan bertambah pada setiap sambungan klip hingga 0.74s di hujung; setiap klip digerakkan ikut nilainya sendiri. Gambar tidak diubah.
