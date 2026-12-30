@@ -153,3 +153,9 @@ Suara digerakkan 0.20 hingga 0.50s lebih awal ikut klip supaya padan dengan bibi
 `output/laporan_kualiti_udara_lawak.mp4` (60.0 s, versi kedua: kapsyen 40 jadi 9, gambar gaya foto, babak rawatan suspek). Siaran langsung TV HIDUNG: meter bau rendah dekat pokok, meletup 999+ dekat saksi.
 Subtitle asal (bawah) dipotong keluar, jeda dipendekkan, dan suara diawalkan ikut bacaan SyncNet setiap klip (0.10–0.32 s).
 Meter, angka dan komen live semuanya rekaan untuk lawak. Bunyi meme (`m_*`) tiada lesen dan tidak disimpan dalam repo.
+
+## Undur sikit lagi (`skits/usl.py`, `skits/usl.html`)
+
+`output/undur_sikit_lagi_lawak.mp4` (45.5 s). Kamera kesan ketiak dan minta undur, meter jarak naik dari 1 m sampai bulan, panggilan roaming, ketiak ditutup macam peti besi, dan galeri Alia yang kosong.
+Subtitle asal (atas) dipotong keluar. Suara diawalkan 0.20–0.38 s ikut klip; klip muka depan disahkan dengan SyncNet, klip jauh dan tangan di mulut dianggar ikut bibir. Audio akhir diturunkan 1.4 dB.
+Gambar gunung, bulan, satelit dan peti dijana AI (z_image). Bunyi meme (`m_*`) tiada lesen dan tidak disimpan dalam repo.
