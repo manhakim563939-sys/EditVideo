@@ -160,3 +160,4 @@ Meter, angka dan komen live semuanya rekaan untuk lawak. Bunyi meme (`m_*`) tiad
 Subtitle asal (atas) dipotong keluar. Suara diawalkan 0.20–0.38 s ikut klip; klip muka depan disahkan dengan SyncNet, klip jauh dan tangan di mulut dianggar ikut bibir. Audio akhir diturunkan 1.4 dB.
 Gambar gunung, bulan, satelit dan peti dijana AI (z_image). Bunyi meme (`m_*`) tiada lesen dan tidak disimpan dalam repo.
 Versi kedua: sepuluh zoom masuk ikut punchline (0.28 s, 1.32x hingga 2.3x), dan zoom lebih kuat pada gambar satelit.
+Versi ketiga: gambar gunung dan bulan guna muka Alia, dan gambar peti guna muka Janna (GPT Image 2.6 Flare, rujukan frame video asal). Gambar satelit kekal z_image.
