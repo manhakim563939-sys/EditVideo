@@ -168,3 +168,8 @@ Versi ketiga: gambar gunung dan bulan guna muka Alia, dan gambar peti guna muka 
 
 Sketsa "peluk pokok" (57.5 saat). Babak Janna sebak ("Dia dengar aku... dia faham aku!") tiada dalam rakaman, jadi ia dibina daripada gambar dan kapsyen gaya slot drama. Gambar Janna, Alia dan pokok botak dibuat dengan GPT Image 2.6 Flare guna frame video asal; ribut, banjir, kemarau dan bunga ros dengan z_image.
 Bunga kecil dalam rakaman diganti dengan ros besar oleh `skits/pkp_swap.py` (jejak gerakan tangan) sebelum suntingan dibuat. Tetapan dalam `skits/pkp.py` dan `skits/pkp.html`. Audio akhir diturunkan 1.4 dB. Meter daun dan bahasa pokok rekaan untuk lawak.
+
+## output/sesat_dalam_taman_lawak.mp4
+
+Sketsa "sesat dalam taman" (51.9 saat). Rakaman asal taman yang cerah ditukar jadi suram dari babak kedua oleh `skits/sst_suram.py`: langit diganti dengan langit hutan (z_image) yang ikut gerakan kamera, latar disejukkan dan dikabuskan, pelakon dan botol kekal jelas. Selepas itu semua bingkai suram dicerahkan sedikit (`eq=gamma=1.18:saturation=1.06`) sebelum disambung dengan 4.76 saat pertama yang asal.
+Gambar "3 jam kemudian", "Inspektor Hidung" dan "1 tahun kemudian" dibuat dengan GPT Image 2.6 Flare guna frame video asal; pokok kembar dan kereta di pintu keluar dengan z_image. Tetapan dalam `skits/sst.py` dan `skits/sst.html`. Audio akhir diturunkan 1.4 dB. "Janna Maps" dan jarak pintu keluar rekaan untuk lawak.

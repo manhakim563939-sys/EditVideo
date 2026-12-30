@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#hud{left:44px;top:50px;padding:14px 34px 20px;border-radius:30px;background:rgba(10,14,20,.88);box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap}#hud p{font-size:46px;line-height:64px;color:#9fd0ff}#hud b{display:block;font-weight:400;font-size:80px;line-height:102px;color:#fff}
+#isy{position:absolute;right:30px;top:20px}
+#hut{left:0;top:1310px;width:1080px;text-align:center}
+.cop{left:90px;top:1380px;width:900px;height:200px;border:16px solid #ff3d3d;border-radius:28px;background:rgba(255,255,255,.95);color:#d81e2c;font-size:88px;line-height:164px;text-align:center;white-space:nowrap}
+.trn{width:300px;text-align:center;font-size:160px;line-height:180px}.trn p{display:block;width:max-content;margin:0 auto;padding:2px 24px 10px;border-radius:16px;background:#ffe14d;color:#111;font-size:50px;line-height:74px;white-space:nowrap}
+.kad{left:90px;top:1330px;width:900px;padding:18px 36px 26px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kad p{font-size:58px;line-height:82px;color:#555;white-space:nowrap}.kad b{display:block;font-weight:400;font-size:104px;line-height:136px;white-space:nowrap}
+#sb{left:90px;top:1450px;width:900px;padding:14px 36px 34px;border-radius:32px;background:rgba(10,14,20,.9)}#sb p{font-size:62px;line-height:92px;white-space:nowrap}#sb p b{font-weight:400;float:right}#sb div{position:relative;height:44px;border-radius:22px;background:#3a3f4b;overflow:hidden}#sb i{position:absolute;left:0;top:0;height:44px;width:828px;border-radius:22px;background:#5be36a;transform-origin:0 50%}
+#toa{left:90px;top:1400px;width:900px;padding:20px 40px 28px;border-radius:32px;background:rgba(25,28,36,.95);white-space:nowrap}#toa p{font-size:104px;line-height:136px}#toa b{display:block;font-weight:400;font-size:58px;line-height:80px;color:#ff8f8f}
+#ks{border-color:#17a34a;color:#17a34a;top:1230px}#kt{top:1460px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="hud" class="h"><p id="h1">🧭 JANNA MAPS</p><b id="h2">PINTU KELUAR: 50 M</b></div>
+  <div id="c7k" class="cop h">POKOK SAMA: KALI KE-7</div>
+  <div id="p1" class="trn h" style="left:112px;top:560px">😐<p>POKOK A</p></div>
+  <div id="p2" class="trn h" style="left:522px;top:860px">😐<p>POKOK A</p></div>
+  <div id="p3" class="trn h" style="left:690px;top:480px">😐<p>POKOK A JUGA</p></div>
+  <div id="lb" class="kad h"><p>🧭 LALUAN BAHARU DIJUMPAI</p><b>IKUT BAU JANNA 👃</b></div>
+  <div id="sb" class="h"><p>👃 ISYARAT BAU <b id="sn">100%</b></p><div><i id="si"></i></div></div>
+  <div id="e4" class="kad h"><p>⚠️ RALAT 404</p><b style="color:#d81e2c">BAU TAK DIJUMPAI</b></div>
+  <div id="ks" class="cop h">MARUAH: SELAMAT ✅</div>
+  <div id="kt" class="cop h">KITA: SESAT ❌</div>
+  <div id="toa" class="h"><p>🗑️ JALAN BALIK</p><b>telah dipadam oleh Janna</b></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t)),hit={scale:2.2,opacity:0,rot:-5};
+show("#hud",.4,G.sesat-.02,{x:-900},.25);
+tl.set("#hud",{visibility:"visible"},G.c2+.1).set("#hud",{visibility:"hidden"},O(9.12)-.02).set("#hud",{visibility:"visible"},O(10.30)+.02).set("#hud",{visibility:"hidden"},G.detektif-.02)
+  .set("#hud",{visibility:"visible"},G.c7+.05).set("#hud",{visibility:"hidden"},G.b10-.02);
+word("YAKIN 100%, TEPAT 0% 🧭",V(1.35),V(2.95),{y:1560,size:100,from:up});
+word("3 JAM KEMUDIAN...",G.sesat+.45,G.c2-.02,{y:1420,size:134,color:"#fff",from:{y:60,opacity:0},d:.4});
+show("#c7k",O(6.62),G.c3-.02,hit,.13,"power3.in");
+["#p1","#p2","#p3"].forEach((q,i)=>show(q,O(9.28+.24*i),O(10.30)-.02,{scale:.1,opacity:0},.2));
+word("INSPEKTOR HIDUNG 👃",G.detektif+.35,G.c5-.02,{y:1480,size:124,from:big});
+show("#lb",V(17.2),G.c7-.02,{y:500,opacity:0},.25);
+word("GENIUS! 🧠✨",V(19.95),G.b8-.02,{y:1480,size:180,from:big});
+show("#sb",G.b10+.12,G.c11-.02,{y:400},.22);
+word("SEMENTARA ITU...",G.b10+.05,O(30.45),{y:1290,size:110,color:"#fff",from:small});
+show("#e4",O(31.58),V(34.0),{scale:2.2,opacity:0,rot:3},.13,"power3.in");
+show("#ks",V(37.05),G.b14-.02,hit,.13,"power3.in");show("#kt",V(37.75),G.b14-.02,{scale:2.2,opacity:0,rot:4},.13,"power3.in");
+word("WANGI SAMPAI HILANG JEJAK ✨",G.b14+.15,G.c15-.02,{y:260,size:88,from:up});
+show("#toa",V(41.55),G.setahun-.02,{y:500,opacity:0},.22);
+word("1 TAHUN KEMUDIAN...",G.setahun+.35,G.kereta-.05,{y:1500,size:122,color:"#fff",from:{y:60,opacity:0},d:.4});
+word("PINTU KELUAR:",G.kereta+.4,E,{y:240,size:130,color:"#fff",from:up});
+word("5 LANGKAH JA 🚗",G.kereta+.75,E,{y:400,size:150,from:big});
+// the exit gets further away in Janna's app, then nearer by smell
+const H=[[0,"🧭 JANNA MAPS","PINTU KELUAR: 50 M"],[G.c2,"🧭 MENGIRA SEMULA...","PINTU KELUAR: 8 KM"],[O(10.3),"🧭 MENGIRA SEMULA...","PINTU KELUAR: 27 KM"],[G.c7,"👃 BAU MAPS","PINTU KELUAR: 27 KM"],[G.b8,"👃 MENGESAN BAU...","PINTU KELUAR: ?"]];
+function trail(T,a,b,k){if(T<a||T>=b)return;const g=cl((T-a)/.6)*cl((b-T)/.25);cx.save();cx.lineCap="round";cx.globalCompositeOperation="lighter";
+  for(let j=0;j<5;j++){cx.beginPath();for(let i=0;i<=60;i++){const u=i/60,x=1120-u*1120*cl((T-a)/.9),y=1370-260*u+60*Math.sin(u*9-T*3+j*.5)+j*16-32+90*Math.sin(u*3+T);i?cx.lineTo(x,y):cx.moveTo(x,y)}
+    cx.strokeStyle=`rgba(${90+20*j},235,${110+20*j},${g*k*(.34-.04*j)})`;cx.lineWidth=[46,26,14,8,5][j];cx.shadowColor="#6dff8a";cx.shadowBlur=30;cx.stroke()}
+  for(let i=0;i<26;i++){const u=(rnd(i)+T*.16)%1,x=1120-u*1120,y=1370-260*u+60*Math.sin(u*9-T*3)+90*Math.sin(u*3+T)+90*(rnd(i+3)-.5);if(1-u<1-cl((T-a)/.9))continue;cx.fillStyle=`rgba(190,255,200,${g*k*.8*Math.sin(u*Math.PI)})`;cx.beginPath();cx.arc(x,y,4+8*rnd(i+5),0,7);cx.fill()}cx.restore()}
+start(T=>{let h=H[0];for(const x of H)if(T>=x[0])h=x;let b=h[2];
+  if(T>=G.c9){const u=cl((T-G.c9)/3.0),v=27000*Math.pow(50/27000,u);b="PINTU KELUAR: "+(v>=1000?(v/1000).toFixed(v<9950?1:0)+" KM":Math.round(v/10)*10+" M")}
+  $("#h1").textContent=T>=G.c9?"👃 BAU MAKIN KUAT":h[1];$("#h2").textContent=b;$("#h2").style.color=T>=G.c9&&T>=G.c9+3?"#5be36a":"#fff";
+  const v=T<O(30.55)?100-40*cl((T-O(30.1))/(O(30.55)-O(30.1))):60*(1-cl((T-O(30.55))/.35));$("#sn").textContent=Math.round(v)+"%";$("#si").style.transform=`scaleX(${v/100})`;$("#si").style.background=v>50?"#5be36a":"#ff3040";
+  trail(T,G.b8+.1,G.c9,1);trail(T,G.c9,G.b10-.02,.55);
+  sparkles(T,O(30.0),G.c11,700,1130,220,12);sparkles(T,G.b14,G.c15-.02,640,1080,330,14);
+  sparkles(T,G.kereta+.05,G.kereta+1.6,800,900,330,14);
+});
+</script>
+</body>
+</html>
