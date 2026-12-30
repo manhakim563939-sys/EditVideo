@@ -163,3 +163,8 @@ Subtitle asal (atas) dipotong keluar. Suara diawalkan 0.20–0.38 s ikut klip; k
 Gambar gunung, bulan, satelit dan peti dijana AI (z_image). Bunyi meme (`m_*`) tiada lesen dan tidak disimpan dalam repo.
 Versi kedua: sepuluh zoom masuk ikut punchline (0.28 s, 1.32x hingga 2.3x), dan zoom lebih kuat pada gambar satelit.
 Versi ketiga: gambar gunung dan bulan guna muka Alia, dan gambar peti guna muka Janna (GPT Image 2.6 Flare, rujukan frame video asal). Gambar satelit kekal z_image.
+
+## output/peluk_pokok_lawak.mp4
+
+Sketsa "peluk pokok" (57.5 saat). Babak Janna sebak ("Dia dengar aku... dia faham aku!") tiada dalam rakaman, jadi ia dibina daripada gambar dan kapsyen gaya slot drama. Gambar Janna, Alia dan pokok botak dibuat dengan GPT Image 2.6 Flare guna frame video asal; ribut, banjir, kemarau dan bunga ros dengan z_image.
+Bunga kecil dalam rakaman diganti dengan ros besar oleh `skits/pkp_swap.py` (jejak gerakan tangan) sebelum suntingan dibuat. Tetapan dalam `skits/pkp.py` dan `skits/pkp.html`. Audio akhir diturunkan 1.4 dB. Meter daun dan bahasa pokok rekaan untuk lawak.

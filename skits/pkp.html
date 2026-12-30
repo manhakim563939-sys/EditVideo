@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#mt{left:50px;top:60px;width:760px;padding:8px 30px 22px;border-radius:26px;background:rgba(10,12,20,.88)}#mt p{font-size:58px;line-height:84px;white-space:nowrap}#mt p b{font-weight:400;float:right;color:#ffe14d}
+#mt div{position:relative;height:36px;border-radius:18px;background:#3a3f4b;overflow:hidden}#mt i{position:absolute;left:0;top:0;height:36px;width:700px;border-radius:18px;background:#35c759;transform-origin:0 50%}
+#slot{left:0;top:1420px;width:1080px;text-align:center}#slot b{display:inline-block;font-weight:400;font-size:150px;line-height:200px;color:#fff;white-space:nowrap;text-shadow:0 0 40px rgba(255,120,160,.9),0 6px 18px rgba(0,0,0,.8)}
+#bug{left:50px;top:60px;padding:6px 32px 12px;border-radius:14px;background:#a8123e;font-size:62px;line-height:92px;white-space:nowrap}
+.cop{left:190px;top:1180px;width:700px;height:210px;border:16px solid #17a34a;border-radius:28px;background:rgba(255,255,255,.94);color:#17a34a;font-size:130px;line-height:174px;text-align:center;white-space:nowrap}
+#cj{border-color:#d81e2c;color:#d81e2c;left:90px;width:900px;font-size:116px}
+.kad{left:90px;top:1240px;width:900px;padding:18px 36px 24px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kad p{font-size:58px;line-height:82px;color:#555;white-space:nowrap}.kad b{display:block;font-weight:400;font-size:104px;line-height:136px;white-space:nowrap}
+#grp{left:40px;top:250px;width:1000px;height:200px;border-radius:36px 36px 0 0;background:#075e54;padding:24px 40px;white-space:nowrap}#grp b{display:block;font-weight:400;font-size:80px;line-height:96px}#grp p{font-size:46px;line-height:58px;color:#b9e4dc}
+#bg{left:40px;top:450px;width:1000px;height:1190px;border-radius:0 0 36px 36px;background:#efe7dd}
+.ch{left:80px;padding:12px 34px 22px;border-radius:10px 34px 34px 34px;background:#fff;color:#111;box-shadow:0 6px 14px rgba(0,0,0,.25);white-space:nowrap}.ch p{font-size:50px;line-height:70px;color:#0a8f5b}.ch b{display:block;font-weight:400;font-size:88px;line-height:118px}
+.sy{left:90px;width:900px;border-radius:24px;background:#fff3c4;color:#5a4a12;font-size:62px;line-height:104px;text-align:center;white-space:nowrap}
+#adm{left:90px;top:1220px;width:900px;height:380px;border-radius:32px;background:#d9fdd3;border:10px solid #35c759;color:#111}#adm img{position:absolute;left:50px;top:20px;height:320px}#adm p{position:absolute;left:290px;top:50px;font-size:58px;line-height:84px;color:#0a8f5b;white-space:nowrap}#adm b{position:absolute;left:290px;top:140px;font-weight:400;font-size:112px;line-height:150px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="mt" class="h"><p>🍃 DAUN POKOK <b id="mn">100%</b></p><div><i id="mb"></i></div></div>
+  <div id="bug" class="h">📺 SLOT PALMA • EPISOD AKHIR</div>
+  <div id="cr" class="cop h">RIBUT ✅</div>
+  <div id="cb" class="cop h">BANJIR ✅</div>
+  <div id="ck" class="cop h">KEMARAU ✅</div>
+  <div id="cj" class="cop h">10 SAAT JANNA ❌</div>
+  <div id="fi" class="kad h"><p>*UNTUK KETIAK</p><b style="color:#d9466e">BUKAN BAJA POKOK 🌳</b></div>
+  <div id="t1" class="kad h"><p>🌳 BAHASA POKOK</p><b>“KREK... KREEEK...”</b></div>
+  <div id="t2" class="kad h" style="top:1450px"><p>🌳 BAHASA POKOK</p><b>“KREK ESOK KREEEK!”</b></div>
+  <div id="bg" class="h"></div>
+  <div id="grp" class="h"><b>🌳 GRUP POKOK TAMAN</b><p>Palma 1, Palma 2, Ketapang, Semalu</p></div>
+  <div id="m1" class="ch h" style="top:500px"><p>Palma 1 (botak)</p><b>DIA DAH WANGI 😭🙏</b></div>
+  <div id="m2" class="ch h" style="top:750px"><p>Palma 2</p><b>ESOK GILIRAN AKU? 😰</b></div>
+  <div id="s1" class="sy h" style="top:1030px">Palma 2 telah keluar grup 🏃</div>
+  <div id="adm" class="h"><img src="assets/firea.png" alt="" /><p>ADMIN BARU 👑</p><b>FIREA ✨</b></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t));
+word("TERAPI POKOK BERMULA 🧘",G.b1+.05,G.b2-.02,{y:1540,size:110,from:up});
+const slot=(t,a,b)=>word(t,a,b,{y:1480,size:134,color:"#fff",from:{y:60,opacity:0},d:.45});
+slot("DIA DENGAR AKU... 🥹",G.sebak+.2,G.b3-.02);
+slot("DIA FAHAM AKU! 😭",G.faham+.12,G.c4-.02);
+show("#bug",G.sebak+.05,G.b3-.02,{x:-900},.25);
+word("BERTEPUK SEBELAH DAHAN 🌿",V(17.90),G.c6-.02,{y:1540,size:98,from:big});
+show("#cr",O(19.72),O(20.42)-.02,{scale:2.2,opacity:0,rot:-6},.13,"power3.in");
+show("#cb",O(20.56),O(21.14)-.02,{scale:2.2,opacity:0,rot:5},.13,"power3.in");
+show("#ck",O(21.34),G.c7-.05,{scale:2.2,opacity:0,rot:-5},.13,"power3.in");
+show("#cj",G.botak+.82,G.b6-.02,{scale:2.2,opacity:0,rot:-6},.13,"power3.in");
+word("BOTAK LICIN 🥚",G.botak+1.6,G.b6-.02,{y:1440,size:170,from:big});
+show("#fi",O(28.95),G.b7-.02,{y:500,opacity:0},.25);
+word("POKOK BERNAFAS SEMULA 😌",O(31.95),O(33.0),{y:1540,size:100,from:up});
+word("POKOK PALMA BAGI ROS?! 🌹",G.ros+.95,G.dengar-.02,{y:1540,size:106,from:big});
+show("#t1",G.dengar+.3,G.c9-.02,{scale:.4,opacity:0},.2);
+show("#t2",G.dengar2+.25,G.c11-.02,{scale:.4,opacity:0},.2);
+word("HARI-HARI TAU! ☝️",V(42.70),E-.02,{y:1540,size:150,from:big});
+show("#mt",G.b1+.05,G.sebak-.02,{y:-240},.25);
+tl.set("#mt",{visibility:"visible"},G.b3).set("#mt",{visibility:"hidden"},G.c8-.02);
+show("#bg",E+.02,null,{opacity:0},.2);show("#grp",E+.02,null,{opacity:0},.2);
+show("#m1",E+.45,null,{x:-300,scale:.6,opacity:0},.2);
+show("#m2",E+1.55,null,{x:-300,scale:.6,opacity:0},.2);
+show("#s1",E+2.55,null,{scale:.5,opacity:0},.18);
+show("#adm",E+3.9,null,{scale:1.8,opacity:0,rot:-2},.16,"power3.in");
+const K=[[0,100],[O(8.95),100],[O(9.15),99],[O(10.55),99],[O(11.3),46],[O(12.2),14],[G.c4,9],[G.c5,7],[G.c6,5],[G.c7,3],[G.botak-.05,1],[G.botak+.05,0],[O(29.8),0],[O(33.0),42],[E,42]];
+const val=T=>{let i=0;while(i<K.length-2&&K[i+1][0]<=T)i++;return K[i][1]+(K[i+1][1]-K[i][1])*cl((T-K[i][0])/(K[i+1][0]-K[i][0]||1))};
+function daun(T,a,b,n){if(T<a||T>=b)return;cx.save();cx.globalAlpha=cl((b-T)/.3);for(let i=0;i<n;i++){const v=380+420*rnd(i),y=(rnd(i+7)*2100+(T-a)*v)%2100-90,x=rnd(i+3)*1080+70*Math.sin(T*2+i);
+  cx.save();cx.translate(x,y);cx.rotate(T*(rnd(i+2)*4-2)+i);cx.fillStyle=["#a8763e","#c79a5b","#7d5a30"][i%3];cx.beginPath();cx.ellipse(0,0,30+26*rnd(i+1),6+4*rnd(i+4),0,0,7);cx.fill();cx.restore()}cx.restore()}
+function hati(T,a,b,n){if(T<a||T>=b)return;cx.save();cx.textAlign="center";for(let i=0;i<n;i++){const u=((T-a)*.55+rnd(i))%1;cx.globalAlpha=Math.sin(u*Math.PI)*.95;cx.font=(56+60*rnd(i+4))+"px sans-serif";cx.fillText(i%3?"💕":"❤️",(i%2?860+130*rnd(i+3):70+130*rnd(i+3))+25*Math.sin(T*3+i),1750-1500*u)}cx.restore()}
+function psst(T,a,b,x,y){if(T<a||T>=b)return;cx.save();for(let i=0;i<4;i++){const u=((T-a)*1.1+i/4)%1;cx.globalAlpha=(1-u)*.9;cx.strokeStyle="#fff";cx.lineWidth=12;cx.lineCap="round";cx.shadowColor="#000";cx.shadowBlur=14;cx.beginPath();cx.arc(x,y,40+190*u,-.55,.55);cx.stroke()}cx.restore()}
+start(T=>{const v=val(T);
+  $("#mn").textContent=Math.round(v)+"%";$("#mb").style.transform=`scaleX(${v/100})`;$("#mb").style.background=v>50?"#35c759":v>20?"#ffb020":"#ff3040";
+  $("#mt").style.opacity=T>=G.botak&&T<G.b6?(T>G.botak+.75?0:Math.floor(T*6)%2?.35:1):1;
+  daun(T,O(10.9),G.faham,16);
+  hati(T,V(17.55),G.c6-.02,12);hati(T,G.ros,G.dengar-.02,8);
+  {const q=1-Math.pow(1-cl((T-G.dengar)/2.5),3),z=1+.3*q,X=Math.max(0,.4-.5/z);psst(T,G.dengar+.1,G.c9-.02,(.25-X)*z*1080,.365*z*1920)}
+  {const q=1-Math.pow(1-cl((T-G.dengar2)/2),3),z=1.7-.2*q,cX=.32+.08*q,cY=.33-.01*q,X=Math.max(0,cX-.5/z),Y=Math.max(0,cY-.5/z);psst(T,G.dengar2+.05,G.c11-.02,(.25-X)*z*1080,(.365-Y)*z*1920)}
+  sparkles(T,O(30.0),G.b7,560,960,300,14);
+  sparkles(T,O(34.05),O(34.9),820,700,260,12);
+  sparkles(T,E+4.0,1e9,230,1400,230,10);
+});
+</script>
+</body>
+</html>
