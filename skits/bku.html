@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/gsap.min.js"></script>
+<script src="assets/plan.js"></script>
+<link rel="stylesheet" href="assets/common.css" />
+<style>
+#hud{left:44px;top:50px;padding:14px 34px 20px;border-radius:30px;background:rgba(10,14,20,.88);box-shadow:0 12px 30px rgba(0,0,0,.45);white-space:nowrap}#hud p{font-size:46px;line-height:64px;color:#ffe14d}#hud b{display:block;font-weight:400;font-size:88px;line-height:110px;color:#ff6b6b}
+#cd{left:0;top:1330px;width:1080px;text-align:center;font-size:300px;line-height:360px;color:#ffe14d;text-shadow:0 10px 30px rgba(0,0,0,.8)}
+.cop{left:90px;top:1330px;width:900px;height:220px;border:16px solid #ff3d3d;border-radius:28px;background:rgba(255,255,255,.95);color:#d81e2c;font-size:112px;line-height:180px;text-align:center;white-space:nowrap}
+.tag{padding:14px 44px 26px;border-radius:26px;background:#fff;color:#111;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.45);white-space:nowrap}.tag p{font-size:62px;line-height:88px;color:#555}.tag b{display:block;font-weight:400;font-size:190px;line-height:220px;color:#17803d}
+#t2{background:#1b1230;box-shadow:0 0 0 8px #e6c25a,0 18px 40px rgba(0,0,0,.5)}#t2 p{color:#f3dc92}#t2 b{color:#ffe14d}
+#maj{left:0;top:1330px;width:1080px;text-align:center}#maj b{display:block;font-weight:400;font-size:176px;line-height:200px;color:#fff;letter-spacing:2px;text-shadow:0 8px 24px rgba(0,0,0,.6)}#maj p{font-size:62px;line-height:90px;color:#ffe14d;text-shadow:0 4px 14px rgba(0,0,0,.8)}
+#aes{left:0;top:0;width:1080px;height:1920px}#aes div{position:absolute;color:#fff;white-space:nowrap;text-shadow:0 0 10px #000}
+#aes i{position:absolute;left:240px;top:640px;width:600px;height:980px;border:10px solid #ff3040;border-radius:10px}
+.kad{left:90px;top:1360px;width:900px;padding:18px 36px 26px;border-radius:32px;background:rgba(255,255,255,.98);color:#111;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.kad p{font-size:58px;line-height:82px;color:#555;white-space:nowrap}.kad b{display:block;font-weight:400;font-size:90px;line-height:126px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <canvas id="fx" width="1080" height="1920"></canvas>
+  <div id="hud" class="h"><p>🪑 BANGKU KOSONG</p><b id="hn">0 / 40</b></div>
+  <div id="cd" class="h">10</div>
+  <div id="maj" class="h"><b>TAIKUN</b><p>EDISI KHAS: RATU CHUP BANGKU 🪑</p></div>
+  <div id="t1" class="tag h" style="left:240px;top:1290px;width:600px"><p>BANGKU BIASA</p><b>RM5</b></div>
+  <div id="t2" class="tag h" style="left:200px;top:1330px;width:680px"><p>TEPI TASIK (VIP) ✨</p><b>RM10</b></div>
+  <div id="aes" class="h"><i></i><div style="left:60px;top:70px;font-size:66px">KAMERA LAJU 📸</div><div style="left:60px;top:160px;font-size:120px;color:#ff5a5a">KAK: 120 KM/J</div></div>
+  <div id="tt" class="cop h">BISNES: TUTUP 🔒</div>
+  <div id="kw" class="kad h"><p>RUGI RM10, TAPI DAPAT BALIK</p><b style="color:#17803d">SATU TAMAN KAWAN 🥹</b></div>
+</div>
+<script src="assets/common.js"></script>
+<script>
+const G=P.seg,cl=t=>Math.max(0,Math.min(1,t)),hit={scale:2.2,opacity:0,rot:-5},B=O(9.22);
+show("#hud",O(1.05),G.c6-.02,{x:-900},.25);tl.set("#hud",{visibility:"hidden"},O(7.02)).set("#hud",{visibility:"visible"},G.lari+.02).set("#hud",{visibility:"visible"},G.hujung+.1);
+show("#cd",O(7.05),B-.25,small,.12);
+word("JURUS: GELIAT MAUT 💥",B-.22,G.lari-.02,{y:1500,size:112,from:big});
+word("SEMUA CABUT! 🏃💨",G.lari+.25,G.c5-.02,{y:1500,size:140,from:big,shake:1});
+show("#maj",G.ceo+.12,G.c7b-.02,{y:400,opacity:0},.25);
+show("#t1",V(18.55),G.c8-.02,hit,.14,"power3.in");
+show("#t2",V(20.62),G.c9-.02,{scale:2.2,opacity:0,rot:4},.14,"power3.in");
+show("#aes",G.kak+.28,G.c11-.02,{opacity:0},.05);
+word("1 TAMAN, 0 KAWAN 😶",G.kosong+.4,G.c12-.02,{y:1500,size:124,color:"#fff",from:{y:60,opacity:0},d:.35});
+show("#tt",V(35.62),V(37.2),hit,.13,"power3.in");
+show("#kw",V(38.02),G.hujung-.02,{y:500,opacity:0},.22);
+word("PENUH BALIK! 🎉",G.hujung+.2,G.hujung+1.7,{y:1500,size:150,from:big});
+word("KITA DUDUK MANA? 😐",G.hujung+1.75,E,{y:1500,size:128,color:"#fff",from:big});
+start(T=>{let n=T>=G.hujung?Math.round(40*(1-cl((T-G.hujung-.15)/.8))):Math.round(40*cl((T-G.lari-.1)/1.2));$("#hn").textContent=n+" / 40";$("#hn").style.color=n>20?"#5be36a":"#ff6b6b";
+  $("#cd").textContent=Math.max(1,10-Math.floor((T-O(7.05))/.19));
+  if(T>=B-1&&T<B){const u=T-B+1,[x,y]=at(540,900,T);cx.save();cx.lineCap="round";cx.globalCompositeOperation="lighter";for(let i=0;i<46;i++){const q=rnd(i)*6.283,k=(rnd(i+3)+u*1.6)%1,r=820*(1-k)+120;cx.strokeStyle=`rgba(255,215,90,${.75*k*u})`;cx.lineWidth=5+5*rnd(i+5);cx.beginPath();cx.moveTo(x+r*Math.cos(q),y+r*Math.sin(q));cx.lineTo(x+(r+110)*Math.cos(q),y+(r+110)*Math.sin(q));cx.stroke()}cx.restore()}
+  if(T>=B&&T<G.lari){const [x,y]=at(540,900,T);cx.save();cx.globalCompositeOperation="lighter";for(let i=0;i<4;i++){const u=(T-B)*1.9-i*.22;if(u<0||u>1.3)continue;cx.strokeStyle=`rgba(255,${225-25*i},${120-20*i},${.8*(1-u/1.3)})`;cx.lineWidth=70*(1-u/1.4)+6;cx.shadowColor="#ffd84a";cx.shadowBlur=40;cx.beginPath();cx.ellipse(x,y,240+1100*u,240+1100*u,0,0,7);cx.stroke()}
+    cx.fillStyle=`rgba(255,240,190,${.45*(1-cl((T-B)/.2))})`;cx.fillRect(0,0,1080,1920);cx.restore()}
+  sparkles(T,O(19.95),G.c9-.02,540,1000,420,12);sparkles(T,O(29.75),O(31.4),540,1000,330,14);
+  sparkles(T,G.ceo+.1,G.c7b-.02,540,900,520,14);
+  if(T>=G.kosong&&T<G.c12){cx.save();for(let i=0;i<30;i++){const x=(rnd(i)*1300+(T-G.kosong)*(300+300*rnd(i+4)))%1300-100;cx.fillStyle=`rgba(230,190,130,${.15+.2*rnd(i+6)})`;cx.beginPath();cx.arc(x,900+900*rnd(i+2)+30*Math.sin(T*4+i),4+7*rnd(i+8),0,7);cx.fill()}cx.restore()}
+});
+</script>
+</body>
+</html>
